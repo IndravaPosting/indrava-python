@@ -1,0 +1,82 @@
+# indrava (Python)
+
+[![CI](https://github.com/IndravaPosting/indrava-python/actions/workflows/ci.yml/badge.svg)](https://github.com/IndravaPosting/indrava-python/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/indrava.svg)](https://pypi.org/project/indrava/)
+
+The Python client for the [Indrava](https://indrava.net) API: schedule and publish social media
+posts, manage channels, media, approvals, the inbox and analytics. It has a sync and an async
+client, one method per API operation (all 270), no dependencies (standard library only) and
+type hints on every input. Python 3.11 or newer.
+
+## Install
+
+```sh
+pip install indrava
+```
+
+## Quickstart
+
+```python
+from indrava import Client
+
+client = Client()  # reads INDRAVA_API_KEY
+
+channels = client.channels_list()
+post = client.posts_save(
+    {
+        "action": "schedule",
+        "scheduledAt": "2027-01-31T09:00:00Z",
+        "parts": [{"text": "Hello from Indrava"}],
+        "targets": [{"channelId": channels[0]["id"]}],
+    },
+    headers={"Idempotency-Key": "launch-1"},  # a retry returns the same post
+)
+```
+
+Async:
+
+```python
+from indrava import AsyncClient
+
+client = AsyncClient()
+me = await client.info_me()
+async for post in client.pages("posts.list", {"status": ["scheduled"]}):
+    print(post["id"])
+```
+
+## Authentication
+
+Make an API key in the app under Developers; its scopes decide what it may call (`GET /me` says
+which). The key comes from `Client("<key>")` or the `INDRAVA_API_KEY` environment variable.
+`api_key` may also be a function returning the current token, for OAuth tokens that rotate.
+Without the `posts:publish` scope a key only saves drafts.
+
+## Usage
+
+- `posts.save` is `client.posts_save(...)`, `analytics.overview` is `client.analytics_overview(...)`;
+  `client.call("posts.get", {"id": "..."})` does the same by operation id. Path, query and body
+  fields share one dict (`PostsSaveInput` and so on are `TypedDict`s).
+- Answers are the decoded JSON (dicts and lists); an export answers its text.
+- Errors: a refusal raises `IndravaError` with `status`, `code`, `data`, `body` and, on a 429,
+  `retry_after`. A 429 is retried `max_retries` times (default 2), waiting for `Retry-After`.
+- `client.pages("posts.list", {...})` follows the cursor through every page.
+- `client.upload(bytes, "photo.jpg", content_type="image/jpeg")` adds a file to the media
+  library; pass the answer's `id` in a part's `mediaIds`.
+- Another host: `Client(key, base_url="https://api.example.com")` (origin, without `/api/v1`) or
+  `INDRAVA_BASE_URL`.
+- Webhooks: `verify_webhook(secret, raw_body, headers)` returns the event or raises
+  `WebhookVerificationError`.
+
+`examples/` has listing channels, scheduling a post with media and listing posts.
+
+## Development
+
+`src/indrava/operations.py` is generated from `openapi.json`: `python3 scripts/generate.py`
+(`--check` fails when stale). Tests: `pip install pytest && python -m pytest`.
+
+## Links
+
+[API docs](https://indrava.forumulate.com) · [App](https://app.indrava.net) · MCP server: `https://api.indrava.net/mcp`
+ · other SDKs: [indrava-go](https://github.com/IndravaPosting/indrava-go), [indrava-ruby](https://github.com/IndravaPosting/indrava-ruby)
+
+MIT licensed.
