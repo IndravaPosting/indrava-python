@@ -225,12 +225,15 @@ def test_match_channels():
     chs = [
         {"id": "c1", "name": "Crossly", "provider": "instagram", "handle": "crosslycommerce"},
         {"id": "c2", "name": "Crossly", "provider": "tiktok", "handle": None},
+        {"id": "c3", "name": "Partners", "provider": "discord-broadcast", "broadcast": True},
     ]
     sets = [{"name": "Launch", "channelIds": ["c2"]}]
     assert match_channels("@crosslycommerce", chs, sets) == ["c1"]
     assert match_channels("tiktok", chs, sets) == ["c2"]
     assert match_channels("launch", chs, sets) == ["c2"]
     assert match_channels("all", chs, sets) == ["c1", "c2"]
+    assert match_channels("all+broadcast", chs, sets) == ["c1", "c2", "c3"]
+    assert match_channels("partners", chs, sets) == ["c3"]
     with pytest.raises(ValueError, match="matches 2"):
         match_channels("crossly", chs, sets)
     with pytest.raises(ValueError, match="No channel"):

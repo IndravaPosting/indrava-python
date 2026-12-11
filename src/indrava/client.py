@@ -85,7 +85,10 @@ def match_channels(word: str, channels: list[dict[str, Any]], sets: list[dict[st
     """Channel ids for one word as the CLI's `--channel` takes it: an id, `all`, a channel set's
     name (all its channels), or one channel by platform (`instagram`), `@handle` or name.
     Raises `ValueError` when the word matches several channels or none, listing them."""
+    # a broadcast channel fans out to partners: only `all+broadcast` or its own name sends there
     if word == "all":
+        return [c["id"] for c in channels if not c.get("broadcast")]
+    if word == "all+broadcast":
         return [c["id"] for c in channels]
     if any(c["id"] == word for c in channels):
         return [word]
