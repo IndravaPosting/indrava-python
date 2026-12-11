@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.4 (2026-12-11)
+
+- Channel post templates: `GET /channels/templates` (every channel's template, with `source`:
+  `channel` or `default`), `PATCH /channels/{channelId}/template` (change part of one),
+  `PUT /channels/templates` (set many channels at once); `GET` of one template now always answers,
+  with `source`.
+- Copy-only posts: `parts` is optional on create, dry run and validate (the post's `copy` fills it);
+  `copy` on `PATCH /posts/{id}`; `campaign` and `ignore` on posts; dry run and validate answer per
+  channel in `channels[]`.
+- Link presets: `GET /links/presets`, `POST /links/presets/{name}/apply` (`link-in-first-comment`).
+- UTM: `GET /links/utm/resolve` (the tags one channel's links would get, and where each came from),
+  `PUT /links/channels/utm` (many channels at once); `shortenOnX` in link settings.
+- 701 operations (was 694).
+
 ## 0.2.3 (2026-12-11)
 
 - Channel post templates: `GET`/`PUT`/`DELETE /channels/{channelId}/template`.
