@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 (2026-12-11)
+
+- Typed webhook events, generated from the spec's `webhooks`: `WebhookEventType` (every event
+  type), one `TypedDict` per payload (`PostPublishedData`) and envelope (`PostPublishedEvent`) in
+  `indrava.events`, and their union `WebhookEvent`.
+- `verify_webhook` returns a `WebhookEvent`.
+
 ## 0.2.1
 
 - `GET /links/domains/{host}/setup`: the setup snippets for a short-link domain (proxy or redirect).

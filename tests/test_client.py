@@ -206,3 +206,16 @@ class TestWebhook:
             verify_webhook(self.secret, body, self.headers(body), now=1_800_001_000)
         with pytest.raises(WebhookVerificationError):
             verify_webhook(self.secret, body, {}, now=1_800_000_000)
+
+    def test_standard_webhooks_vector(self):
+        secret, body, ts = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw", b'{"test": 2432232314}', 1614265330
+        sig = "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+        headers = {"webhook-id": "msg_p5jXN8AQM9LWM0D4loKWxJek", "webhook-timestamp": str(ts), "webhook-signature": sig}
+        assert verify_webhook(secret, body, headers, now=ts) == {"test": 2432232314}
+        assert verify_webhook(secret, body, {**headers, "webhook-signature": "v1,AAAA " + sig}, now=ts)
+        with pytest.raises(WebhookVerificationError):
+            verify_webhook(secret, b'{"test": 2432232315}', headers, now=ts)
+        with pytest.raises(WebhookVerificationError):
+            verify_webhook(secret, body, headers, now=ts + 301)
+        with pytest.raises(WebhookVerificationError):
+            verify_webhook(secret, body, {k: v for k, v in headers.items() if k != "webhook-id"}, now=ts)

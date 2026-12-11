@@ -71,8 +71,23 @@ Without the `posts:publish` scope a key only saves drafts.
 - A 403 `INSUFFICIENT_SCOPE` names the missing scope in `error.data["required"]`.
 - Another host: `Client(key, base_url="https://api.example.com")` (origin, without `/api/v1`) or
   `INDRAVA_BASE_URL`.
-- Webhooks: `verify_webhook(secret, raw_body, headers)` returns the event or raises
-  `WebhookVerificationError`.
+
+## Webhooks
+
+```python
+from indrava import WebhookVerificationError, verify_webhook
+
+try:
+    event = verify_webhook(secret, raw_body, request.headers)  # the raw bytes, not re-encoded JSON
+except WebhookVerificationError:
+    ...  # answer 400
+if event["type"] == "post.published":
+    print(event["data"]["postId"])
+```
+
+`event` is a `WebhookEvent`: a union of one `TypedDict` per event type (`indrava.events`), so a
+type checker narrows `event["data"]` on `event["type"]`. `WebhookEventType` lists every type.
+Signatures older than 5 minutes are refused (`tolerance=` changes that).
 
 `examples/` has listing channels, scheduling a post with media and listing posts.
 

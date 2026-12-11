@@ -8,14 +8,16 @@ import hmac
 import json
 import time
 from collections.abc import Mapping
-from typing import Any
+from typing import cast
+
+from .events import WebhookEvent
 
 
 class WebhookVerificationError(Exception):
     pass
 
 
-def verify_webhook(secret: str, body: bytes | str, headers: Mapping[str, str], *, tolerance: int = 300, now: float | None = None) -> Any:
+def verify_webhook(secret: str, body: bytes | str, headers: Mapping[str, str], *, tolerance: int = 300, now: float | None = None) -> WebhookEvent:
     """Returns the parsed event, or raises `WebhookVerificationError`. `body` is the raw request body."""
     lower = {k.lower(): v for k, v in headers.items()}
     msg_id, timestamp, given = (lower.get(f"webhook-{n}") for n in ("id", "timestamp", "signature"))
@@ -35,7 +37,7 @@ def verify_webhook(secret: str, body: bytes | str, headers: Mapping[str, str], *
         if version == "v1" and value:
             try:
                 if hmac.compare_digest(base64.b64decode(value), expected):
-                    return json.loads(raw)
+                    return cast(WebhookEvent, json.loads(raw))
             except ValueError:
                 continue
     raise WebhookVerificationError("No signature matches")
