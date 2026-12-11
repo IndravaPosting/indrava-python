@@ -8,7 +8,7 @@ import urllib.error
 
 import pytest
 
-from indrava import OPERATIONS, AsyncClient, Client, IndravaError, WebhookVerificationError, build_request, verify_webhook
+from indrava import OPERATIONS, AsyncClient, Client, IndravaError, WebhookVerificationError, build_request, match_channels, verify_webhook
 from indrava.operations import AsyncOperations, Operations
 
 
@@ -48,7 +48,7 @@ def http_error(status, body, headers=None):
 def test_every_operation_has_a_sync_and_an_async_method():
     for cls in (Operations, AsyncOperations):
         assert len([n for n in vars(cls) if not n.startswith("_") and n != "call"]) == len(OPERATIONS)
-    assert len(OPERATIONS) == 689
+    assert len(OPERATIONS) == 694
 
 
 def test_build_request():
@@ -219,3 +219,27 @@ class TestWebhook:
             verify_webhook(secret, body, headers, now=ts + 301)
         with pytest.raises(WebhookVerificationError):
             verify_webhook(secret, body, {k: v for k, v in headers.items() if k != "webhook-id"}, now=ts)
+
+
+def test_match_channels():
+    chs = [
+        {"id": "c1", "name": "Crossly", "provider": "instagram", "handle": "crosslycommerce"},
+        {"id": "c2", "name": "Crossly", "provider": "tiktok", "handle": None},
+    ]
+    sets = [{"name": "Launch", "channelIds": ["c2"]}]
+    assert match_channels("@crosslycommerce", chs, sets) == ["c1"]
+    assert match_channels("tiktok", chs, sets) == ["c2"]
+    assert match_channels("launch", chs, sets) == ["c2"]
+    assert match_channels("all", chs, sets) == ["c1", "c2"]
+    with pytest.raises(ValueError, match="matches 2"):
+        match_channels("crossly", chs, sets)
+    with pytest.raises(ValueError, match="No channel"):
+        match_channels("x", chs, sets)
+
+
+def test_resolve_channels():
+    chs = [{"id": "c1", "name": "A", "provider": "x", "handle": "a"}]
+    opener, seen = fake(chs, [{"id": "s", "name": "S", "channelIds": ["c1"]}])
+    client = Client("k", opener=opener)
+    assert client.resolve_channels(["x", "s", "@a"]) == ["c1"]
+    assert "status=active" in seen[0].full_url

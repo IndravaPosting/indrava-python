@@ -252,6 +252,9 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "channelSets.list": {"method": "GET", "path": "/sets", "query": [], "summary": "List channel sets"},
     "channelSets.remove": {"method": "DELETE", "path": "/sets/{id}", "query": [], "summary": "Delete a channel set"},
     "channelSets.save": {"method": "POST", "path": "/sets", "query": [], "summary": "Create or update a channel set"},
+    "channelTemplates.get": {"method": "GET", "path": "/channels/{channelId}/template", "query": [], "summary": "Get a channel's post template"},
+    "channelTemplates.remove": {"method": "DELETE", "path": "/channels/{channelId}/template", "query": [], "summary": "Remove a channel's post template"},
+    "channelTemplates.save": {"method": "PUT", "path": "/channels/{channelId}/template", "query": [], "summary": "Set a channel's post template"},
     "channels.connect": {"method": "POST", "path": "/channels/connect", "query": [], "summary": "Connect a channel with credential fields"},
     "channels.disable": {"method": "POST", "path": "/channels/{id}/disable", "query": [], "summary": "Pause a channel"},
     "channels.enable": {"method": "POST", "path": "/channels/{id}/enable", "query": [], "summary": "Resume a paused channel"},
@@ -466,6 +469,8 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "knowledge.remove": {"method": "DELETE", "path": "/settings/knowledge/{id}", "query": [], "summary": "Delete a knowledge entry"},
     "knowledge.update": {"method": "PATCH", "path": "/settings/knowledge/{id}", "query": [], "summary": "Rewrite a question or rule"},
     "limits.channel": {"method": "GET", "path": "/channels/{id}/limits", "query": [], "summary": "What a channel's platform allows and how much is used"},
+    "linkDns.cloudflare": {"method": "POST", "path": "/links/domains/{host}/dns/cloudflare", "query": [], "summary": "Add a domain's DNS records through a Cloudflare API token, then verify"},
+    "linkDns.domainConnect": {"method": "GET", "path": "/links/domains/{host}/dns/domain-connect", "query": [], "summary": "A Domain Connect link that adds a domain's DNS records"},
     "links.addDomain": {"method": "POST", "path": "/links/domains", "query": [], "summary": "Claim a custom short-link domain"},
     "links.connectShortener": {"method": "POST", "path": "/links/shorteners", "query": [], "summary": "Connect a shortener account"},
     "links.create": {"method": "POST", "path": "/links", "query": [], "summary": "Create a short link that is not tied to a post"},
@@ -902,6 +907,9 @@ ChannelMoveOptionsInput = TypedDict("ChannelMoveOptionsInput", {"channelIds": Re
 ChannelMoveWorkspaceInput = TypedDict("ChannelMoveWorkspaceInput", {"name": Required[str]}, total=False)
 ChannelSetsRemoveInput = TypedDict("ChannelSetsRemoveInput", {"id": Required[str]}, total=False)
 ChannelSetsSaveInput = TypedDict("ChannelSetsSaveInput", {"id": str, "name": Required[str], "channelIds": Required[list[str]]}, total=False)
+ChannelTemplatesGetInput = TypedDict("ChannelTemplatesGetInput", {"channelId": Required[str]}, total=False)
+ChannelTemplatesRemoveInput = TypedDict("ChannelTemplatesRemoveInput", {"channelId": Required[str]}, total=False)
+ChannelTemplatesSaveInput = TypedDict("ChannelTemplatesSaveInput", {"channelId": Required[str], "text": str | None, "title": str | None, "firstComment": str | None, "settings": dict[str, Any]}, total=False)
 ChannelsConnectInput = TypedDict("ChannelsConnectInput", {"provider": Required[str], "credentials": Required[dict[str, Any]]}, total=False)
 ChannelsDisableInput = TypedDict("ChannelsDisableInput", {"id": Required[str], "reason": str}, total=False)
 ChannelsEnableInput = TypedDict("ChannelsEnableInput", {"id": Required[str]}, total=False)
@@ -1077,6 +1085,8 @@ KnowledgeRefreshInput = TypedDict("KnowledgeRefreshInput", {"id": Required[str]}
 KnowledgeRemoveInput = TypedDict("KnowledgeRemoveInput", {"id": Required[str]}, total=False)
 KnowledgeUpdateInput = TypedDict("KnowledgeUpdateInput", {"id": Required[str], "title": Required[str], "body": Required[str]}, total=False)
 LimitsChannelInput = TypedDict("LimitsChannelInput", {"id": Required[str]}, total=False)
+LinkDnsCloudflareInput = TypedDict("LinkDnsCloudflareInput", {"host": Required[str], "apiToken": Required[str]}, total=False)
+LinkDnsDomainConnectInput = TypedDict("LinkDnsDomainConnectInput", {"host": Required[str]}, total=False)
 LinksAddDomainInput = TypedDict("LinksAddDomainInput", {"host": Required[str], "pathPrefix": str}, total=False)
 LinksConnectShortenerInput = TypedDict("LinksConnectShortenerInput", {"vendor": Required[Literal["bitly", "rebrandly", "dub", "shortio"]], "label": Required[str], "token": Required[str], "domain": Required[str | None]}, total=False)
 LinksCreateInput = TypedDict("LinksCreateInput", {"url": Required[str], "slug": str, "utm": dict[str, Any]}, total=False)
@@ -1185,9 +1195,9 @@ PostsPreviewInput = TypedDict("PostsPreviewInput", {"id": Required[str]}, total=
 PostsRemoveInput = TypedDict("PostsRemoveInput", {"id": Required[str], "targetIds": list[str]}, total=False)
 PostsRescheduleInput = TypedDict("PostsRescheduleInput", {"id": Required[str], "scheduledAt": Required[str]}, total=False)
 PostsRetryInput = TypedDict("PostsRetryInput", {"id": Required[str], "targetIds": list[str]}, total=False)
-PostsSaveInput = TypedDict("PostsSaveInput", {"id": str, "parts": Required[list[dict[str, Any]]], "targets": list[dict[str, Any]], "action": Required[Literal["draft", "schedule", "now"]], "scheduledAt": str, "tagIds": list[str], "clientId": str | None, "aiGenerated": bool, "cover": dict[str, Any] | Literal["auto"], "idempotencyKey": str, "standard": dict[str, Any], "autoFit": bool, "channelIds": Literal["all"] | list[str], "channelSetId": str, "providers": list[str], "allowDuplicate": bool, "dryRun": bool, "mediaAsync": bool}, total=False)
+PostsSaveInput = TypedDict("PostsSaveInput", {"id": str, "parts": Required[list[dict[str, Any]]], "targets": list[dict[str, Any]], "action": Required[Literal["draft", "schedule", "now"]], "scheduledAt": str, "tagIds": list[str], "clientId": str | None, "aiGenerated": bool, "cover": dict[str, Any] | Literal["auto"], "idempotencyKey": str, "standard": dict[str, Any], "autoFit": bool, "copy": dict[str, Any], "channelIds": Literal["all"] | list[str], "channelSetId": str, "providers": list[str], "allowDuplicate": bool, "dryRun": bool, "mediaAsync": bool}, total=False)
 PostsSetRemoteInput = TypedDict("PostsSetRemoteInput", {"id": Required[str], "targetId": Required[str], "part": int, "remoteId": str, "remoteUrl": Required[str]}, total=False)
-PostsValidateInput = TypedDict("PostsValidateInput", {"id": str, "parts": Required[list[dict[str, Any]]], "targets": list[dict[str, Any]], "clientId": str | None, "aiGenerated": bool, "cover": dict[str, Any] | Literal["auto"], "standard": dict[str, Any], "autoFit": bool, "channelIds": Literal["all"] | list[str], "channelSetId": str, "providers": list[str], "preview": bool}, total=False)
+PostsValidateInput = TypedDict("PostsValidateInput", {"id": str, "parts": Required[list[dict[str, Any]]], "targets": list[dict[str, Any]], "clientId": str | None, "aiGenerated": bool, "cover": dict[str, Any] | Literal["auto"], "standard": dict[str, Any], "autoFit": bool, "copy": dict[str, Any], "channelIds": Literal["all"] | list[str], "channelSetId": str, "providers": list[str], "preview": bool}, total=False)
 PreferencesSetInput = TypedDict("PreferencesSetInput", {"timezone": Required[str | None], "clock": Required[Literal["h12", "h23"] | None]}, total=False)
 PreferencesSetLanguageInput = TypedDict("PreferencesSetLanguageInput", {"language": Required[str | None]}, total=False)
 PreferencesSetNotifyInput = TypedDict("PreferencesSetNotifyInput", {"quietFrom": Required[str | None], "quietTo": Required[str | None], "mailOff": Required[bool]}, total=False)
@@ -2256,6 +2266,18 @@ class Operations:
         """Create or update a channel set"""
         return self.call("channelSets.save", input, **options)
 
+    def channel_templates_get(self, input: ChannelTemplatesGetInput, **options: Any) -> Any:
+        """Get a channel's post template"""
+        return self.call("channelTemplates.get", input, **options)
+
+    def channel_templates_remove(self, input: ChannelTemplatesRemoveInput, **options: Any) -> Any:
+        """Remove a channel's post template"""
+        return self.call("channelTemplates.remove", input, **options)
+
+    def channel_templates_save(self, input: ChannelTemplatesSaveInput, **options: Any) -> Any:
+        """Set a channel's post template"""
+        return self.call("channelTemplates.save", input, **options)
+
     def channels_connect(self, input: ChannelsConnectInput, **options: Any) -> Any:
         """Connect a channel with credential fields"""
         return self.call("channels.connect", input, **options)
@@ -3111,6 +3133,14 @@ class Operations:
     def limits_channel(self, input: LimitsChannelInput, **options: Any) -> Any:
         """What a channel's platform allows and how much is used"""
         return self.call("limits.channel", input, **options)
+
+    def link_dns_cloudflare(self, input: LinkDnsCloudflareInput, **options: Any) -> Any:
+        """Add a domain's DNS records through a Cloudflare API token, then verify"""
+        return self.call("linkDns.cloudflare", input, **options)
+
+    def link_dns_domain_connect(self, input: LinkDnsDomainConnectInput, **options: Any) -> Any:
+        """A Domain Connect link that adds a domain's DNS records"""
+        return self.call("linkDns.domainConnect", input, **options)
 
     def links_add_domain(self, input: LinksAddDomainInput, **options: Any) -> Any:
         """Claim a custom short-link domain"""
@@ -5019,6 +5049,18 @@ class AsyncOperations:
         """Create or update a channel set"""
         return await self.call("channelSets.save", input, **options)
 
+    async def channel_templates_get(self, input: ChannelTemplatesGetInput, **options: Any) -> Any:
+        """Get a channel's post template"""
+        return await self.call("channelTemplates.get", input, **options)
+
+    async def channel_templates_remove(self, input: ChannelTemplatesRemoveInput, **options: Any) -> Any:
+        """Remove a channel's post template"""
+        return await self.call("channelTemplates.remove", input, **options)
+
+    async def channel_templates_save(self, input: ChannelTemplatesSaveInput, **options: Any) -> Any:
+        """Set a channel's post template"""
+        return await self.call("channelTemplates.save", input, **options)
+
     async def channels_connect(self, input: ChannelsConnectInput, **options: Any) -> Any:
         """Connect a channel with credential fields"""
         return await self.call("channels.connect", input, **options)
@@ -5874,6 +5916,14 @@ class AsyncOperations:
     async def limits_channel(self, input: LimitsChannelInput, **options: Any) -> Any:
         """What a channel's platform allows and how much is used"""
         return await self.call("limits.channel", input, **options)
+
+    async def link_dns_cloudflare(self, input: LinkDnsCloudflareInput, **options: Any) -> Any:
+        """Add a domain's DNS records through a Cloudflare API token, then verify"""
+        return await self.call("linkDns.cloudflare", input, **options)
+
+    async def link_dns_domain_connect(self, input: LinkDnsDomainConnectInput, **options: Any) -> Any:
+        """A Domain Connect link that adds a domain's DNS records"""
+        return await self.call("linkDns.domainConnect", input, **options)
 
     async def links_add_domain(self, input: LinksAddDomainInput, **options: Any) -> Any:
         """Claim a custom short-link domain"""

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.3 (2026-12-11)
+
+- Channel post templates: `GET`/`PUT`/`DELETE /channels/{channelId}/template`.
+- `copy` on posts (create, dry run, validate, get, list): stored copy variants.
+- `standard.firstCommentPin` (pin the first comment, reported `not_supported` per platform) and
+  `shortenToFit`; target setting `inboxCaption` (TikTok inbox uploads).
+- Link domains: `POST /links/domains/{host}/dns/cloudflare` sets the DNS records, `GET /dns/domain-connect` links to a Domain Connect flow;
+  the setup snippets changed (visitor IP and country forwarded).
+- 694 operations (was 689).
+- `match_channels(word, channels, sets)` and `client.resolve_channels(words)`: channel ids for the words the CLI's
+  `--channel` takes (an id, `all`, a channel set's name, a platform, `@handle` or name); a word
+  that matches several channels, or none, is an error listing them.
+
 ## 0.2.2 (2026-12-11)
 
 - Typed webhook events, generated from the spec's `webhooks`: `WebhookEventType` (every event

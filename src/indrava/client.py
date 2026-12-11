@@ -77,6 +77,35 @@ def build_request(operation: str, input: dict[str, Any] | None = None) -> tuple[
     return op["method"], path, data
 
 
+def _same(a: str | None, b: str) -> bool:
+    return bool(a) and a.lstrip("@").lower() == b.lstrip("@").lower()
+
+
+def match_channels(word: str, channels: list[dict[str, Any]], sets: list[dict[str, Any]]) -> list[str]:
+    """Channel ids for one word as the CLI's `--channel` takes it: an id, `all`, a channel set's
+    name (all its channels), or one channel by platform (`instagram`), `@handle` or name.
+    Raises `ValueError` when the word matches several channels or none, listing them."""
+    if word == "all":
+        return [c["id"] for c in channels]
+    if any(c["id"] == word for c in channels):
+        return [word]
+    group = next((x for x in sets if _same(x["name"], word)), None)
+    if group:
+        return list(group["channelIds"])
+    if word.startswith("@"):
+        found = [c for c in channels if _same(c.get("handle"), word)]
+    else:
+        found = [c for c in channels if c["provider"] == word] or [
+            c for c in channels if _same(c["name"], word) or _same(c.get("handle"), word)
+        ]
+    if len(found) == 1:
+        return [found[0]["id"]]
+    if found:
+        listed = ", ".join(f'{c["id"]} ({c["provider"]} {c["name"]})' for c in found)
+        raise ValueError(f'"{word}" matches {len(found)} channels: {listed}')
+    raise ValueError(f'No channel matches "{word}"')
+
+
 class Client(Operations):
     """`Client(api_key).posts_list({"limit": 10})`.
 
@@ -298,6 +327,15 @@ class Client(Operations):
 
         return self._wait(f"post {post_id}", poll, timeout, interval)
 
+    def resolve_channels(self, words: list[str]) -> list[str]:
+        """Channel ids for words as `match_channels` takes them, without duplicates."""
+        channels = self.call("channels.list", {"status": "active"})
+        try:
+            sets = self.call("channelSets.list")
+        except IndravaError:
+            sets = []
+        return list(dict.fromkeys(i for w in words for i in match_channels(w, channels, sets)))
+
     def upload(self, content: bytes, name: str, *, content_type: str = "application/octet-stream", client_id: str | None = None) -> Any:
         """Adds a file to the media library; the answer's `id` goes into a post part's `mediaIds`."""
         boundary = uuid.uuid4().hex
@@ -342,6 +380,9 @@ class AsyncClient(AsyncOperations):
 
     async def wait_until_settled(self, post_id: str, **options: Any) -> Any:
         return await asyncio.to_thread(self._client.wait_until_settled, post_id, **options)
+
+    async def resolve_channels(self, words: list[str]) -> list[str]:
+        return await asyncio.to_thread(self._client.resolve_channels, words)
 
     async def upload(self, content: bytes, name: str, *, content_type: str = "application/octet-stream", client_id: str | None = None) -> Any:
         return await asyncio.to_thread(self._client.upload, content, name, content_type=content_type, client_id=client_id)
