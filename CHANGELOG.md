@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.6 (2026-12-11)
+
+- `includeBroadcast` on `POST /posts`, its dry run and `POST /posts/validate`: required (400 `broadcast_not_confirmed`) when a key or token sends partner broadcast channels by id.
+- Channel words: the docs and README say when to add `includeBroadcast: true` (any words but `all` alone), as the CLI does; the doc comments describe `all` and `all+broadcast`.
+
 ## 0.2.5 (2026-12-11)
 
 - `broadcast` on channels: a partner/broadcast channel (Discord partner broadcasts).

@@ -82,7 +82,8 @@ def _same(a: str | None, b: str) -> bool:
 
 
 def match_channels(word: str, channels: list[dict[str, Any]], sets: list[dict[str, Any]]) -> list[str]:
-    """Channel ids for one word as the CLI's `--channel` takes it: an id, `all`, a channel set's
+    """Channel ids for one word as the CLI's `--channel` takes it: an id, `all` (every channel but
+    partner/broadcast ones), `all+broadcast` (those too), a channel set's
     name (all its channels), or one channel by platform (`instagram`), `@handle` or name.
     Raises `ValueError` when the word matches several channels or none, listing them."""
     # a broadcast channel fans out to partners: only `all+broadcast` or its own name sends there
@@ -331,7 +332,11 @@ class Client(Operations):
         return self._wait(f"post {post_id}", poll, timeout, interval)
 
     def resolve_channels(self, words: list[str]) -> list[str]:
-        """Channel ids for words as `match_channels` takes them, without duplicates."""
+        """Channel ids for words as `match_channels` takes them, without duplicates.
+
+        Only ids come back: when the words were anything but `all` alone, add
+        `"includeBroadcast": True` to the post, or the API answers 400 `broadcast_not_confirmed`
+        for a partner channel."""
         channels = self.call("channels.list", {"status": "active"})
         try:
             sets = self.call("channelSets.list")
