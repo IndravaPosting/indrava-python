@@ -256,6 +256,7 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "channels.disable": {"method": "POST", "path": "/channels/{id}/disable", "query": [], "summary": "Pause a channel"},
     "channels.enable": {"method": "POST", "path": "/channels/{id}/enable", "query": [], "summary": "Resume a paused channel"},
     "channels.fieldOptions": {"method": "GET", "path": "/channels/{channelId}/options", "query": ["field", "query", "settings"], "summary": "List the choices of the live settings fields"},
+    "channels.fieldOptionsOf": {"method": "GET", "path": "/channels/{channelId}/options/{field}", "query": ["query", "settings"], "summary": "List the choices of one live settings field"},
     "channels.fieldOptionsQuery": {"method": "POST", "path": "/channels/{channelId}/options", "query": [], "summary": "List the choices of a live settings field, the form's values in the body"},
     "channels.get": {"method": "GET", "path": "/channels/{id}", "query": [], "summary": "Get one channel with its platform's rules"},
     "channels.impact": {"method": "GET", "path": "/channels/{id}/impact", "query": [], "summary": "What removing or pausing a channel touches"},
@@ -304,6 +305,7 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "connections.inviteLink.list": {"method": "GET", "path": "/channels/invites", "query": [], "summary": "List the connect links that still work"},
     "connections.inviteLink.revoke": {"method": "DELETE", "path": "/channels/invites/{id}", "query": [], "summary": "Stop a connect link from working"},
     "connections.reconnect": {"method": "POST", "path": "/channels/{channelId}/reconnect", "query": [], "summary": "Get a hosted link that signs a channel in again"},
+    "connections.removeClient": {"method": "DELETE", "path": "/channels/own-app/{provider}", "query": [], "summary": "Stop using the workspace's own app for a platform"},
     "connections.setClient": {"method": "PUT", "path": "/channels/own-app/{provider}", "query": [], "summary": "Use the workspace's own app for a platform"},
     "connections.start": {"method": "POST", "path": "/channels/oauth/start", "query": [], "summary": "Get the sign-in URL that connects a channel on an OAuth platform"},
     "connections.status": {"method": "GET", "path": "/channels/{channelId}/status", "query": [], "summary": "Live state of a channel's connection"},
@@ -467,6 +469,7 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "links.addDomain": {"method": "POST", "path": "/links/domains", "query": [], "summary": "Claim a custom short-link domain"},
     "links.connectShortener": {"method": "POST", "path": "/links/shorteners", "query": [], "summary": "Connect a shortener account"},
     "links.create": {"method": "POST", "path": "/links", "query": [], "summary": "Create a short link that is not tied to a post"},
+    "links.domainSetup": {"method": "GET", "path": "/links/domains/{host}/setup", "query": ["platform"], "summary": "How to set up a custom short-link domain"},
     "links.list": {"method": "GET", "path": "/links", "query": ["postId", "limit", "offset"], "summary": "List short links with their clicks, newest first"},
     "links.remove": {"method": "DELETE", "path": "/links/{id}", "query": [], "summary": "Delete a short link"},
     "links.removeDomain": {"method": "DELETE", "path": "/links/domains/{host}", "query": [], "summary": "Remove a custom short-link domain or its claim"},
@@ -590,7 +593,7 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "posts.count": {"method": "GET", "path": "/posts/count", "query": ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue"], "summary": "Count the posts a list filter matches"},
     "posts.export": {"method": "GET", "path": "/posts/export", "query": ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue"], "summary": "Export the posts a list filter matches as CSV"},
     "posts.get": {"method": "GET", "path": "/posts/{id}", "query": ["include"], "summary": "Get one post"},
-    "posts.list": {"method": "GET", "path": "/posts", "query": ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue", "cursor", "limit", "include"], "summary": "List posts"},
+    "posts.list": {"method": "GET", "path": "/posts", "query": ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue", "cursor", "limit", "include", "sort", "order"], "summary": "List posts"},
     "posts.patch": {"method": "PATCH", "path": "/posts/{id}", "query": [], "summary": "Change a post's time, status, settings or attachments"},
     "posts.preview": {"method": "GET", "path": "/posts/{id}/preview", "query": [], "summary": "How each channel will show a post"},
     "posts.remove": {"method": "DELETE", "path": "/posts/{id}", "query": [], "summary": "Move a post to the trash, or remove it from some of its channels"},
@@ -903,6 +906,7 @@ ChannelsConnectInput = TypedDict("ChannelsConnectInput", {"provider": Required[s
 ChannelsDisableInput = TypedDict("ChannelsDisableInput", {"id": Required[str], "reason": str}, total=False)
 ChannelsEnableInput = TypedDict("ChannelsEnableInput", {"id": Required[str]}, total=False)
 ChannelsFieldOptionsInput = TypedDict("ChannelsFieldOptionsInput", {"channelId": Required[str], "field": str, "query": str, "settings": dict[str, Any]}, total=False)
+ChannelsFieldOptionsOfInput = TypedDict("ChannelsFieldOptionsOfInput", {"channelId": Required[str], "field": Required[str], "query": str, "settings": dict[str, Any]}, total=False)
 ChannelsFieldOptionsQueryInput = TypedDict("ChannelsFieldOptionsQueryInput", {"channelId": Required[str], "field": Required[str], "query": str, "settings": dict[str, Any]}, total=False)
 ChannelsGetInput = TypedDict("ChannelsGetInput", {"id": Required[str]}, total=False)
 ChannelsImpactInput = TypedDict("ChannelsImpactInput", {"id": Required[str]}, total=False)
@@ -942,7 +946,8 @@ ConnectionsInviteLinkCreateInput = TypedDict("ConnectionsInviteLinkCreateInput",
 ConnectionsInviteLinkGetInput = TypedDict("ConnectionsInviteLinkGetInput", {"id": Required[str]}, total=False)
 ConnectionsInviteLinkRevokeInput = TypedDict("ConnectionsInviteLinkRevokeInput", {"id": Required[str]}, total=False)
 ConnectionsReconnectInput = TypedDict("ConnectionsReconnectInput", {"channelId": Required[str]}, total=False)
-ConnectionsSetClientInput = TypedDict("ConnectionsSetClientInput", {"provider": Required[str], "clientId": Required[str], "clientSecret": Required[str]}, total=False)
+ConnectionsRemoveClientInput = TypedDict("ConnectionsRemoveClientInput", {"provider": Required[str]}, total=False)
+ConnectionsSetClientInput = TypedDict("ConnectionsSetClientInput", {"provider": Required[str], "clientId": Required[str], "clientSecret": str, "uploadsPerDay": int}, total=False)
 ConnectionsStartInput = TypedDict("ConnectionsStartInput", {"provider": Required[str], "fields": dict[str, Any]}, total=False)
 ConnectionsStatusInput = TypedDict("ConnectionsStatusInput", {"channelId": Required[str]}, total=False)
 ContactsAddNoteInput = TypedDict("ContactsAddNoteInput", {"id": Required[str], "body": Required[str]}, total=False)
@@ -1072,9 +1077,10 @@ KnowledgeRefreshInput = TypedDict("KnowledgeRefreshInput", {"id": Required[str]}
 KnowledgeRemoveInput = TypedDict("KnowledgeRemoveInput", {"id": Required[str]}, total=False)
 KnowledgeUpdateInput = TypedDict("KnowledgeUpdateInput", {"id": Required[str], "title": Required[str], "body": Required[str]}, total=False)
 LimitsChannelInput = TypedDict("LimitsChannelInput", {"id": Required[str]}, total=False)
-LinksAddDomainInput = TypedDict("LinksAddDomainInput", {"host": Required[str]}, total=False)
+LinksAddDomainInput = TypedDict("LinksAddDomainInput", {"host": Required[str], "pathPrefix": str}, total=False)
 LinksConnectShortenerInput = TypedDict("LinksConnectShortenerInput", {"vendor": Required[Literal["bitly", "rebrandly", "dub", "shortio"]], "label": Required[str], "token": Required[str], "domain": Required[str | None]}, total=False)
 LinksCreateInput = TypedDict("LinksCreateInput", {"url": Required[str], "slug": str, "utm": dict[str, Any]}, total=False)
+LinksDomainSetupInput = TypedDict("LinksDomainSetupInput", {"host": Required[str], "platform": Literal["cloudflare", "vercel", "netlify", "nextjs", "nginx", "apache", "dns"]}, total=False)
 LinksListInput = TypedDict("LinksListInput", {"postId": str, "limit": int, "offset": int}, total=False)
 LinksRemoveInput = TypedDict("LinksRemoveInput", {"id": Required[str]}, total=False)
 LinksRemoveDomainInput = TypedDict("LinksRemoveDomainInput", {"host": Required[str]}, total=False)
@@ -1173,7 +1179,7 @@ PostsCopyInput = TypedDict("PostsCopyInput", {"id": Required[str], "clients": Re
 PostsCountInput = TypedDict("PostsCountInput", {"from": str, "to": str, "status": list[Literal["draft", "pending_approval", "scheduled", "publishing", "published", "failed", "partial", "media_pending"]], "channelId": str, "channelIds": list[str], "tagId": str, "clientId": str, "type": Literal["post", "reel", "story", "short", "poll", "article"], "authorId": str, "campaignId": str, "awaitingApproverId": str, "hasComments": bool, "fieldId": str, "fieldValue": str}, total=False)
 PostsExportInput = TypedDict("PostsExportInput", {"from": str, "to": str, "status": list[Literal["draft", "pending_approval", "scheduled", "publishing", "published", "failed", "partial", "media_pending"]], "channelId": str, "channelIds": list[str], "tagId": str, "clientId": str, "type": Literal["post", "reel", "story", "short", "poll", "article"], "authorId": str, "campaignId": str, "awaitingApproverId": str, "hasComments": bool, "fieldId": str, "fieldValue": str}, total=False)
 PostsGetInput = TypedDict("PostsGetInput", {"id": Required[str], "include": Literal["metrics"] | list[Literal["metrics"]]}, total=False)
-PostsListInput = TypedDict("PostsListInput", {"from": str, "to": str, "status": list[Literal["draft", "pending_approval", "scheduled", "publishing", "published", "failed", "partial", "media_pending"]], "channelId": str, "channelIds": list[str], "tagId": str, "clientId": str, "type": Literal["post", "reel", "story", "short", "poll", "article"], "authorId": str, "campaignId": str, "awaitingApproverId": str, "hasComments": bool, "fieldId": str, "fieldValue": str, "cursor": str, "limit": int, "include": Literal["metrics"] | list[Literal["metrics"]]}, total=False)
+PostsListInput = TypedDict("PostsListInput", {"from": str, "to": str, "status": list[Literal["draft", "pending_approval", "scheduled", "publishing", "published", "failed", "partial", "media_pending"]], "channelId": str, "channelIds": list[str], "tagId": str, "clientId": str, "type": Literal["post", "reel", "story", "short", "poll", "article"], "authorId": str, "campaignId": str, "awaitingApproverId": str, "hasComments": bool, "fieldId": str, "fieldValue": str, "cursor": str, "limit": int, "include": Literal["metrics"] | list[Literal["metrics"]], "sort": Literal["createdAt", "updatedAt", "publishAt"], "order": Literal["asc", "desc"]}, total=False)
 PostsPatchInput = TypedDict("PostsPatchInput", {"id": Required[str], "action": Literal["draft", "schedule", "now"], "scheduledAt": str, "targets": list[dict[str, Any]], "mediaIds": list[str], "text": str, "targetIds": list[str]}, total=False)
 PostsPreviewInput = TypedDict("PostsPreviewInput", {"id": Required[str]}, total=False)
 PostsRemoveInput = TypedDict("PostsRemoveInput", {"id": Required[str], "targetIds": list[str]}, total=False)
@@ -2266,6 +2272,10 @@ class Operations:
         """List the choices of the live settings fields"""
         return self.call("channels.fieldOptions", input, **options)
 
+    def channels_field_options_of(self, input: ChannelsFieldOptionsOfInput, **options: Any) -> Any:
+        """List the choices of one live settings field"""
+        return self.call("channels.fieldOptionsOf", input, **options)
+
     def channels_field_options_query(self, input: ChannelsFieldOptionsQueryInput, **options: Any) -> Any:
         """List the choices of a live settings field, the form's values in the body"""
         return self.call("channels.fieldOptionsQuery", input, **options)
@@ -2457,6 +2467,10 @@ class Operations:
     def connections_reconnect(self, input: ConnectionsReconnectInput, **options: Any) -> Any:
         """Get a hosted link that signs a channel in again"""
         return self.call("connections.reconnect", input, **options)
+
+    def connections_remove_client(self, input: ConnectionsRemoveClientInput, **options: Any) -> Any:
+        """Stop using the workspace's own app for a platform"""
+        return self.call("connections.removeClient", input, **options)
 
     def connections_set_client(self, input: ConnectionsSetClientInput, **options: Any) -> Any:
         """Use the workspace's own app for a platform"""
@@ -3109,6 +3123,10 @@ class Operations:
     def links_create(self, input: LinksCreateInput, **options: Any) -> Any:
         """Create a short link that is not tied to a post"""
         return self.call("links.create", input, **options)
+
+    def links_domain_setup(self, input: LinksDomainSetupInput, **options: Any) -> Any:
+        """How to set up a custom short-link domain"""
+        return self.call("links.domainSetup", input, **options)
 
     def links_list(self, input: LinksListInput | None = None, **options: Any) -> Any:
         """List short links with their clicks, newest first"""
@@ -5017,6 +5035,10 @@ class AsyncOperations:
         """List the choices of the live settings fields"""
         return await self.call("channels.fieldOptions", input, **options)
 
+    async def channels_field_options_of(self, input: ChannelsFieldOptionsOfInput, **options: Any) -> Any:
+        """List the choices of one live settings field"""
+        return await self.call("channels.fieldOptionsOf", input, **options)
+
     async def channels_field_options_query(self, input: ChannelsFieldOptionsQueryInput, **options: Any) -> Any:
         """List the choices of a live settings field, the form's values in the body"""
         return await self.call("channels.fieldOptionsQuery", input, **options)
@@ -5208,6 +5230,10 @@ class AsyncOperations:
     async def connections_reconnect(self, input: ConnectionsReconnectInput, **options: Any) -> Any:
         """Get a hosted link that signs a channel in again"""
         return await self.call("connections.reconnect", input, **options)
+
+    async def connections_remove_client(self, input: ConnectionsRemoveClientInput, **options: Any) -> Any:
+        """Stop using the workspace's own app for a platform"""
+        return await self.call("connections.removeClient", input, **options)
 
     async def connections_set_client(self, input: ConnectionsSetClientInput, **options: Any) -> Any:
         """Use the workspace's own app for a platform"""
@@ -5860,6 +5886,10 @@ class AsyncOperations:
     async def links_create(self, input: LinksCreateInput, **options: Any) -> Any:
         """Create a short link that is not tied to a post"""
         return await self.call("links.create", input, **options)
+
+    async def links_domain_setup(self, input: LinksDomainSetupInput, **options: Any) -> Any:
+        """How to set up a custom short-link domain"""
+        return await self.call("links.domainSetup", input, **options)
 
     async def links_list(self, input: LinksListInput | None = None, **options: Any) -> Any:
         """List short links with their clicks, newest first"""

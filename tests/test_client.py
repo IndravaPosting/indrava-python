@@ -48,7 +48,7 @@ def http_error(status, body, headers=None):
 def test_every_operation_has_a_sync_and_an_async_method():
     for cls in (Operations, AsyncOperations):
         assert len([n for n in vars(cls) if not n.startswith("_") and n != "call"]) == len(OPERATIONS)
-    assert len(OPERATIONS) == 686
+    assert len(OPERATIONS) == 689
 
 
 def test_build_request():

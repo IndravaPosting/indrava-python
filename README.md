@@ -5,7 +5,7 @@
 
 The Python client for the [Indrava](https://indrava.net) API: schedule and publish social media
 posts, manage channels, media, approvals, the inbox and analytics. It has a sync and an async
-client, one method per API operation (all 686), no dependencies (standard library only) and
+client, one method per API operation (all 689), no dependencies (standard library only) and
 type hints on every input. Python 3.11 or newer.
 
 ## Install

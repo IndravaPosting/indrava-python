@@ -2,7 +2,7 @@ from .client import DEFAULT_BASE_URL, AsyncClient, Client, IndravaError, build_r
 from .operations import OPERATIONS
 from .webhooks import WebhookVerificationError, verify_webhook
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __all__ = [
     "AsyncClient",
     "Client",
