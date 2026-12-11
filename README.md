@@ -5,7 +5,7 @@
 
 The Python client for the [Indrava](https://indrava.net) API: schedule and publish social media
 posts, manage channels, media, approvals, the inbox and analytics. It has a sync and an async
-client, one method per API operation (all 270), no dependencies (standard library only) and
+client, one method per API operation (all 686), no dependencies (standard library only) and
 type hints on every input. Python 3.11 or newer.
 
 ## Install
@@ -59,9 +59,16 @@ Without the `posts:publish` scope a key only saves drafts.
 - Answers are the decoded JSON (dicts and lists); an export answers its text.
 - Errors: a refusal raises `IndravaError` with `status`, `code`, `data`, `body` and, on a 429,
   `retry_after`. A 429 is retried `max_retries` times (default 2), waiting for `Retry-After`.
-- `client.pages("posts.list", {...})` follows the cursor through every page.
+- `client.pages("posts.list", {...})` follows the cursor (the `X-Next-Cursor` header) through every page.
+- `client.wait_until_settled(post_id)` polls until every channel is done (published, failed,
+  `partial`, or a draft again after its `mediaAsync` files failed) and returns the post.
 - `client.upload(bytes, "photo.jpg", content_type="image/jpeg")` adds a file to the media
   library; pass the answer's `id` in a part's `mediaIds`.
+- `client.upload_file("video.mp4")` (a path or bytes) sends a file of any size through the
+  resumable upload, piece by piece; `resume=upload_id` goes on after a dropped connection,
+  `on_progress` reports `uploadId`, `sent` and `size`. `client.import_url(url)` adds a file
+  from a public address and `client.wait_for_media(id)` waits until the library has it.
+- A 403 `INSUFFICIENT_SCOPE` names the missing scope in `error.data["required"]`.
 - Another host: `Client(key, base_url="https://api.example.com")` (origin, without `/api/v1`) or
   `INDRAVA_BASE_URL`.
 - Webhooks: `verify_webhook(secret, raw_body, headers)` returns the event or raises

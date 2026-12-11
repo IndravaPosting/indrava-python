@@ -18,6 +18,7 @@ from typing import Any
 from .operations import OPERATIONS, AsyncOperations, Operations
 
 DEFAULT_BASE_URL = "https://api.indrava.net"
+SETTLED = ("published", "failed", "partial")  # the statuses a post leaves only when a person acts
 
 
 class IndravaError(Exception):
@@ -104,7 +105,7 @@ class Client(Operations):
         self._open = opener or urllib.request.urlopen
         self._sleep = sleep
 
-    def _send_once(self, url: str, method: str, headers: dict[str, str], data: bytes | None) -> Any:
+    def _send_once(self, url: str, method: str, headers: dict[str, str], data: bytes | None) -> tuple[Any, Any]:
         token = self._token() if callable(self._token) else self._token
         request = urllib.request.Request(
             url, data=data, method=method, headers={"Authorization": f"Bearer {token}", "Accept": "application/json", **headers}
@@ -112,6 +113,7 @@ class Client(Operations):
         try:
             with self._open(request, timeout=self.timeout) as response:
                 text = response.read().decode()
+                answered = getattr(response, "headers", None) or {}
         except urllib.error.HTTPError as error:
             text = error.read().decode()
             try:
@@ -125,14 +127,16 @@ class Client(Operations):
                 after = None
             raise IndravaError(error.code, body, after) from None
         try:
-            return json.loads(text) if text else None
+            return (json.loads(text) if text else None), answered
         except ValueError:
-            return text  # exports answer CSV or Markdown
+            return text, answered  # exports answer CSV or Markdown
 
-    def _send(self, url: str, method: str, headers: dict[str, str], data: bytes | None) -> Any:
+    def _send(self, url: str, method: str, headers: dict[str, str], data: bytes | None, *, full: bool = False) -> Any:
+        """The answer's body; with `full`, `(body, headers)`."""
         for attempt in range(self.max_retries + 1):
             try:
-                return self._send_once(url, method, headers, data)
+                answer = self._send_once(url, method, headers, data)
+                return answer if full else answer[0]
             except IndravaError as error:
                 if error.status != 429 or attempt == self.max_retries:
                     raise
@@ -140,22 +144,159 @@ class Client(Operations):
                 self._sleep(min(error.retry_after if error.retry_after is not None else 2.0**attempt, 60))
         raise AssertionError("unreachable")
 
-    def call(self, operation: str, input: dict[str, Any] | None = None, *, headers: dict[str, str] | None = None) -> Any:
-        """Calls an operation by its id: `client.call("posts.get", {"id": "..."})`."""
+    def call(
+        self, operation: str, input: dict[str, Any] | None = None, *, headers: dict[str, str] | None = None, full: bool = False
+    ) -> Any:
+        """Calls an operation by its id: `client.call("posts.get", {"id": "..."})`. `full`: `(body, headers)`."""
         method, path, data = build_request(operation, input)
         extra = {"Content-Type": "application/json"} if data else {}
-        return self._send(f"{self.base_url}/api/v1{path}", method, {**extra, **(headers or {})}, data)
+        return self._send(f"{self.base_url}/api/v1{path}", method, {**extra, **(headers or {})}, data, full=full)
+
+    def _page(self, operation: str, query: dict[str, Any]) -> tuple[list[Any], str | None]:
+        """One page and the cursor of the next one, `None` after the last."""
+        page, headers = self.call(operation, query, full=True)
+        # the server says where the next page starts; an older one only fills the page
+        following = headers.get("X-Next-Cursor")
+        if following:
+            return page, following
+        return page, (page[-1]["id"] if page and len(page) >= query["limit"] else None)
 
     def pages(self, operation: str, input: dict[str, Any] | None = None) -> Iterator[Any]:
         """Every item of a list that pages with `cursor` (`posts.list`, `media.list`), page after page."""
         query = dict(input or {})
-        limit = query.setdefault("limit", 100)
+        query.setdefault("limit", 100)
         while True:
-            page = self.call(operation, query)
+            page, query["cursor"] = self._page(operation, query)
             yield from page
-            if len(page) < limit:
+            if query["cursor"] is None:
                 return
-            query["cursor"] = page[-1]["id"]
+
+    def upload_file(
+        self,
+        source: bytes | str | os.PathLike[str],
+        name: str | None = None,
+        *,
+        client_id: str | None = None,
+        resume: str | None = None,
+        on_progress: Callable[[dict[str, Any]], Any] | None = None,
+    ) -> Any:
+        """Adds a file of any size (bytes, or a path read piece by piece) through the resumable upload,
+        going on from where it stopped after a dropped connection. `resume`: the `uploadId` of an upload
+        started earlier (`on_progress` reports it with `sent` and `size`)."""
+        if isinstance(source, (bytes, bytearray)):
+            data, size = bytes(source), len(source)
+
+            def read(offset: int, count: int) -> bytes:
+                return data[offset : offset + count]
+        else:
+            path = os.fspath(source)
+            size, name = os.path.getsize(path), name or os.path.basename(path)
+
+            def read(offset: int, count: int) -> bytes:
+                with open(path, "rb") as file:
+                    file.seek(offset)
+                    return file.read(count)
+
+        # the resumable upload lives outside /api/v1, beside /media/upload
+        base = f"{self.base_url}/media/uploads"
+        if resume:
+            upload_id, offset, chunk = resume, self._send(f"{base}/{resume}", "GET", {}, None)["offset"], 16 * 1024**2
+            # a piece is 16 MB on every server so far; `direct` is found out by asking for a piece's address
+            try:
+                self._send(f"{base}/{resume}/part?offset={offset}", "GET", {}, None)
+                direct = True
+            except IndravaError:
+                direct = False
+        else:
+            made = self._send(
+                base,
+                "POST",
+                {"Content-Type": "application/json"},
+                json.dumps({"name": name or "upload", "size": size, **({"clientId": client_id} if client_id else {})}).encode(),
+            )
+            upload_id, offset, chunk, direct = made["id"], 0, made["chunkBytes"], made["direct"]
+        failures = 0
+        while offset < size:
+            piece = read(offset, chunk)
+            try:
+                if direct:
+                    url = self._send(f"{base}/{upload_id}/part?offset={offset}", "GET", {}, None)["url"]
+                    # a presigned address: our bearer must not go to the store
+                    try:
+                        with self._open(urllib.request.Request(url, data=piece, method="PUT"), timeout=self.timeout):
+                            pass
+                    except urllib.error.HTTPError as error:
+                        raise IndravaError(error.code, {"message": "The storage refused a piece"}) from None
+                    offset += len(piece)
+                else:
+                    try:
+                        answer = self._send(
+                            f"{base}/{upload_id}",
+                            "PATCH",
+                            {"Upload-Offset": str(offset), "Content-Type": "application/offset+octet-stream"},
+                            piece,
+                        )
+                    except IndravaError as error:
+                        # 409: the server has more or less than we thought; it says how much
+                        if error.status != 409:
+                            raise
+                        answer = error.body
+                    offset = (answer or {}).get("offset", offset)
+                failures = 0
+            except Exception as error:
+                if isinstance(error, IndravaError) and error.status < 500 and error.status != 429:
+                    raise
+                failures += 1
+                if failures > 5:
+                    raise
+                self._sleep(2**failures)
+                # where the server is now: a piece that arrived before the line dropped is not sent again
+                offset = self._send(f"{base}/{upload_id}", "GET", {}, None)["offset"]
+            if on_progress:
+                on_progress({"uploadId": upload_id, "sent": offset, "size": size})
+        return self._send(f"{base}/{upload_id}/complete", "POST", {}, None)
+
+    def import_url(self, url: str, **options: Any) -> Any:
+        """Adds a file from a public address (`POST /media/import`)."""
+        return self.call("media.importUrl", {**options, "url": url})
+
+    def _wait(self, what: str, poll: Callable[[], Any], timeout: float, interval: float) -> Any:
+        until = time.monotonic() + timeout
+        while True:
+            found = poll()
+            if found is not None:
+                return found
+            if time.monotonic() + interval > until:
+                raise TimeoutError(f"Timed out waiting for {what}")
+            self._sleep(interval)
+            interval = min(interval * 1.5, 30)
+
+    def wait_for_media(self, id: str, *, timeout: float = 600, interval: float = 2) -> Any:
+        """The file once the library has it: waits while `GET /media/{id}` answers 404."""
+
+        def poll() -> Any:
+            try:
+                return self.call("media.get", {"id": id})
+            except IndravaError as error:
+                if error.status == 404:
+                    return None
+                raise
+
+        return self._wait(f"media {id}", poll, timeout, interval)
+
+    def wait_until_settled(self, post_id: str, *, timeout: float = 600, interval: float = 2) -> Any:
+        """The post once every channel is done: published, failed, partly published, or a draft again
+        after its `mediaAsync` files failed. Polls `GET /posts/{id}` with a growing pause (from
+        `interval` seconds to 30); the targets carry `remoteUrl`, `error` and `errorCode`.
+        Raises `TimeoutError` when `timeout` seconds pass first."""
+
+        def poll() -> Any:
+            post = self.call("posts.get", {"id": post_id})
+            # a draft with a problem: its `mediaAsync` files could not be fetched
+            settled = post["status"] in SETTLED or (post["status"] == "draft" and post.get("draftProblem"))
+            return post if settled else None
+
+        return self._wait(f"post {post_id}", poll, timeout, interval)
 
     def upload(self, content: bytes, name: str, *, content_type: str = "application/octet-stream", client_id: str | None = None) -> Any:
         """Adds a file to the media library; the answer's `id` goes into a post part's `mediaIds`."""
@@ -175,19 +316,32 @@ class AsyncClient(AsyncOperations):
         self._client = Client(api_key, **options)
         self.base_url = self._client.base_url
 
-    async def call(self, operation: str, input: dict[str, Any] | None = None, *, headers: dict[str, str] | None = None) -> Any:
-        return await asyncio.to_thread(self._client.call, operation, input, headers=headers)
+    async def call(
+        self, operation: str, input: dict[str, Any] | None = None, *, headers: dict[str, str] | None = None, full: bool = False
+    ) -> Any:
+        return await asyncio.to_thread(self._client.call, operation, input, headers=headers, full=full)
 
     async def pages(self, operation: str, input: dict[str, Any] | None = None) -> AsyncIterator[Any]:
         query = dict(input or {})
-        limit = query.setdefault("limit", 100)
+        query.setdefault("limit", 100)
         while True:
-            page = await self.call(operation, query)
+            page, query["cursor"] = await asyncio.to_thread(self._client._page, operation, query)
             for item in page:
                 yield item
-            if len(page) < limit:
+            if query["cursor"] is None:
                 return
-            query["cursor"] = page[-1]["id"]
+
+    async def upload_file(self, source: bytes | str | os.PathLike[str], name: str | None = None, **options: Any) -> Any:
+        return await asyncio.to_thread(self._client.upload_file, source, name, **options)
+
+    async def import_url(self, url: str, **options: Any) -> Any:
+        return await asyncio.to_thread(self._client.import_url, url, **options)
+
+    async def wait_for_media(self, id: str, **options: Any) -> Any:
+        return await asyncio.to_thread(self._client.wait_for_media, id, **options)
+
+    async def wait_until_settled(self, post_id: str, **options: Any) -> Any:
+        return await asyncio.to_thread(self._client.wait_until_settled, post_id, **options)
 
     async def upload(self, content: bytes, name: str, *, content_type: str = "application/octet-stream", client_id: str | None = None) -> Any:
         return await asyncio.to_thread(self._client.upload, content, name, content_type=content_type, client_id=client_id)

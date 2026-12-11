@@ -13,6 +13,8 @@ from indrava.operations import AsyncOperations, Operations
 
 
 class Response(io.BytesIO):
+    headers: dict = {}
+
     def __enter__(self):
         return self
 
@@ -29,7 +31,12 @@ def fake(*answers):
         answer = answers[len(seen) - 1]
         if isinstance(answer, Exception):
             raise answer
-        return Response(answer if isinstance(answer, bytes) else json.dumps(answer).encode())
+        headers = {}
+        if isinstance(answer, tuple):
+            answer, headers = answer
+        response = Response(answer if isinstance(answer, bytes) else json.dumps(answer).encode())
+        response.headers = headers
+        return response
 
     return opener, seen
 
@@ -41,7 +48,7 @@ def http_error(status, body, headers=None):
 def test_every_operation_has_a_sync_and_an_async_method():
     for cls in (Operations, AsyncOperations):
         assert len([n for n in vars(cls) if not n.startswith("_") and n != "call"]) == len(OPERATIONS)
-    assert len(OPERATIONS) == 270
+    assert len(OPERATIONS) == 686
 
 
 def test_build_request():
@@ -113,6 +120,54 @@ def test_pages_follow_the_cursor():
     client = Client("k", base_url="http://x", opener=opener)
     assert [p["id"] for p in client.pages("posts.list", {"limit": 2})] == ["a", "b", "c"]
     assert "cursor=b" in seen[1].full_url
+
+
+def test_pages_follow_the_next_cursor_header():
+    opener, seen = fake(([{"id": "a"}], {"X-Next-Cursor": "z"}), [{"id": "c"}])
+    client = Client("k", base_url="http://x", opener=opener)
+    assert [p["id"] for p in client.pages("posts.list", {"limit": 2})] == ["a", "c"]
+    assert "cursor=z" in seen[1].full_url and len(seen) == 2
+
+
+def test_upload_file_resumes_after_a_409():
+    opener, seen = fake(
+        {"id": "u1", "chunkBytes": 4, "direct": False},
+        http_error(409, {"offset": 2}),
+        {"offset": 6},
+        {"id": "m1"},
+    )
+    progress = []
+    client = Client("k", base_url="http://x", opener=opener)
+    assert client.upload_file(b"abcdef", "a.bin", on_progress=progress.append) == {"id": "m1"}
+    assert json.loads(seen[0].data) == {"name": "a.bin", "size": 6}
+    assert seen[2].get_header("Upload-offset") == "2" and seen[2].data == b"cdef"
+    assert seen[3].full_url == "http://x/media/uploads/u1/complete"
+    assert [p["sent"] for p in progress] == [2, 6]
+
+
+def test_upload_file_direct_puts_without_the_bearer():
+    opener, seen = fake({"id": "u1", "chunkBytes": 8, "direct": True}, {"url": "http://store/p"}, b"", {"id": "m1"})
+    assert Client("k", base_url="http://x", opener=opener).upload_file(b"abc", "a") == {"id": "m1"}
+    assert seen[2].full_url == "http://store/p" and seen[2].get_header("Authorization") is None
+
+
+def test_import_url_and_wait_for_media():
+    opener, seen = fake({"id": "m1"}, http_error(404, {"code": "NOT_FOUND"}), {"id": "m1"})
+    client = Client("k", base_url="http://x", opener=opener, sleep=lambda _: None)
+    assert client.import_url("https://e/x.png", name="x") == {"id": "m1"}
+    assert json.loads(seen[0].data) == {"name": "x", "url": "https://e/x.png"}
+    assert client.wait_for_media("m1") == {"id": "m1"} and len(seen) == 3
+
+
+def test_wait_until_settled():
+    opener, _ = fake({"status": "publishing"}, {"status": "draft"}, {"status": "partial"})
+    waits = []
+    client = Client("k", base_url="http://x", opener=opener, sleep=waits.append)
+    assert client.wait_until_settled("p1")["status"] == "partial"
+    assert waits == [2, 3.0]
+    opener, _ = fake({"status": "publishing"})
+    with pytest.raises(TimeoutError):
+        Client("k", base_url="http://x", opener=opener, sleep=waits.append).wait_until_settled("p1", timeout=1)
 
 
 def test_upload():

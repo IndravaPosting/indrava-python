@@ -5,14 +5,53 @@ from __future__ import annotations
 from typing import Any, Literal, Never, Required, TypedDict
 
 OPERATIONS: dict[str, dict[str, Any]] = {
+    "access.assign": {"method": "PUT", "path": "/settings/access/members/{userId}", "query": [], "summary": "Give a member a role and the own-posts-only switch"},
+    "access.forChannel": {"method": "GET", "path": "/channels/{id}/access", "query": [], "summary": "Who can use one channel"},
+    "access.overview": {"method": "GET", "path": "/settings/access", "query": [], "summary": "Get the workspace's access overlay"},
+    "access.removeRole": {"method": "DELETE", "path": "/settings/access/roles/{id}", "query": [], "summary": "Delete a custom role"},
+    "access.saveRole": {"method": "POST", "path": "/settings/access/roles", "query": [], "summary": "Create or update a custom role"},
+    "access.setChannel": {"method": "PUT", "path": "/settings/access/members/{userId}/channels/{channelId}", "query": [], "summary": "Set one member's level on one channel"},
+    "advocacy.advocateAdd": {"method": "POST", "path": "/advocacy/advocates", "query": [], "summary": "Add advocates by email"},
+    "advocacy.advocateAddMember": {"method": "POST", "path": "/advocacy/advocates/member", "query": [], "summary": "Add a workspace member as an advocate"},
+    "advocacy.advocateInvite": {"method": "POST", "path": "/advocacy/advocates/{id}/invite", "query": [], "summary": "Mail an advocate their link again"},
+    "advocacy.advocateLink": {"method": "POST", "path": "/advocacy/advocates/{id}/link", "query": [], "summary": "Get an advocate's personal link"},
+    "advocacy.advocateRemove": {"method": "DELETE", "path": "/advocacy/advocates/{id}", "query": [], "summary": "Remove an advocate"},
+    "advocacy.advocateReport": {"method": "GET", "path": "/advocacy/advocates/{advocateId}/report", "query": ["programId", "from", "to"], "summary": "One advocate's advocacy figures"},
+    "advocacy.advocateRevoke": {"method": "POST", "path": "/advocacy/advocates/{id}/revoke", "query": [], "summary": "Withdraw an advocate's links"},
+    "advocacy.advocateUpdate": {"method": "PATCH", "path": "/advocacy/advocates/{id}", "query": [], "summary": "Change an advocate"},
+    "advocacy.advocates": {"method": "GET", "path": "/advocacy/advocates", "query": ["programId"], "summary": "List a programme's advocates"},
+    "advocacy.feedRun": {"method": "POST", "path": "/advocacy/programs/{programId}/feed/run", "query": [], "summary": "Read the programme's feed now"},
+    "advocacy.fromPost": {"method": "POST", "path": "/advocacy/stories/from-post", "query": [], "summary": "Make a draft story from a post"},
     "advocacy.leaderboard": {"method": "GET", "path": "/advocacy/leaderboard", "query": ["programId", "from", "to"], "summary": "Advocacy leaderboard: points, shares and clicks per advocate"},
+    "advocacy.programRemove": {"method": "DELETE", "path": "/advocacy/programs/{id}", "query": [], "summary": "Delete an advocacy programme"},
+    "advocacy.programSave": {"method": "POST", "path": "/advocacy/programs", "query": [], "summary": "Create or update an advocacy programme"},
+    "advocacy.programs": {"method": "GET", "path": "/advocacy/programs", "query": [], "summary": "List advocacy programmes"},
+    "advocacy.report": {"method": "GET", "path": "/advocacy/report", "query": ["programId", "from", "to"], "summary": "Advocacy report of a programme"},
+    "advocacy.reportCsv": {"method": "GET", "path": "/advocacy/report/csv", "query": ["programId", "from", "to"], "summary": "Advocacy report as CSV"},
+    "advocacy.schedule": {"method": "POST", "path": "/advocacy/stories/{storyId}/schedule", "query": [], "summary": "Schedule a story to the caller's own channels"},
     "advocacy.stories": {"method": "GET", "path": "/advocacy/stories", "query": ["programId", "status"], "summary": "List advocacy stories"},
+    "advocacy.storyRemove": {"method": "DELETE", "path": "/advocacy/stories/{id}", "query": [], "summary": "Delete a story"},
     "advocacy.storySave": {"method": "POST", "path": "/advocacy/stories", "query": [], "summary": "Create or update an advocacy story (a draft until published)"},
+    "advocacy.storyStatus": {"method": "POST", "path": "/advocacy/stories/{id}/status", "query": [], "summary": "Publish, archive or reopen a story"},
+    "advocacy.suggestionDecide": {"method": "POST", "path": "/advocacy/suggestions/{id}/decision", "query": [], "summary": "Accept or decline a suggestion"},
+    "advocacy.suggestions": {"method": "GET", "path": "/advocacy/suggestions", "query": ["programId", "status"], "summary": "List advocates' story suggestions"},
+    "advocacy.topicRemove": {"method": "DELETE", "path": "/advocacy/topics/{id}", "query": [], "summary": "Delete a topic"},
+    "advocacy.topicSave": {"method": "POST", "path": "/advocacy/topics", "query": [], "summary": "Create or rename a topic"},
+    "advocacy.topics": {"method": "GET", "path": "/advocacy/topics", "query": ["programId"], "summary": "List a programme's topics"},
     "agent.ask": {"method": "POST", "path": "/posts/assistant", "query": [], "summary": "Ask Indrava's assistant to draft or plan posts"},
+    "ai.check": {"method": "POST", "path": "/posts/check", "query": [], "summary": "Check a post before it is scheduled"},
+    "ai.disclosure": {"method": "GET", "path": "/ai/disclosure", "query": [], "summary": "List where each platform takes an AI-generated declaration"},
+    "ai.draft": {"method": "POST", "path": "/ai/channel-drafts", "query": [], "summary": "Write a post for each channel, in each channel's voice"},
     "ai.generation": {"method": "GET", "path": "/media/generate/options", "query": [], "summary": "List the image and video generators and the credits left"},
     "ai.image": {"method": "POST", "path": "/media/generate/image", "query": [], "summary": "Generate an image into the media library"},
+    "ai.rewrite": {"method": "POST", "path": "/ai/rewrite-action", "query": [], "summary": "Rewrite a post with a named action"},
+    "ai.split": {"method": "POST", "path": "/posts/split", "query": [], "summary": "Cut a long text into thread parts that fit a channel"},
+    "ai.status": {"method": "GET", "path": "/ai/status", "query": [], "summary": "Get whether AI is available and this month's use"},
     "ai.videoStart": {"method": "POST", "path": "/media/generate/video", "query": [], "summary": "Start generating a video into the media library"},
     "ai.videoStatus": {"method": "GET", "path": "/media/generate/video/{id}", "query": [], "summary": "Get the state of a video generation"},
+    "ai.voice.get": {"method": "GET", "path": "/ai/voice", "query": ["channelId"], "summary": "Get the brand voice"},
+    "ai.voice.regenerate": {"method": "POST", "path": "/ai/voice/regenerate", "query": [], "summary": "Learn the voice again from the best posts and the examples"},
+    "ai.voice.save": {"method": "PUT", "path": "/ai/voice", "query": [], "summary": "Set the brand voice"},
     "aiTools.altText": {"method": "POST", "path": "/ai/alt-text", "query": [], "summary": "Write alt text for pictures in the media library"},
     "aiTools.check": {"method": "POST", "path": "/ai/check", "query": [], "summary": "Check a text for harmful content"},
     "aiTools.draft": {"method": "POST", "path": "/ai/draft", "query": [], "summary": "Write a post from a brief, a text or a web page"},
@@ -21,6 +60,36 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "aiTools.score": {"method": "POST", "path": "/ai/score", "query": [], "summary": "Predict how a draft will engage on a channel"},
     "aiTools.transcribe": {"method": "POST", "path": "/ai/transcribe", "query": [], "summary": "Transcribe an audio or video file"},
     "aiTools.translate": {"method": "POST", "path": "/ai/translate", "query": [], "summary": "Translate a post into one or more languages"},
+    "aiWriting.autofill.get": {"method": "GET", "path": "/ai/autofill/{channelId}", "query": [], "summary": "Get a channel's AI queue filler"},
+    "aiWriting.autofill.run": {"method": "POST", "path": "/ai/autofill/{channelId}/run", "query": [], "summary": "Fill a channel's next empty slot, or its week, now"},
+    "aiWriting.autofill.set": {"method": "PUT", "path": "/ai/autofill/{channelId}", "query": [], "summary": "Set a channel's AI queue filler"},
+    "aiWriting.batch": {"method": "POST", "path": "/ai/batch", "query": [], "summary": "Write one draft per topic for a channel"},
+    "aiWriting.catalogue": {"method": "GET", "path": "/ai/catalogue", "query": [], "summary": "List the built-in writing styles, prompt categories, prompts and commands"},
+    "aiWriting.command": {"method": "POST", "path": "/ai/command", "query": [], "summary": "Apply a free instruction to a post or a selection"},
+    "aiWriting.extract.file": {"method": "POST", "path": "/ai/extract/file", "query": [], "summary": "Read the text of a document, audio or video file"},
+    "aiWriting.extract.url": {"method": "POST", "path": "/ai/extract/url", "query": [], "summary": "Read the text of a web page or YouTube video"},
+    "aiWriting.hooks.check": {"method": "POST", "path": "/ai/hooks/check", "query": [], "summary": "Judge a post's opening line"},
+    "aiWriting.hooks.run": {"method": "POST", "path": "/ai/hooks", "query": [], "summary": "Write thread ideas, opening hooks, a rewritten hook, a story version or endings"},
+    "aiWriting.instructions.list": {"method": "GET", "path": "/ai/instructions", "query": [], "summary": "List standing instructions"},
+    "aiWriting.instructions.set": {"method": "PUT", "path": "/ai/instructions", "query": [], "summary": "Set a standing instruction for a command"},
+    "aiWriting.ownKey.get": {"method": "GET", "path": "/settings/ai-key", "query": [], "summary": "Get the workspace's own AI model"},
+    "aiWriting.ownKey.remove": {"method": "DELETE", "path": "/settings/ai-key", "query": [], "summary": "Stop using the workspace's own AI model"},
+    "aiWriting.ownKey.save": {"method": "PUT", "path": "/settings/ai-key", "query": [], "summary": "Use the workspace's own AI model"},
+    "aiWriting.predict": {"method": "POST", "path": "/ai/predict", "query": [], "summary": "Predict a draft's engagement on a channel"},
+    "aiWriting.prompts.list": {"method": "GET", "path": "/ai/prompts", "query": [], "summary": "List saved prompts"},
+    "aiWriting.prompts.remove": {"method": "DELETE", "path": "/ai/prompts/{id}", "query": [], "summary": "Delete a saved prompt"},
+    "aiWriting.prompts.save": {"method": "POST", "path": "/ai/prompts", "query": [], "summary": "Save a prompt"},
+    "aiWriting.saveDrafts": {"method": "POST", "path": "/ai/drafts", "query": [], "summary": "Save generated texts as drafts"},
+    "aiWriting.spintax": {"method": "POST", "path": "/ai/spintax", "query": [], "summary": "Rewrite a post as spintax"},
+    "aiWriting.strategy.drafts": {"method": "POST", "path": "/ai/strategy/drafts", "query": [], "summary": "Write a first batch of drafts: one per category per channel"},
+    "aiWriting.strategy.propose": {"method": "POST", "path": "/ai/strategy", "query": [], "summary": "Propose platforms, content categories and a weekly schedule"},
+    "aiWriting.translate": {"method": "POST", "path": "/ai/translations", "query": [], "summary": "Translate a post into several languages"},
+    "aiWriting.versions": {"method": "POST", "path": "/ai/versions", "query": [], "summary": "Write 3 to 5 scored versions of a post per channel"},
+    "aiWriting.voiceLearning.feedback": {"method": "POST", "path": "/ai/voice/feedback", "query": [], "summary": "Record an edit to, or rejection of, an AI text"},
+    "aiWriting.voiceLearning.fromPosts": {"method": "POST", "path": "/ai/voice/learn", "query": [], "summary": "Queue learning the voice from past posts"},
+    "aiWriting.voiceLearning.fromPostsNow": {"method": "POST", "path": "/ai/voice/learn-now", "query": [], "summary": "Learn the voice from past posts now"},
+    "aiWriting.voiceLearning.fromWebsite": {"method": "POST", "path": "/ai/voice/learn-website", "query": [], "summary": "Learn voice, audience and products from a web page"},
+    "analytics.allPosts": {"method": "GET", "path": "/analytics/all-posts", "query": ["from", "to", "timezone", "channelIds", "source"], "summary": "Every post of a period, made in Indrava or found on the platform"},
     "analytics.audience": {"method": "GET", "path": "/analytics/channels/{id}/audience", "query": [], "summary": "A channel's audience by age, gender, country, city and language"},
     "analytics.bestTime": {"method": "GET", "path": "/analytics/best-time", "query": ["from", "to", "timezone", "channelIds", "source"], "summary": "The weekdays and hours whose posts did best in a period"},
     "analytics.breakdowns": {"method": "GET", "path": "/analytics/breakdowns", "query": ["from", "to", "timezone", "channelIds", "source"], "summary": "Hashtags, post types, lengths, hooks, authors, frequency and rates of a period"},
@@ -29,33 +98,106 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "analytics.export": {"method": "GET", "path": "/analytics/export", "query": ["from", "to", "timezone", "channelIds", "source", "table", "format", "channelId", "days"], "summary": "Export one analytics table as CSV, Markdown or an Excel workbook"},
     "analytics.lookup": {"method": "GET", "path": "/analytics/posts/lookup", "query": ["url"], "summary": "The numbers of one post, found by its link"},
     "analytics.overview": {"method": "GET", "path": "/analytics/overview", "query": ["from", "to", "timezone", "channelIds", "source"], "summary": "Totals for a period, with change against the period before"},
+    "analytics.platforms": {"method": "GET", "path": "/analytics/platforms", "query": [], "summary": "List the platforms that report numbers"},
+    "analytics.postTotals": {"method": "GET", "path": "/analytics/post-totals", "query": [], "summary": "Latest totals of each post published in the last 90 days"},
+    "analytics.postsLatest": {"method": "GET", "path": "/analytics/posts/latest", "query": ["postIds"], "summary": "The latest numbers of many posts, per channel"},
+    "analytics.report": {"method": "GET", "path": "/analytics/report", "query": ["from", "to", "timezone", "channelIds", "source"], "summary": "Everything a client report needs for one period"},
     "analytics.syncExternal": {"method": "POST", "path": "/analytics/sync-external", "query": [], "summary": "Read posts made outside Indrava and the audience split now"},
+    "analytics.syncStatus": {"method": "GET", "path": "/analytics/sync-status", "query": [], "summary": "When the numbers were last read and when the next reads run"},
     "analytics.tags": {"method": "GET", "path": "/analytics/tags", "query": ["from", "to", "timezone", "channelIds", "source"], "summary": "Performance per tag in a period"},
     "analytics.topPosts": {"method": "GET", "path": "/analytics/posts", "query": ["from", "to", "timezone", "channelIds", "source", "limit"], "summary": "The best-performing posts of a period"},
+    "analyticsPrefs.addAnnotation": {"method": "POST", "path": "/analytics/annotations", "query": [], "summary": "Add a note to the charts on one day"},
+    "analyticsPrefs.annotations": {"method": "GET", "path": "/analytics/annotations", "query": ["from", "to", "channelId"], "summary": "Chart notes of a period"},
+    "analyticsPrefs.goals": {"method": "GET", "path": "/analytics/goals", "query": [], "summary": "List the workspace's metric goals"},
+    "analyticsPrefs.metricSet": {"method": "GET", "path": "/analytics/metric-set", "query": [], "summary": "The analytics tiles and columns the caller chose"},
+    "analyticsPrefs.refreshTakeaway": {"method": "POST", "path": "/analytics/takeaways/{channelId}/refresh", "query": [], "summary": "Score one channel's week again now"},
+    "analyticsPrefs.removeAnnotation": {"method": "DELETE", "path": "/analytics/annotations/{id}", "query": [], "summary": "Delete a chart note"},
+    "analyticsPrefs.removeGoal": {"method": "DELETE", "path": "/settings/analytics-goals/{metric}", "query": [], "summary": "Remove the goal of one metric"},
+    "analyticsPrefs.saveMetricSet": {"method": "PUT", "path": "/analytics/metric-set", "query": [], "summary": "Choose the analytics tiles and columns to show"},
+    "analyticsPrefs.setGoal": {"method": "PUT", "path": "/settings/analytics-goals", "query": [], "summary": "Set the goal of one metric"},
     "analyticsPrefs.takeaways": {"method": "GET", "path": "/analytics/takeaways", "query": [], "summary": "The weekly score and suggestions of each channel"},
     "approvals.decide": {"method": "POST", "path": "/approvals/{postId}/decision", "query": [], "summary": "Approve or reject a post that is awaiting approval"},
     "approvals.decideMany": {"method": "POST", "path": "/approvals/decisions", "query": [], "summary": "Approve or reject up to 100 posts at once"},
     "approvals.list": {"method": "GET", "path": "/approvals", "query": ["status", "postId", "approverId", "clientId", "step"], "summary": "List approval requests (pending ones unless `status` says otherwise)"},
+    "approvals.recordElsewhere": {"method": "POST", "path": "/settings/approvals/record", "query": [], "summary": "Record an approval given outside Indrava"},
     "approvals.requestMany": {"method": "POST", "path": "/posts/submissions", "query": [], "summary": "Submit up to 100 drafts for approval in one call"},
+    "approvals.settings.get": {"method": "GET", "path": "/settings/approvals", "query": ["clientId"], "summary": "Get the approval workflow of the workspace or one client"},
+    "approvals.settings.set": {"method": "PUT", "path": "/settings/approvals", "query": [], "summary": "Set the approval workflow of the workspace or one client"},
     "approvals.submit": {"method": "POST", "path": "/posts/{postId}/submit", "query": [], "summary": "Submit a draft: for approval, or straight to the calendar when none is needed"},
     "approvals.withdraw": {"method": "POST", "path": "/posts/{postId}/withdraw", "query": [], "summary": "Take a post back from approval: it becomes a draft again"},
+    "approvals.workflows.list": {"method": "GET", "path": "/settings/approvals/workflows", "query": [], "summary": "List named approval workflows"},
+    "approvals.workflows.remove": {"method": "DELETE", "path": "/settings/approvals/workflows/{id}", "query": [], "summary": "Delete a named approval workflow"},
+    "approvals.workflows.save": {"method": "POST", "path": "/settings/approvals/workflows", "query": [], "summary": "Create or replace a named approval workflow"},
+    "audit.actions": {"method": "GET", "path": "/settings/audit/actions", "query": [], "summary": "List the actions the audit trail records"},
+    "audit.list": {"method": "GET", "path": "/settings/audit", "query": ["actorId", "action", "cursor"], "summary": "List the workspace's audit trail"},
+    "automations.commentProviders": {"method": "GET", "path": "/automations/comment-providers", "query": [], "summary": "Platforms comment rules work on"},
     "automations.contacts": {"method": "GET", "path": "/automations/contacts", "query": ["q", "ruleId", "limit"], "summary": "People who gave an address in an automation flow"},
+    "automations.contactsCsv": {"method": "GET", "path": "/automations/contacts/csv", "query": ["q", "ruleId"], "summary": "Flow contacts as CSV"},
+    "automations.defaults": {"method": "GET", "path": "/automations/defaults", "query": [], "summary": "Rules each channel's new posts join by default"},
     "automations.deletePublished": {"method": "DELETE", "path": "/posts/{id}/published", "query": [], "summary": "Delete a published post at the platform (the post stays in Indrava)"},
     "automations.editPublished": {"method": "PATCH", "path": "/posts/{id}/published", "query": [], "summary": "Edit the text of a published post at the platform"},
     "automations.followUps": {"method": "GET", "path": "/automations/follow-ups", "query": ["from", "to"], "summary": "Quotes, reposts and plugs still to go out in a time range"},
+    "automations.forPost": {"method": "GET", "path": "/automations/posts/{postId}", "query": [], "summary": "The rules a post can be picked for"},
     "automations.history": {"method": "GET", "path": "/automations/history", "query": ["ruleId", "status", "from", "to", "limit", "before"], "summary": "Automation run history across rules, filtered by rule, status and dates"},
+    "automations.jobsForPost": {"method": "GET", "path": "/automations/posts/{postId}/jobs", "query": [], "summary": "A post's timed automation jobs"},
     "automations.list": {"method": "GET", "path": "/automations", "query": [], "summary": "List automation rules"},
     "automations.numbers": {"method": "GET", "path": "/automations/numbers", "query": [], "summary": "Per rule: triggered, sent, answered, failed, link clicks and each flow step"},
+    "automations.pick": {"method": "POST", "path": "/automations/{ruleId}/posts", "query": [], "summary": "Pick a post for a rule, or take it out"},
     "automations.postRanking": {"method": "GET", "path": "/automations/posts", "query": ["ruleId", "limit"], "summary": "Posts ranked by how many automation runs they brought"},
+    "automations.recap": {"method": "GET", "path": "/automations/{ruleId}/recap", "query": [], "summary": "A direct-message campaign's recap"},
     "automations.remove": {"method": "DELETE", "path": "/automations/{id}", "query": [], "summary": "Delete an automation rule and its run history"},
+    "automations.reorder": {"method": "POST", "path": "/automations/order", "query": [], "summary": "Set the order rules see a message in"},
+    "automations.repostProviders": {"method": "GET", "path": "/automations/repost-providers", "query": [], "summary": "Platforms a repost action works on"},
     "automations.runs": {"method": "GET", "path": "/automations/{ruleId}/runs", "query": [], "summary": "A rule's 50 newest runs: what it did, or why it could not"},
     "automations.save": {"method": "POST", "path": "/automations", "query": [], "summary": "Create an automation rule, or with `id` change one"},
+    "automations.saveRule": {"method": "POST", "path": "/automations/rules", "query": [], "summary": "Create a rule-builder rule, or with `id` change one"},
+    "automations.setDefaults": {"method": "PUT", "path": "/automations/defaults/{channelId}", "query": [], "summary": "Set the rules a channel's new posts join"},
+    "automations.templates": {"method": "GET", "path": "/automations/templates", "query": [], "summary": "Ready-made rule structures"},
+    "automations.test": {"method": "POST", "path": "/automations/test", "query": [], "summary": "Try a comment rule without saving it"},
+    "automations.usage": {"method": "GET", "path": "/automations/usage", "query": [], "summary": "Automatic answers used this month"},
+    "billing.invoices": {"method": "GET", "path": "/settings/billing/invoices", "query": [], "summary": "List the workspace's invoices"},
+    "billing.preview": {"method": "GET", "path": "/settings/billing/preview", "query": ["plan", "interval"], "summary": "Preview the next invoice after a plan change"},
+    "billing.retention": {"method": "GET", "path": "/settings/billing/retention", "query": [], "summary": "The discount offered in place of cancelling"},
+    "billing.status": {"method": "GET", "path": "/usage/billing", "query": [], "summary": "The workspace's plan, usage of each limit and the plans on offer"},
+    "bio.clone": {"method": "POST", "path": "/links/bio/{id}/clone", "query": [], "summary": "Copy a page under a new address"},
+    "bio.importLinktree": {"method": "POST", "path": "/links/bio/import-linktree", "query": [], "summary": "Read a public Linktree page into a draft"},
+    "bio.importPosts": {"method": "POST", "path": "/links/bio/import-posts", "query": [], "summary": "Add a channel's last 50 posts to the grid"},
     "bio.list": {"method": "GET", "path": "/links/bio", "query": [], "summary": "List link-in-bio pages with their public addresses"},
+    "bio.postLinks": {"method": "GET", "path": "/links/bio/posts/{postId}", "query": [], "summary": "A post's links in the page grid"},
+    "bio.preview": {"method": "POST", "path": "/links/bio/preview", "query": [], "summary": "Render an unsaved page as HTML"},
+    "bio.remove": {"method": "DELETE", "path": "/links/bio/{id}", "query": [], "summary": "Delete a link-in-bio page"},
+    "bio.removeSignup": {"method": "DELETE", "path": "/links/bio/signups/{id}", "query": [], "summary": "Delete one sign-up"},
+    "bio.save": {"method": "POST", "path": "/links/bio", "query": [], "summary": "Create or replace a link-in-bio page"},
+    "bio.setPostLinks": {"method": "PUT", "path": "/links/bio/posts/{postId}", "query": [], "summary": "Put a post in the page grid with its links"},
+    "bio.signups": {"method": "GET", "path": "/links/bio/{id}/signups", "query": ["limit", "offset"], "summary": "List the addresses left in a page's sign-up form"},
+    "bio.signupsCsv": {"method": "GET", "path": "/links/bio/{id}/signups.csv", "query": [], "summary": "A page's sign-ups as CSV"},
     "bio.stats": {"method": "GET", "path": "/links/bio/{id}/stats", "query": ["from", "to"], "summary": "Views, clicks and click-through of a bio page"},
+    "bio.statsCsv": {"method": "GET", "path": "/links/bio/{id}/stats.csv", "query": ["from", "to"], "summary": "A page's numbers as CSV"},
+    "board.assign": {"method": "POST", "path": "/posts/board/assignee", "query": [], "summary": "Assign posts to a member"},
+    "board.assignments": {"method": "GET", "path": "/posts/board/assignments", "query": ["postIds"], "summary": "Stage and assignee of posts"},
+    "board.freeSlots": {"method": "GET", "path": "/slots/{channelId}/free", "query": ["count", "except"], "summary": "Next free posting times of a channel"},
+    "board.grid": {"method": "GET", "path": "/posts/board/grid/{channelId}", "query": ["limit"], "summary": "A channel's feed grid"},
+    "board.setStage": {"method": "POST", "path": "/posts/board/stage", "query": [], "summary": "Move posts to a stage"},
+    "board.stageRemove": {"method": "DELETE", "path": "/settings/board-stages/{id}", "query": [], "summary": "Delete a board stage"},
+    "board.stageReorder": {"method": "PUT", "path": "/settings/board-stages/order", "query": [], "summary": "Reorder the board's stages"},
+    "board.stageSave": {"method": "POST", "path": "/settings/board-stages", "query": [], "summary": "Create or rename a board stage"},
+    "board.stages": {"method": "GET", "path": "/posts/board/stages", "query": [], "summary": "List the board's stages"},
+    "brandKit.get": {"method": "GET", "path": "/designs/brand-kit", "query": ["clientId"], "summary": "The brand kit templates are filled with"},
+    "brandKit.reset": {"method": "DELETE", "path": "/settings/brand-kit", "query": [], "summary": "Reset the brand kit"},
+    "brandKit.save": {"method": "PUT", "path": "/settings/brand-kit", "query": [], "summary": "Save the brand kit"},
+    "branding.clear": {"method": "DELETE", "path": "/settings/branding", "query": [], "summary": "Clear the white-label brand"},
+    "branding.get": {"method": "GET", "path": "/settings/branding/current", "query": [], "summary": "The brand the app shows the caller"},
+    "branding.save": {"method": "PUT", "path": "/settings/branding", "query": [], "summary": "Save the white-label brand"},
+    "branding.settings": {"method": "GET", "path": "/settings/branding", "query": ["clientId"], "summary": "The stored white-label brand"},
+    "broadcasts.campaigns.history": {"method": "GET", "path": "/broadcasts/campaigns/{campaignId}/history", "query": [], "summary": "What went out under a broadcast campaign, per partner"},
+    "broadcasts.campaigns.list": {"method": "GET", "path": "/broadcasts/campaigns", "query": [], "summary": "List broadcast campaigns"},
+    "broadcasts.campaigns.remove": {"method": "DELETE", "path": "/broadcasts/campaigns/{id}", "query": [], "summary": "Delete a broadcast campaign"},
+    "broadcasts.campaigns.save": {"method": "POST", "path": "/broadcasts/campaigns", "query": [], "summary": "Create a broadcast campaign, or change one with `id`"},
     "broadcasts.export": {"method": "GET", "path": "/broadcasts/export", "query": [], "summary": "Export broadcast groups and saved messages"},
     "broadcasts.groups.change": {"method": "POST", "path": "/broadcasts/groups/{id}/members/change", "query": [], "summary": "Add partners to a group or remove some"},
     "broadcasts.groups.list": {"method": "GET", "path": "/broadcasts/groups", "query": [], "summary": "List broadcast groups"},
     "broadcasts.groups.members": {"method": "PUT", "path": "/broadcasts/groups/{id}/members", "query": [], "summary": "Set a group's partners"},
+    "broadcasts.groups.patch": {"method": "PATCH", "path": "/broadcasts/groups/{id}", "query": [], "summary": "Change some fields of a broadcast group"},
     "broadcasts.groups.remove": {"method": "DELETE", "path": "/broadcasts/groups/{id}", "query": [], "summary": "Delete a broadcast group"},
     "broadcasts.groups.save": {"method": "POST", "path": "/broadcasts/groups", "query": [], "summary": "Create or update a broadcast group"},
     "broadcasts.import": {"method": "POST", "path": "/broadcasts/import", "query": [], "summary": "Import broadcast groups and saved messages from JSON"},
@@ -65,9 +207,12 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "broadcasts.messages.restore": {"method": "POST", "path": "/broadcasts/messages/{id}/restore", "query": [], "summary": "Restore an earlier version of a saved message"},
     "broadcasts.messages.save": {"method": "POST", "path": "/broadcasts/messages", "query": [], "summary": "Create or update a saved broadcast message"},
     "broadcasts.messages.versions": {"method": "GET", "path": "/broadcasts/messages/{id}/versions", "query": [], "summary": "List a saved message's versions"},
+    "broadcasts.partners.bulk": {"method": "POST", "path": "/broadcasts/partners/bulk", "query": [], "summary": "Change the same fields on many broadcast partners"},
+    "broadcasts.partners.check": {"method": "POST", "path": "/broadcasts/partners/check", "query": [], "summary": "Check partner webhooks without posting"},
     "broadcasts.partners.export": {"method": "GET", "path": "/broadcasts/partners/export", "query": ["format", "groupId"], "summary": "Export broadcast partners"},
     "broadcasts.partners.import": {"method": "POST", "path": "/broadcasts/partners/import", "query": [], "summary": "Import broadcast partners from CSV or JSON"},
     "broadcasts.partners.list": {"method": "GET", "path": "/broadcasts/partners", "query": [], "summary": "List broadcast partners"},
+    "broadcasts.partners.patch": {"method": "PATCH", "path": "/broadcasts/partners/{id}", "query": [], "summary": "Change some fields of a broadcast partner"},
     "broadcasts.partners.remove": {"method": "DELETE", "path": "/broadcasts/partners/{id}", "query": [], "summary": "Delete a broadcast partner"},
     "broadcasts.partners.save": {"method": "POST", "path": "/broadcasts/partners", "query": [], "summary": "Create or update a broadcast partner"},
     "broadcasts.partners.test": {"method": "POST", "path": "/broadcasts/partners/{id}/test", "query": [], "summary": "Send a test message to one partner"},
@@ -75,6 +220,7 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "broadcasts.posts.editAll": {"method": "POST", "path": "/broadcasts/posts/{postId}/edit-all", "query": [], "summary": "Edit the message in every partner's server"},
     "broadcasts.posts.retryFailed": {"method": "POST", "path": "/broadcasts/posts/{postId}/retry-failed", "query": [], "summary": "Resend to the partners that failed"},
     "broadcasts.preview": {"method": "POST", "path": "/broadcasts/preview", "query": [], "summary": "Preview a broadcast for one partner"},
+    "broadcasts.sendTest": {"method": "POST", "path": "/broadcasts/send-test", "query": [], "summary": "Send a group's broadcast to its test webhook"},
     "broadcasts.sends.list": {"method": "GET", "path": "/broadcasts/sends", "query": ["postId", "partnerId", "status", "limit"], "summary": "List what each partner received"},
     "broadcasts.settings.get": {"method": "GET", "path": "/broadcasts/settings", "query": [], "summary": "Broadcast settings"},
     "broadcasts.settings.save": {"method": "PUT", "path": "/broadcasts/settings", "query": [], "summary": "Change broadcast settings"},
@@ -83,25 +229,49 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "broadcasts.webhooks.remove": {"method": "DELETE", "path": "/broadcasts/webhooks/{id}", "query": [], "summary": "Delete an extra broadcast webhook"},
     "broadcasts.webhooks.test": {"method": "POST", "path": "/broadcasts/webhooks/{id}/test", "query": [], "summary": "Send a test message to one extra webhook"},
     "broadcasts.webhooks.update": {"method": "PATCH", "path": "/broadcasts/webhooks/{id}", "query": [], "summary": "Change an extra broadcast webhook"},
+    "bulk.createRow": {"method": "POST", "path": "/posts/bulk/row", "query": [], "summary": "Import one row"},
     "bulk.export": {"method": "GET", "path": "/posts/export/plan", "query": ["format", "timezone", "status", "from", "to", "channelIds", "clientId", "tagId"], "summary": "Export the plan as a CSV"},
     "bulk.import": {"method": "POST", "path": "/posts/import", "query": [], "summary": "Import many posts from a CSV or a list of rows"},
+    "bulk.links": {"method": "POST", "path": "/posts/bulk/links", "query": [], "summary": "Read the title and description of many addresses"},
+    "bulk.pinterest": {"method": "POST", "path": "/posts/bulk/pinterest", "query": [], "summary": "Send one pin to many boards"},
     "bulk.template": {"method": "GET", "path": "/posts/import/template", "query": ["format"], "summary": "Download the CSV template for bulk import"},
+    "bulk.validate": {"method": "POST", "path": "/posts/bulk/validate", "query": [], "summary": "Check import rows without creating anything"},
+    "campaigns.attach": {"method": "POST", "path": "/posts/campaigns/{campaignId}/posts", "query": [], "summary": "Add posts to a campaign"},
+    "campaigns.detach": {"method": "POST", "path": "/posts/campaigns/{campaignId}/posts/remove", "query": [], "summary": "Take posts out of a campaign"},
+    "campaigns.forPosts": {"method": "GET", "path": "/posts/campaigns/by-post", "query": ["postIds"], "summary": "Campaigns of some posts"},
+    "campaigns.get": {"method": "GET", "path": "/posts/campaigns/{id}", "query": [], "summary": "Get a campaign with its numbers"},
+    "campaigns.insights": {"method": "POST", "path": "/posts/campaigns/{id}/insights", "query": [], "summary": "Write a campaign's summary with AI"},
+    "campaigns.list": {"method": "GET", "path": "/posts/campaigns", "query": [], "summary": "List campaigns"},
+    "campaigns.remove": {"method": "DELETE", "path": "/posts/campaigns/{id}", "query": [], "summary": "Delete a campaign"},
+    "campaigns.save": {"method": "POST", "path": "/posts/campaigns", "query": [], "summary": "Create or update a campaign"},
+    "campaigns.share": {"method": "POST", "path": "/posts/campaigns/{id}/share", "query": [], "summary": "Make a public link to a campaign"},
+    "campaigns.unshare": {"method": "DELETE", "path": "/posts/campaigns/{id}/share", "query": [], "summary": "Withdraw a campaign's public link"},
+    "channelMove.move": {"method": "POST", "path": "/channels/move", "query": [], "summary": "Move channels, with their logins and history, to another workspace you manage"},
+    "channelMove.options": {"method": "POST", "path": "/channels/move/options", "query": [], "summary": "The workspaces these channels can move to, and the channels that go with them"},
+    "channelMove.workspace": {"method": "POST", "path": "/channels/move/workspace", "query": [], "summary": "Create a workspace you administer, to move channels into"},
     "channelSets.list": {"method": "GET", "path": "/sets", "query": [], "summary": "List channel sets"},
     "channelSets.remove": {"method": "DELETE", "path": "/sets/{id}", "query": [], "summary": "Delete a channel set"},
     "channelSets.save": {"method": "POST", "path": "/sets", "query": [], "summary": "Create or update a channel set"},
     "channels.connect": {"method": "POST", "path": "/channels/connect", "query": [], "summary": "Connect a channel with credential fields"},
     "channels.disable": {"method": "POST", "path": "/channels/{id}/disable", "query": [], "summary": "Pause a channel"},
     "channels.enable": {"method": "POST", "path": "/channels/{id}/enable", "query": [], "summary": "Resume a paused channel"},
-    "channels.fieldOptions": {"method": "GET", "path": "/channels/{channelId}/options", "query": ["field", "query", "settings"], "summary": "List the choices of a live settings field"},
+    "channels.fieldOptions": {"method": "GET", "path": "/channels/{channelId}/options", "query": ["field", "query", "settings"], "summary": "List the choices of the live settings fields"},
+    "channels.fieldOptionsQuery": {"method": "POST", "path": "/channels/{channelId}/options", "query": [], "summary": "List the choices of a live settings field, the form's values in the body"},
     "channels.get": {"method": "GET", "path": "/channels/{id}", "query": [], "summary": "Get one channel with its platform's rules"},
     "channels.impact": {"method": "GET", "path": "/channels/{id}/impact", "query": [], "summary": "What removing or pausing a channel touches"},
-    "channels.list": {"method": "GET", "path": "/channels", "query": ["clientId"], "summary": "List connected channels"},
+    "channels.list": {"method": "GET", "path": "/channels", "query": ["clientId", "provider", "status"], "summary": "List connected channels"},
     "channels.providers": {"method": "GET", "path": "/channels/providers", "query": [], "summary": "List the platforms Indrava can post to"},
     "channels.remove": {"method": "DELETE", "path": "/channels/{id}", "query": [], "summary": "Remove a channel"},
-    "channels.rename": {"method": "PATCH", "path": "/channels/{id}", "query": [], "summary": "Give a channel a display name of your own"},
+    "channels.rename": {"method": "PATCH", "path": "/channels/{id}", "query": [], "summary": "Rename a channel or set the post settings its posts start with"},
     "channels.setPreferences": {"method": "PUT", "path": "/channels/{id}/preferences", "query": [], "summary": "Save a channel's own preferences"},
+    "channels.setPrivate": {"method": "PUT", "path": "/channels/{id}/private", "query": [], "summary": "Make a channel private to the caller, or release it"},
     "channels.updateCredentials": {"method": "PUT", "path": "/channels/{id}/credentials", "query": [], "summary": "Replace the credentials of a channel that connects with fields"},
+    "clients.assign": {"method": "POST", "path": "/clients/assign", "query": [], "summary": "Move channels and posts to a client, or to none with `clientId: null`"},
     "clients.list": {"method": "GET", "path": "/clients", "query": [], "summary": "List clients"},
+    "clients.members.list": {"method": "GET", "path": "/clients/members", "query": [], "summary": "List members limited to some clients"},
+    "clients.members.set": {"method": "PUT", "path": "/clients/members/{userId}", "query": [], "summary": "Limit a member to some clients"},
+    "clients.remove": {"method": "DELETE", "path": "/clients/{id}", "query": [], "summary": "Delete a client; its channels and posts stay, without a client"},
+    "clients.save": {"method": "POST", "path": "/clients", "query": [], "summary": "Create a client, or rename one with `id`"},
     "comments.add": {"method": "POST", "path": "/posts/{postId}/comments", "query": [], "summary": "Comment on a post, or on a passage of it, or suggest an edit"},
     "comments.edit": {"method": "PATCH", "path": "/posts/comments/{id}", "query": [], "summary": "Edit your own comment"},
     "comments.list": {"method": "GET", "path": "/posts/{postId}/comments", "query": [], "summary": "List a post's comments"},
@@ -110,17 +280,75 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "comments.resolve": {"method": "POST", "path": "/posts/comments/{id}/resolve", "query": [], "summary": "Settle or reopen a comment thread"},
     "comments.suggestion": {"method": "POST", "path": "/posts/comments/{id}/suggestion", "query": [], "summary": "Accept or reject a suggested edit"},
     "competitors.add": {"method": "POST", "path": "/competitors", "query": [], "summary": "Follow a public account as a competitor"},
+    "competitors.detail": {"method": "GET", "path": "/competitors/{id}", "query": [], "summary": "One competitor in detail"},
     "competitors.list": {"method": "GET", "path": "/competitors", "query": [], "summary": "List the followed competitors with their numbers"},
+    "competitors.networks": {"method": "GET", "path": "/competitors/networks", "query": [], "summary": "List networks whose accounts can be followed"},
+    "competitors.refresh": {"method": "POST", "path": "/competitors/{id}/refresh", "query": [], "summary": "Read a competitor's numbers now"},
+    "competitors.remove": {"method": "DELETE", "path": "/competitors/{id}", "query": [], "summary": "Stop following a competitor"},
+    "competitors.star": {"method": "POST", "path": "/competitors/{id}/star", "query": [], "summary": "Star or unstar a competitor"},
+    "compose.linkCard": {"method": "GET", "path": "/posts/link-card", "query": ["url"], "summary": "Get a public page's link card"},
+    "compose.mediaProblems": {"method": "POST", "path": "/posts/media-problems", "query": [], "summary": "Check attached media against each channel"},
+    "compose.stagger": {"method": "POST", "path": "/posts/{postId}/stagger", "query": [], "summary": "Spread a scheduled post over its channels"},
+    "composePrefs.channelDefaults": {"method": "GET", "path": "/publishing/channel-defaults", "query": [], "summary": "List each channel's default post settings"},
+    "composePrefs.finishers": {"method": "GET", "path": "/publishing/finishers", "query": [], "summary": "List saved closing posts"},
+    "composePrefs.get": {"method": "GET", "path": "/publishing/compose-preferences", "query": [], "summary": "Get the caller's composer preferences"},
+    "composePrefs.removeFinisher": {"method": "DELETE", "path": "/publishing/finishers/{id}", "query": [], "summary": "Delete a closing post"},
+    "composePrefs.saveChannelDefault": {"method": "PUT", "path": "/publishing/channel-defaults/{channelId}", "query": [], "summary": "Replace a channel's default post settings"},
+    "composePrefs.saveFinisher": {"method": "POST", "path": "/publishing/finishers", "query": [], "summary": "Create or update a closing post"},
+    "composePrefs.set": {"method": "PATCH", "path": "/publishing/compose-preferences", "query": [], "summary": "Change the caller's composer preferences"},
+    "composePrefs.setUndo": {"method": "PUT", "path": "/settings/undo-window", "query": [], "summary": "Set how long publish-now waits so it can be undone"},
+    "connections.client": {"method": "GET", "path": "/channels/own-app/{provider}", "query": [], "summary": "The workspace's own app for a platform"},
     "connections.complete": {"method": "POST", "path": "/channels/oauth/complete", "query": [], "summary": "Finish an OAuth connection after the sign-in"},
-    "connections.inviteLink.create": {"method": "POST", "path": "/channels/invites", "query": [], "summary": "Create a one-hour link that lets someone without an account connect a channel"},
+    "connections.inviteLink.create": {"method": "POST", "path": "/channels/invites", "query": [], "summary": "Create a link that lets someone without an account connect a channel"},
+    "connections.inviteLink.get": {"method": "GET", "path": "/channels/invites/{id}", "query": [], "summary": "Whether a connect link was used, and the channels it connected"},
     "connections.inviteLink.list": {"method": "GET", "path": "/channels/invites", "query": [], "summary": "List the connect links that still work"},
     "connections.inviteLink.revoke": {"method": "DELETE", "path": "/channels/invites/{id}", "query": [], "summary": "Stop a connect link from working"},
     "connections.reconnect": {"method": "POST", "path": "/channels/{channelId}/reconnect", "query": [], "summary": "Get a hosted link that signs a channel in again"},
+    "connections.setClient": {"method": "PUT", "path": "/channels/own-app/{provider}", "query": [], "summary": "Use the workspace's own app for a platform"},
     "connections.start": {"method": "POST", "path": "/channels/oauth/start", "query": [], "summary": "Get the sign-in URL that connects a channel on an OAuth platform"},
     "connections.status": {"method": "GET", "path": "/channels/{channelId}/status", "query": [], "summary": "Live state of a channel's connection"},
+    "contacts.addNote": {"method": "POST", "path": "/inbox/contacts/{id}/notes", "query": [], "summary": "Add a note to a contact"},
+    "contacts.exportCsv": {"method": "GET", "path": "/inbox/contacts/csv", "query": ["q", "vip", "warm", "listId"], "summary": "Contacts as CSV"},
+    "contacts.get": {"method": "GET", "path": "/inbox/contacts/{id}", "query": [], "summary": "One contact's profile"},
+    "contacts.list": {"method": "GET", "path": "/inbox/contacts", "query": ["q", "vip", "warm", "listId", "limit", "offset"], "summary": "List contacts"},
+    "contacts.lists.create": {"method": "POST", "path": "/inbox/contact-lists", "query": [], "summary": "Create a contact list"},
+    "contacts.lists.list": {"method": "GET", "path": "/inbox/contact-lists", "query": [], "summary": "List contact lists"},
+    "contacts.lists.members": {"method": "POST", "path": "/inbox/contact-lists/{id}/members", "query": [], "summary": "Add contacts to a hand-made list, or take them off"},
+    "contacts.lists.rebuild": {"method": "POST", "path": "/inbox/contact-lists/{id}/rebuild", "query": [], "summary": "Refill a list that fills itself"},
+    "contacts.lists.remove": {"method": "DELETE", "path": "/inbox/contact-lists/{id}", "query": [], "summary": "Delete a contact list"},
+    "contacts.merge": {"method": "POST", "path": "/inbox/contacts/{id}/merge", "query": [], "summary": "Merge another contact into this one"},
+    "contacts.total": {"method": "GET", "path": "/inbox/contacts/total", "query": [], "summary": "How many contacts there are"},
+    "contacts.update": {"method": "PATCH", "path": "/inbox/contacts/{id}", "query": [], "summary": "Change a contact"},
+    "designs.carousel": {"method": "POST", "path": "/designs/carousel", "query": [], "summary": "Write carousels with AI and lay them out"},
+    "designs.fill": {"method": "POST", "path": "/designs/templates/{templateId}/fill", "query": [], "summary": "Fill a template with the brand kit and inputs"},
+    "designs.fromLink": {"method": "POST", "path": "/designs/from-link", "query": [], "summary": "Read a web page as card material"},
+    "designs.fromPost": {"method": "POST", "path": "/designs/from-post", "query": [], "summary": "Read a post on X, Bluesky or Mastodon as card material"},
+    "designs.get": {"method": "GET", "path": "/designs/{id}", "query": [], "summary": "Get one design with its document"},
+    "designs.list": {"method": "GET", "path": "/designs", "query": [], "summary": "List designs"},
+    "designs.missingMedia": {"method": "GET", "path": "/designs/missing-media", "query": ["ids"], "summary": "Which of these media files no longer exist"},
+    "designs.remove": {"method": "DELETE", "path": "/designs/{id}", "query": [], "summary": "Delete a design"},
     "designs.render": {"method": "POST", "path": "/designs/render", "query": [], "summary": "Render a template into library images"},
     "designs.renderStatus": {"method": "GET", "path": "/designs/render/{id}", "query": [], "summary": "Get the state of a render"},
+    "designs.save": {"method": "POST", "path": "/designs", "query": [], "summary": "Create or update a design"},
     "designs.templates.list": {"method": "GET", "path": "/designs/templates", "query": [], "summary": "List design templates"},
+    "designs.templates.remove": {"method": "DELETE", "path": "/designs/templates/{id}", "query": [], "summary": "Delete a workspace template"},
+    "designs.templates.save": {"method": "POST", "path": "/designs/templates", "query": [], "summary": "Save a page of a design as a workspace template"},
+    "destinations.create": {"method": "POST", "path": "/settings/destinations", "query": [], "summary": "Add a chat destination"},
+    "destinations.kinds": {"method": "GET", "path": "/settings/destinations/kinds", "query": [], "summary": "List the kinds of news a destination can take"},
+    "destinations.list": {"method": "GET", "path": "/settings/destinations", "query": [], "summary": "List chat destinations for notifications"},
+    "destinations.remove": {"method": "DELETE", "path": "/settings/destinations/{id}", "query": [], "summary": "Delete a chat destination"},
+    "destinations.test": {"method": "POST", "path": "/settings/destinations/test", "query": [], "summary": "Send a test message to a chat destination"},
+    "destinations.update": {"method": "PATCH", "path": "/settings/destinations/{id}", "query": [], "summary": "Rename a chat destination, change its kinds or switch it"},
+    "developers.info": {"method": "GET", "path": "/settings/developers", "query": [], "summary": "API facts: base URL, scopes and app events"},
+    "drips.approve": {"method": "POST", "path": "/publishing/drips/runs/{id}/approve", "query": [], "summary": "Schedule a drip run's posts"},
+    "drips.discard": {"method": "POST", "path": "/publishing/drips/runs/{id}/discard", "query": [], "summary": "Discard a drip run"},
+    "drips.editRun": {"method": "PUT", "path": "/publishing/drips/runs/{id}", "query": [], "summary": "Edit a drip run in review"},
+    "drips.removeTemplate": {"method": "DELETE", "path": "/publishing/drips/templates/{id}", "query": [], "summary": "Delete a drip template"},
+    "drips.runs": {"method": "GET", "path": "/publishing/drips/runs", "query": [], "summary": "List drip runs"},
+    "drips.saveTemplate": {"method": "POST", "path": "/publishing/drips/templates", "query": [], "summary": "Create or update a drip template"},
+    "drips.shape": {"method": "POST", "path": "/publishing/drips/shape", "query": [], "summary": "Preview the dates a drip template gives"},
+    "drips.start": {"method": "POST", "path": "/publishing/drips/runs", "query": [], "summary": "Start a drip from a page"},
+    "drips.templates": {"method": "GET", "path": "/publishing/drips/templates", "query": [], "summary": "List drip templates"},
     "embed.tenants.addMember": {"method": "POST", "path": "/embed/tenants/{externalId}/members", "query": [], "summary": "Add a member to a tenant workspace"},
     "embed.tenants.branding": {"method": "GET", "path": "/embed/tenants/{externalId}/branding", "query": [], "summary": "Get a tenant workspace's branding and connect-page options"},
     "embed.tenants.channels": {"method": "GET", "path": "/embed/tenants/{externalId}/channels", "query": [], "summary": "List a tenant workspace's channels"},
@@ -137,50 +365,172 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "embed.tenants.setBranding": {"method": "PUT", "path": "/embed/tenants/{externalId}/branding", "query": [], "summary": "Set a tenant workspace's branding and connect-page options"},
     "embed.tenants.setMemberRole": {"method": "PATCH", "path": "/embed/tenants/{externalId}/members/{userId}", "query": [], "summary": "Change a member's role in a tenant workspace"},
     "embed.tenants.setPlan": {"method": "PUT", "path": "/embed/tenants/{externalId}/plan", "query": [], "summary": "Choose the plan of one tenant workspace"},
+    "evergreen.fills": {"method": "GET", "path": "/publishing/evergreen/fills", "query": [], "summary": "List which channels fill empty slots from the pool"},
+    "evergreen.list": {"method": "GET", "path": "/publishing/evergreen", "query": [], "summary": "List the evergreen pool"},
+    "evergreen.mark": {"method": "PUT", "path": "/publishing/evergreen/{postId}", "query": [], "summary": "Mark a post evergreen"},
+    "evergreen.propose": {"method": "GET", "path": "/publishing/evergreen/proposal", "query": ["at", "channelId"], "summary": "Suggest the evergreen post for a slot"},
+    "evergreen.recycle": {"method": "POST", "path": "/publishing/evergreen/{postId}/recycle", "query": [], "summary": "Schedule a fresh copy of an evergreen post"},
+    "evergreen.setFill": {"method": "PUT", "path": "/publishing/evergreen/fills/{channelId}", "query": [], "summary": "Turn evergreen slot filling on or off for a channel"},
+    "evergreen.unmark": {"method": "DELETE", "path": "/publishing/evergreen/{postId}", "query": [], "summary": "Take a post out of the evergreen pool"},
+    "evergreen.upcoming": {"method": "GET", "path": "/publishing/upcoming", "query": ["from", "to"], "summary": "What will probably go out between two dates"},
+    "evergreen.update": {"method": "PATCH", "path": "/publishing/evergreen/{postId}", "query": [], "summary": "Change one evergreen post's limits"},
     "feeds.articles": {"method": "GET", "path": "/feeds/{id}/articles", "query": ["search", "posted", "limit", "offset"], "summary": "List the articles a feed has listed"},
+    "feeds.backlog": {"method": "POST", "path": "/feeds/{id}/backlog", "query": [], "summary": "Post a feed's newest items now"},
+    "feeds.discover": {"method": "GET", "path": "/feeds/discover", "query": ["url"], "summary": "Find the feeds a site announces"},
+    "feeds.importOpml": {"method": "POST", "path": "/feeds/opml", "query": [], "summary": "Create feeds from an OPML file"},
     "feeds.list": {"method": "GET", "path": "/feeds", "query": [], "summary": "List feeds"},
     "feeds.preview": {"method": "GET", "path": "/feeds/preview", "query": ["url", "template"], "summary": "Read the newest items of a feed address without saving anything"},
     "feeds.remove": {"method": "DELETE", "path": "/feeds/{id}", "query": [], "summary": "Delete a feed"},
+    "feeds.removeArticles": {"method": "POST", "path": "/feeds/{id}/articles/remove", "query": [], "summary": "Forget articles a feed listed"},
     "feeds.save": {"method": "POST", "path": "/feeds", "query": [], "summary": "Create or update a feed that turns new items into posts"},
+    "feeds.scheduleArticles": {"method": "POST", "path": "/feeds/{id}/articles/schedule", "query": [], "summary": "Turn picked articles into posts or list items"},
     "feeds.sync": {"method": "POST", "path": "/feeds/{id}/sync", "query": [], "summary": "Read a feed now"},
+    "flags.get": {"method": "GET", "path": "/me/flags", "query": [], "summary": "Get the feature flags on for this workspace"},
+    "ga.disconnect": {"method": "DELETE", "path": "/settings/google-analytics", "query": [], "summary": "Disconnect Google Analytics"},
+    "ga.properties": {"method": "GET", "path": "/settings/google-analytics/properties", "query": [], "summary": "List the Google Analytics properties the connected account can read"},
+    "ga.select": {"method": "PUT", "path": "/settings/google-analytics/property", "query": [], "summary": "Pick the Google Analytics property reports read"},
+    "ga.status": {"method": "GET", "path": "/analytics/google-analytics", "query": [], "summary": "Whether Google Analytics is connected, and to which property"},
+    "handoff.channels": {"method": "GET", "path": "/channels/reminders", "query": [], "summary": "List Reminder channels and who is asked to post"},
+    "handoff.setRecipients": {"method": "PUT", "path": "/channels/reminders/{channelId}", "query": [], "summary": "Set who is asked to post for a Reminder channel"},
+    "handoff.status": {"method": "GET", "path": "/posts/{postId}/reminders", "query": [], "summary": "Where a post's Reminder hand-offs stand"},
+    "home.team": {"method": "GET", "path": "/members/count", "query": [], "summary": "Count the workspace's members and open invitations"},
     "ideas.create": {"method": "POST", "path": "/ideas", "query": [], "summary": "Save an idea"},
+    "ideas.groupRemove": {"method": "DELETE", "path": "/ideas/groups/{id}", "query": [], "summary": "Delete an idea group"},
+    "ideas.groupSave": {"method": "POST", "path": "/ideas/groups", "query": [], "summary": "Create or rename an idea group"},
+    "ideas.groups": {"method": "GET", "path": "/ideas/groups", "query": [], "summary": "List idea groups"},
     "ideas.list": {"method": "GET", "path": "/ideas", "query": ["groupId", "search", "used", "tag", "cursor", "limit"], "summary": "List the ideas library"},
+    "ideas.remove": {"method": "DELETE", "path": "/ideas/{id}", "query": [], "summary": "Delete an idea"},
+    "ideas.update": {"method": "PATCH", "path": "/ideas/{id}", "query": [], "summary": "Change an idea"},
+    "ideas.use": {"method": "POST", "path": "/ideas/{id}/use", "query": [], "summary": "Mark an idea used or unused"},
     "inbox.answer": {"method": "PUT", "path": "/inbox/{id}/answer", "query": [], "summary": "Edit or delete (text null) our answer to a review"},
     "inbox.assign": {"method": "POST", "path": "/inbox/assign", "query": [], "summary": "Hand conversations to a member, or to nobody"},
+    "inbox.assignMany": {"method": "POST", "path": "/inbox/assign/batch", "query": [], "summary": "Assign many conversations"},
+    "inbox.channels": {"method": "GET", "path": "/inbox/channels", "query": [], "summary": "The channels the inbox reads"},
+    "inbox.idsUnderPost": {"method": "GET", "path": "/inbox/posts/{postId}/ids", "query": ["state"], "summary": "Ids of the conversations under one of our posts"},
     "inbox.labelMany": {"method": "POST", "path": "/inbox/labels/apply", "query": [], "summary": "Put a label on conversations, or take it off"},
     "inbox.labels.list": {"method": "GET", "path": "/inbox/labels", "query": [], "summary": "List the inbox labels, with how many conversations each holds"},
+    "inbox.labels.remove": {"method": "DELETE", "path": "/inbox/labels/{id}", "query": [], "summary": "Delete a label"},
+    "inbox.labels.save": {"method": "POST", "path": "/inbox/labels", "query": [], "summary": "Create a label, or with `id` change one"},
+    "inbox.labels.volume": {"method": "GET", "path": "/inbox/labels/volume", "query": ["since"], "summary": "Conversations labelled since a date, per label"},
     "inbox.list": {"method": "GET", "path": "/inbox", "query": ["state", "channelId", "clientId", "postId", "assignee", "q", "match", "filters", "sort", "cursor", "limit"], "summary": "List inbox conversations, latest activity first"},
     "inbox.moderate": {"method": "POST", "path": "/inbox/moderate", "query": [], "summary": "Hide, unhide, delete, like or block the author of comments, at the platform"},
+    "inbox.notes.add": {"method": "POST", "path": "/inbox/{conversationId}/notes", "query": [], "summary": "Add an internal note to a conversation"},
+    "inbox.notes.remove": {"method": "DELETE", "path": "/inbox/notes/{id}", "query": [], "summary": "Delete an internal note"},
+    "inbox.posts": {"method": "GET", "path": "/inbox/posts", "query": ["onlyWithComments", "channelId", "limit"], "summary": "Our published posts that have conversations"},
     "inbox.reply": {"method": "POST", "path": "/inbox/{id}/reply", "query": [], "summary": "Reply to the person's latest message, as the channel: in public, as a private message, or as the answer to a review"},
     "inbox.reviews": {"method": "GET", "path": "/inbox/reviews", "query": ["rating", "answered", "cursor", "limit"], "summary": "List reviews, newest first"},
+    "inbox.saveMany": {"method": "POST", "path": "/inbox/bookmarks", "query": [], "summary": "Bookmark or unbookmark conversations"},
+    "inbox.savedReplies.fill": {"method": "GET", "path": "/inbox/saved-replies/{id}/fill", "query": ["conversationId", "agent"], "summary": "A saved reply filled for a conversation"},
     "inbox.savedReplies.list": {"method": "GET", "path": "/inbox/saved-replies", "query": ["q", "collection", "tag", "clientId"], "summary": "List the workspace's saved replies"},
+    "inbox.savedReplies.remove": {"method": "DELETE", "path": "/inbox/saved-replies/{id}", "query": [], "summary": "Delete a saved reply"},
+    "inbox.savedReplies.save": {"method": "POST", "path": "/inbox/saved-replies", "query": [], "summary": "Create a saved reply, or with `id` change one"},
+    "inbox.setCase": {"method": "PATCH", "path": "/inbox/{id}/case", "query": [], "summary": "Open or change a conversation's case"},
+    "inbox.setRead": {"method": "POST", "path": "/inbox/read", "query": [], "summary": "Mark conversations read or unread"},
     "inbox.setState": {"method": "POST", "path": "/inbox/state", "query": [], "summary": "Mark conversations done, reopen them, or snooze them until a time"},
+    "inbox.setStateMany": {"method": "POST", "path": "/inbox/state/batch", "query": [], "summary": "Mark many conversations done, open or snoozed"},
+    "inbox.suggest": {"method": "POST", "path": "/inbox/{id}/draft", "query": [], "summary": "Draft a reply to a conversation with AI"},
     "inbox.thread": {"method": "GET", "path": "/inbox/{id}", "query": [], "summary": "One conversation with its messages"},
+    "inboxIntel.autoLog": {"method": "GET", "path": "/inbox/auto-log", "query": ["limit"], "summary": "What the AI answered or handed over on its own"},
+    "inboxIntel.briefing": {"method": "GET", "path": "/inbox/briefing", "query": ["clientId"], "summary": "The inbox's last day in numbers"},
+    "inboxIntel.editDraft": {"method": "POST", "path": "/inbox/{id}/draft/edit", "query": [], "summary": "Rework a typed reply with AI"},
+    "inboxIntel.hours.list": {"method": "GET", "path": "/settings/inbox/hours", "query": [], "summary": "Business hours, per channel"},
+    "inboxIntel.hours.remove": {"method": "DELETE", "path": "/settings/inbox/hours/{channelId}", "query": [], "summary": "Remove a channel's business hours"},
+    "inboxIntel.hours.save": {"method": "PUT", "path": "/settings/inbox/hours/{channelId}", "query": [], "summary": "Set a channel's business hours"},
+    "inboxIntel.insights": {"method": "GET", "path": "/inbox/{id}/insights", "query": [], "summary": "What is known about a conversation"},
+    "inboxIntel.routing.list": {"method": "GET", "path": "/settings/inbox/routing", "query": [], "summary": "Inbox routing rules, in order"},
+    "inboxIntel.routing.save": {"method": "PUT", "path": "/settings/inbox/routing", "query": [], "summary": "Replace the inbox routing rules"},
+    "inboxIntel.setSignal": {"method": "PATCH", "path": "/inbox/{id}/messages/{messageId}/signal", "query": [], "summary": "Correct the reading of a message"},
+    "inboxIntel.settings.get": {"method": "GET", "path": "/settings/inbox", "query": [], "summary": "The inbox's settings"},
+    "inboxIntel.settings.save": {"method": "PUT", "path": "/settings/inbox", "query": [], "summary": "Change the inbox's settings"},
     "inboxIntel.stats": {"method": "GET", "path": "/analytics/inbox", "query": ["from", "to", "channelId", "clientId", "timezone"], "summary": "Inbox numbers: volume, reply times, SLA breaches, sentiment, comment score"},
+    "inboxIntel.statsCsv": {"method": "GET", "path": "/inbox/stats/csv", "query": ["from", "to", "channelId", "clientId", "timezone"], "summary": "Inbox numbers as CSV"},
+    "inboxIntel.suggest": {"method": "POST", "path": "/inbox/{id}/suggest", "query": [], "summary": "Suggest a reply in the workspace's voice, from its knowledge base"},
+    "inboxIntel.summary": {"method": "POST", "path": "/inbox/{id}/summary", "query": [], "summary": "Summarise a long conversation"},
+    "inboxIntel.teams.list": {"method": "GET", "path": "/settings/inbox/teams", "query": [], "summary": "Inbox teams and their members"},
+    "inboxIntel.teams.remove": {"method": "DELETE", "path": "/settings/inbox/teams/{id}", "query": [], "summary": "Delete an inbox team"},
+    "inboxIntel.teams.save": {"method": "POST", "path": "/settings/inbox/teams", "query": [], "summary": "Create a team, or with `id` change one"},
+    "inboxIntel.themes": {"method": "POST", "path": "/inbox/themes", "query": [], "summary": "Group a period's comments into topics"},
+    "inboxIntel.translate": {"method": "POST", "path": "/inbox/{id}/messages/{messageId}/translate", "query": [], "summary": "Translate one incoming message"},
     "info.me": {"method": "GET", "path": "/me", "query": [], "summary": "Who this key or token is: workspace, scopes, plan and timezone"},
     "info.postAnalytics": {"method": "GET", "path": "/analytics/posts/{id}", "query": [], "summary": "The latest numbers of one post, per channel"},
+    "knowledge.addFaq": {"method": "POST", "path": "/settings/knowledge/faqs", "query": [], "summary": "Add a question and answer"},
+    "knowledge.addFile": {"method": "POST", "path": "/settings/knowledge/files", "query": [], "summary": "Add a TXT, MD or DOCX file"},
+    "knowledge.addRule": {"method": "POST", "path": "/settings/knowledge/rules", "query": [], "summary": "Add a guidance or escalation rule"},
+    "knowledge.addSite": {"method": "POST", "path": "/settings/knowledge/sites", "query": [], "summary": "Add a web page, read now and every week"},
+    "knowledge.ask": {"method": "GET", "path": "/settings/knowledge/ask", "query": ["clientId", "question"], "summary": "Try the knowledge base on a question"},
+    "knowledge.get": {"method": "GET", "path": "/settings/knowledge/{id}", "query": [], "summary": "Get one knowledge entry with its text"},
+    "knowledge.list": {"method": "GET", "path": "/settings/knowledge", "query": [], "summary": "List the AI knowledge base"},
+    "knowledge.refresh": {"method": "POST", "path": "/settings/knowledge/{id}/refresh", "query": [], "summary": "Read a website entry again"},
+    "knowledge.remove": {"method": "DELETE", "path": "/settings/knowledge/{id}", "query": [], "summary": "Delete a knowledge entry"},
+    "knowledge.update": {"method": "PATCH", "path": "/settings/knowledge/{id}", "query": [], "summary": "Rewrite a question or rule"},
     "limits.channel": {"method": "GET", "path": "/channels/{id}/limits", "query": [], "summary": "What a channel's platform allows and how much is used"},
+    "links.addDomain": {"method": "POST", "path": "/links/domains", "query": [], "summary": "Claim a custom short-link domain"},
+    "links.connectShortener": {"method": "POST", "path": "/links/shorteners", "query": [], "summary": "Connect a shortener account"},
     "links.create": {"method": "POST", "path": "/links", "query": [], "summary": "Create a short link that is not tied to a post"},
     "links.list": {"method": "GET", "path": "/links", "query": ["postId", "limit", "offset"], "summary": "List short links with their clicks, newest first"},
     "links.remove": {"method": "DELETE", "path": "/links/{id}", "query": [], "summary": "Delete a short link"},
+    "links.removeDomain": {"method": "DELETE", "path": "/links/domains/{host}", "query": [], "summary": "Remove a custom short-link domain or its claim"},
+    "links.removeShortener": {"method": "DELETE", "path": "/links/shorteners/{id}", "query": [], "summary": "Disconnect a shortener"},
+    "links.setChannelShortener": {"method": "PUT", "path": "/links/channels/{channelId}/shortener", "query": [], "summary": "Choose the shortener one channel's links go through"},
+    "links.setChannelUtm": {"method": "PUT", "path": "/links/channels/{channelId}/utm", "query": [], "summary": "Set or clear one channel's UTM template"},
+    "links.settings": {"method": "GET", "path": "/links/settings", "query": [], "summary": "Link settings: shortening, UTM templates, shorteners and custom domains"},
+    "links.shortenerDomains": {"method": "POST", "path": "/links/shorteners/domains", "query": [], "summary": "List the branded domains a shortener token can use"},
+    "links.shorteners": {"method": "GET", "path": "/links/shorteners", "query": [], "summary": "List connected shorteners (Bitly, Rebrandly, Dub, Short.io)"},
     "links.stats": {"method": "GET", "path": "/links/stats", "query": ["id", "from", "to"], "summary": "Clicks per day and referrer, for one link or all of them"},
+    "links.updateSettings": {"method": "PATCH", "path": "/links/settings", "query": [], "summary": "Change the workspace's link settings"},
+    "links.verifyDomain": {"method": "POST", "path": "/links/domains/{host}/verify", "query": [], "summary": "Verify a claimed domain by its DNS records"},
+    "listening.actHit": {"method": "POST", "path": "/listening/hits/{id}/act", "query": [], "summary": "Reply to, like or repost a hit"},
+    "listening.actPost": {"method": "POST", "path": "/listening/feed/{id}/act", "query": [], "summary": "Reply to, like, repost or skip a watched post"},
+    "listening.addAccount": {"method": "POST", "path": "/listening/lists/{listId}/accounts", "query": [], "summary": "Add an account to a watch list"},
+    "listening.draftHit": {"method": "POST", "path": "/listening/hits/{id}/draft", "query": [], "summary": "Draft a reply to a hit"},
+    "listening.draftPost": {"method": "POST", "path": "/listening/feed/{id}/draft", "query": [], "summary": "Draft a reply to a watched post"},
+    "listening.feed": {"method": "GET", "path": "/listening/feed", "query": [], "summary": "The engagement feed"},
+    "listening.hitToInbox": {"method": "POST", "path": "/listening/hits/{id}/inbox", "query": [], "summary": "Move a hit to the inbox"},
+    "listening.hits": {"method": "GET", "path": "/listening/hits", "query": ["queryId", "state", "sentiment", "before", "limit"], "summary": "List listening hits"},
+    "listening.lists": {"method": "GET", "path": "/listening/lists", "query": [], "summary": "List watch lists"},
+    "listening.networks": {"method": "GET", "path": "/listening/networks", "query": [], "summary": "List the networks listening can search"},
+    "listening.queries": {"method": "GET", "path": "/listening/queries", "query": [], "summary": "List saved listening searches"},
+    "listening.refreshFeed": {"method": "POST", "path": "/listening/feed/refresh", "query": [], "summary": "Refresh the engagement feed"},
+    "listening.removeAccount": {"method": "DELETE", "path": "/listening/accounts/{id}", "query": [], "summary": "Remove an account from its watch list"},
+    "listening.removeList": {"method": "DELETE", "path": "/listening/lists/{id}", "query": [], "summary": "Delete a watch list"},
+    "listening.removeQuery": {"method": "DELETE", "path": "/listening/queries/{id}", "query": [], "summary": "Delete a saved search"},
+    "listening.runQuery": {"method": "POST", "path": "/listening/queries/{id}/run", "query": [], "summary": "Run a saved search now"},
+    "listening.saveList": {"method": "POST", "path": "/listening/lists", "query": [], "summary": "Create or update a watch list"},
+    "listening.saveQuery": {"method": "POST", "path": "/listening/queries", "query": [], "summary": "Create or update a saved listening search"},
+    "listening.setAccount": {"method": "PATCH", "path": "/listening/accounts/{id}", "query": [], "summary": "Mark a watched account as key"},
+    "listening.setHitState": {"method": "POST", "path": "/listening/hits/state", "query": [], "summary": "Set the state of hits"},
+    "listening.volume": {"method": "GET", "path": "/listening/volume", "query": ["queryId", "days"], "summary": "Mention volume per day"},
+    "lists.addItems": {"method": "POST", "path": "/publishing/lists/{id}/items", "query": [], "summary": "Add posts to a content list"},
+    "lists.exportCsv": {"method": "GET", "path": "/publishing/lists/{id}/export", "query": [], "summary": "Export a content list as CSV"},
+    "lists.items": {"method": "GET", "path": "/publishing/lists/{id}/items", "query": [], "summary": "List a content list's items"},
+    "lists.list": {"method": "GET", "path": "/publishing/lists", "query": [], "summary": "List content lists"},
+    "lists.remove": {"method": "DELETE", "path": "/publishing/lists/{id}", "query": [], "summary": "Delete a content list and its items"},
+    "lists.removeItem": {"method": "DELETE", "path": "/publishing/lists/items/{itemId}", "query": [], "summary": "Delete one item of a content list"},
+    "lists.reorder": {"method": "PUT", "path": "/publishing/lists/{id}/order", "query": [], "summary": "Reorder a content list"},
+    "lists.save": {"method": "POST", "path": "/publishing/lists", "query": [], "summary": "Create or update a content list"},
+    "lists.updateItem": {"method": "PATCH", "path": "/publishing/lists/items/{itemId}", "query": [], "summary": "Change one item of a content list"},
     "lookup.profile": {"method": "GET", "path": "/lookup/profile", "query": ["network", "handle", "clientId"], "summary": "Look up the public profile of any account"},
     "media.get": {"method": "GET", "path": "/media/{id}", "query": [], "summary": "Get one file of the media library"},
     "media.importUrl": {"method": "POST", "path": "/media/import", "query": [], "summary": "Add a file to the media library from a public URL"},
     "media.list": {"method": "GET", "path": "/media", "query": ["search", "kind", "cursor", "limit", "folderId", "labelId", "starred", "used", "clientId", "submitted"], "summary": "List the media library"},
     "media.remove": {"method": "DELETE", "path": "/media/{id}", "query": [], "summary": "Delete a file"},
     "media.update": {"method": "PATCH", "path": "/media/{id}", "query": [], "summary": "Rename a file or set its alt text"},
+    "media.usage": {"method": "GET", "path": "/media/storage", "query": [], "summary": "Storage used and allowed"},
+    "mediaJobs.active": {"method": "GET", "path": "/media/processing", "query": [], "summary": "Files with work under way or failed"},
     "mediaJobs.adjust": {"method": "POST", "path": "/media/{id}/adjust", "query": [], "summary": "Convert a file to fit a platform's media limits"},
     "mediaJobs.clip": {"method": "POST", "path": "/media/{id}/clips", "query": [], "summary": "Cut short clips out of a video"},
     "mediaJobs.clips": {"method": "GET", "path": "/media/{id}/clips", "query": [], "summary": "List the clip jobs of a video"},
     "mediaJobs.clipsFromUrl": {"method": "POST", "path": "/media/clips-from-url", "query": [], "summary": "Import a video file from a link and cut clips from it"},
     "mediaJobs.editVideo": {"method": "POST", "path": "/media/edit", "query": [], "summary": "Edit videos into a new video"},
     "mediaJobs.job": {"method": "GET", "path": "/media/jobs/{id}", "query": [], "summary": "Get an editing job"},
+    "mediaJobs.jobs": {"method": "GET", "path": "/media/jobs", "query": [], "summary": "List the newest editing jobs"},
     "mediaJobs.setThumbnail": {"method": "POST", "path": "/media/{id}/thumbnail", "query": [], "summary": "Choose a video's preview picture"},
     "mediaJobs.slideshow": {"method": "POST", "path": "/media/slideshow", "query": [], "summary": "Make a video of several pictures"},
     "mediaJobs.status": {"method": "GET", "path": "/media/{id}/status", "query": [], "summary": "Get the processing state of a file"},
     "mediaOrganise.files.move": {"method": "POST", "path": "/media/move", "query": [], "summary": "Move files into a folder"},
+    "mediaOrganise.files.setMeta": {"method": "PATCH", "path": "/media/{id}/meta", "query": [], "summary": "Star a file, or set its note, caption, credit, source or expiry"},
     "mediaOrganise.files.usedBy": {"method": "GET", "path": "/media/{id}/usage", "query": [], "summary": "List what uses a media file"},
+    "mediaOrganise.folders.clone": {"method": "POST", "path": "/media/folders/{id}/clone", "query": [], "summary": "Copy a folder to another client"},
     "mediaOrganise.folders.create": {"method": "POST", "path": "/media/folders", "query": [], "summary": "Create a media folder"},
     "mediaOrganise.folders.list": {"method": "GET", "path": "/media/folders", "query": [], "summary": "List the media library's folders"},
     "mediaOrganise.folders.remove": {"method": "DELETE", "path": "/media/folders/{id}", "query": [], "summary": "Delete a media folder"},
@@ -189,14 +539,34 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "mediaOrganise.labels.list": {"method": "GET", "path": "/media/labels", "query": [], "summary": "List the media library's labels"},
     "mediaOrganise.labels.remove": {"method": "DELETE", "path": "/media/labels/{id}", "query": [], "summary": "Delete a media label"},
     "mediaOrganise.labels.save": {"method": "POST", "path": "/media/labels", "query": [], "summary": "Create or update a media label"},
+    "mediaSubmit.create": {"method": "POST", "path": "/media/submit-links", "query": [], "summary": "Make an upload link for contributors"},
+    "mediaSubmit.list": {"method": "GET", "path": "/media/submit-links", "query": [], "summary": "List upload links for contributors"},
+    "mediaSubmit.revoke": {"method": "DELETE", "path": "/media/submit-links/{id}", "query": [], "summary": "Switch off an upload link"},
+    "members.handles": {"method": "GET", "path": "/members/handles", "query": ["ids"], "summary": "Short handles for members without a name"},
     "members.list": {"method": "GET", "path": "/members", "query": [], "summary": "List the workspace's members"},
     "mentions.search": {"method": "GET", "path": "/channels/{channelId}/mentions", "query": ["query"], "summary": "Search accounts to mention from a channel"},
     "notifications.clear": {"method": "POST", "path": "/notifications/clear", "query": [], "summary": "Clear every notification"},
     "notifications.feed": {"method": "GET", "path": "/notifications", "query": ["limit", "before", "category", "severity", "read", "from", "to"], "summary": "List notifications"},
+    "notifications.get": {"method": "GET", "path": "/notifications/alerts", "query": [], "summary": "Get the caller's email alerts"},
     "notifications.markRead": {"method": "POST", "path": "/notifications/read", "query": [], "summary": "Mark every notification as read"},
+    "notifications.matrix": {"method": "GET", "path": "/notifications/matrix", "query": [], "summary": "Get the caller's notification matrix"},
+    "notifications.setAlert": {"method": "PUT", "path": "/notifications/alerts/{kind}", "query": [], "summary": "Switch one email alert for the caller"},
+    "notifications.setRoute": {"method": "PUT", "path": "/notifications/matrix/{kind}", "query": [], "summary": "Set one row of the caller's notification matrix"},
+    "notifications.unread": {"method": "GET", "path": "/notifications/unread", "query": [], "summary": "Count the caller's unread notifications"},
     "pause.get": {"method": "GET", "path": "/publishing/pause", "query": [], "summary": "Where publishing is paused"},
     "pause.pause": {"method": "POST", "path": "/publishing/pause", "query": [], "summary": "Pause all publishing for the workspace or one client"},
     "pause.resume": {"method": "POST", "path": "/publishing/resume", "query": [], "summary": "Resume publishing, and say what happens to posts whose time passed"},
+    "planning.calendarAdd": {"method": "POST", "path": "/publishing/calendars", "query": [], "summary": "Subscribe to an external calendar (iCal)"},
+    "planning.calendarRefresh": {"method": "POST", "path": "/publishing/calendars/{id}/refresh", "query": [], "summary": "Fetch a calendar again now"},
+    "planning.calendarRemove": {"method": "DELETE", "path": "/publishing/calendars/{id}", "query": [], "summary": "Unsubscribe from a calendar"},
+    "planning.calendarUpdate": {"method": "PATCH", "path": "/publishing/calendars/{id}", "query": [], "summary": "Rename, recolour or hide a calendar"},
+    "planning.calendars": {"method": "GET", "path": "/publishing/calendars", "query": [], "summary": "List subscribed external calendars"},
+    "planning.events": {"method": "GET", "path": "/publishing/calendar", "query": ["from", "to", "zone"], "summary": "Calendar events besides posts"},
+    "planning.holidays": {"method": "GET", "path": "/publishing/holidays", "query": [], "summary": "Holiday countries shown on the calendar"},
+    "planning.holidaysSet": {"method": "PUT", "path": "/publishing/holidays", "query": [], "summary": "Choose holiday countries"},
+    "planning.mediaUsed": {"method": "GET", "path": "/media/used", "query": ["ids"], "summary": "Which media files posts already use"},
+    "planning.noteRemove": {"method": "DELETE", "path": "/publishing/notes/{id}", "query": [], "summary": "Delete a calendar note"},
+    "planning.noteSave": {"method": "POST", "path": "/publishing/notes", "query": [], "summary": "Create or update a calendar note"},
     "postHistory.activity": {"method": "GET", "path": "/posts/{postId}/activity", "query": [], "summary": "List what happened to a post"},
     "postHistory.trash.list": {"method": "GET", "path": "/posts/trash", "query": [], "summary": "List the deleted posts still in the trash"},
     "postHistory.trash.purge": {"method": "DELETE", "path": "/posts/trash/{id}", "query": [], "summary": "Delete a post from the trash for good"},
@@ -205,23 +575,34 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "postHistory.versions.restore": {"method": "POST", "path": "/posts/{postId}/versions/{id}/restore", "query": [], "summary": "Restore an earlier version of a post"},
     "postNotes.get": {"method": "GET", "path": "/posts/{id}/notes", "query": [], "summary": "Get a post's title, private notes and UTM values"},
     "postNotes.save": {"method": "PUT", "path": "/posts/{id}/notes", "query": [], "summary": "Set a post's title, private notes and UTM values"},
+    "postRepost.repost": {"method": "POST", "path": "/posts/{id}/targets/{targetId}/repost", "query": [], "summary": "Post a published Instagram reel again with a new cover"},
     "postRules.get": {"method": "GET", "path": "/posts/rules", "query": [], "summary": "Get the workspace's post rules and custom fields"},
+    "postRules.removeField": {"method": "DELETE", "path": "/settings/post-fields/{id}", "query": [], "summary": "Delete a custom post field"},
+    "postRules.save": {"method": "PUT", "path": "/settings/post-rules", "query": [], "summary": "Set the workspace's post rules"},
+    "postRules.saveField": {"method": "POST", "path": "/settings/post-fields", "query": [], "summary": "Create or update a custom post field"},
     "postRules.setValues": {"method": "PUT", "path": "/posts/{postId}/fields", "query": [], "summary": "Set the custom fields of a post"},
     "postStats.get": {"method": "GET", "path": "/analytics/posts/{postId}/history", "query": ["days"], "summary": "One post's numbers over time"},
     "postTags.add": {"method": "POST", "path": "/tags/{tagId}/posts", "query": [], "summary": "Add a tag to many posts, whatever their status"},
+    "postTags.remove": {"method": "POST", "path": "/tags/{tagId}/posts/remove", "query": [], "summary": "Take a tag off many posts, whatever their status"},
+    "posts.attempts": {"method": "GET", "path": "/posts/{id}/targets/{targetId}/attempts", "query": [], "summary": "The publish attempts of one channel of a post"},
     "posts.bulk": {"method": "POST", "path": "/posts/bulk", "query": [], "summary": "Create or update up to 100 posts in one call"},
     "posts.copy": {"method": "POST", "path": "/posts/{id}/copy", "query": [], "summary": "Copy a post to other clients as drafts"},
     "posts.count": {"method": "GET", "path": "/posts/count", "query": ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue"], "summary": "Count the posts a list filter matches"},
     "posts.export": {"method": "GET", "path": "/posts/export", "query": ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue"], "summary": "Export the posts a list filter matches as CSV"},
-    "posts.get": {"method": "GET", "path": "/posts/{id}", "query": [], "summary": "Get one post"},
-    "posts.list": {"method": "GET", "path": "/posts", "query": ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue", "cursor", "limit"], "summary": "List posts"},
+    "posts.get": {"method": "GET", "path": "/posts/{id}", "query": ["include"], "summary": "Get one post"},
+    "posts.list": {"method": "GET", "path": "/posts", "query": ["from", "to", "status", "channelId", "channelIds", "tagId", "clientId", "type", "authorId", "campaignId", "awaitingApproverId", "hasComments", "fieldId", "fieldValue", "cursor", "limit", "include"], "summary": "List posts"},
     "posts.patch": {"method": "PATCH", "path": "/posts/{id}", "query": [], "summary": "Change a post's time, status, settings or attachments"},
+    "posts.preview": {"method": "GET", "path": "/posts/{id}/preview", "query": [], "summary": "How each channel will show a post"},
     "posts.remove": {"method": "DELETE", "path": "/posts/{id}", "query": [], "summary": "Move a post to the trash, or remove it from some of its channels"},
     "posts.reschedule": {"method": "POST", "path": "/posts/{id}/reschedule", "query": [], "summary": "Move a draft, scheduled or waiting post to another time"},
     "posts.retry": {"method": "POST", "path": "/posts/{id}/retry", "query": [], "summary": "Retry the failed channels of a post"},
     "posts.save": {"method": "POST", "path": "/posts", "query": [], "summary": "Create or update a post"},
     "posts.setRemote": {"method": "PUT", "path": "/posts/{id}/remote", "query": [], "summary": "Record the link of a published post the platform returned none for"},
     "posts.validate": {"method": "POST", "path": "/posts/validate", "query": [], "summary": "Check a post against each channel's rules without saving it"},
+    "preferences.get": {"method": "GET", "path": "/notifications/preferences", "query": [], "summary": "Get the caller's own display and quiet-hour choices"},
+    "preferences.set": {"method": "PUT", "path": "/notifications/preferences/display", "query": [], "summary": "Set the caller's own timezone and clock"},
+    "preferences.setLanguage": {"method": "PUT", "path": "/notifications/preferences/language", "query": [], "summary": "Set the caller's interface language"},
+    "preferences.setNotify": {"method": "PUT", "path": "/notifications/preferences/quiet-hours", "query": [], "summary": "Set the caller's quiet hours and mail switch"},
     "queue.bestTimes": {"method": "GET", "path": "/slots/best-times", "query": ["channelId", "goal", "days", "perDay"], "summary": "Best times to post on a channel"},
     "queue.categories": {"method": "GET", "path": "/slots/categories", "query": [], "summary": "Categories (tags) used by posting times, with their pause state"},
     "queue.duplicate": {"method": "POST", "path": "/slots/{channelId}/duplicate", "query": [], "summary": "Copy a posting time to other weekdays"},
@@ -233,18 +614,38 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "queue.setZone": {"method": "PUT", "path": "/slots/{channelId}/timezone", "query": [], "summary": "Set the timezone a channel's posting times are read in"},
     "queue.shuffle": {"method": "POST", "path": "/slots/{channelId}/shuffle", "query": [], "summary": "Shuffle a channel's queued posts across their existing times"},
     "queue.status": {"method": "GET", "path": "/slots/queue", "query": ["channelIds"], "summary": "Queue status: goals, streaks and queue length per channel"},
+    "queue.zones": {"method": "GET", "path": "/slots/zones", "query": [], "summary": "Time zones of the channels' queues"},
     "recurring.create": {"method": "POST", "path": "/posts/series", "query": [], "summary": "Start a recurring series"},
     "recurring.list": {"method": "GET", "path": "/posts/series", "query": [], "summary": "List recurring series"},
+    "recurring.next": {"method": "GET", "path": "/posts/series/next", "query": ["count"], "summary": "Preview the next occurrences of each series"},
     "recurring.remove": {"method": "DELETE", "path": "/posts/series/{id}", "query": [], "summary": "Skip the next occurrence, end a series, or delete it"},
     "recurring.update": {"method": "PUT", "path": "/posts/series/{id}", "query": [], "summary": "Change a series' rule and content"},
+    "reports.blocksOf": {"method": "GET", "path": "/reports/{id}/blocks", "query": [], "summary": "Get a report's layout as blocks"},
+    "reports.fileMake": {"method": "POST", "path": "/reports/runs/{runId}/files", "query": [], "summary": "Make a PPTX or XLSX of a run"},
+    "reports.fileRemove": {"method": "DELETE", "path": "/reports/files/{id}", "query": [], "summary": "Delete a generated report file"},
+    "reports.files": {"method": "GET", "path": "/reports/files", "query": ["reportId"], "summary": "List generated report files"},
+    "reports.fromPrompt": {"method": "POST", "path": "/reports/layout-from-prompt", "query": [], "summary": "Draft a report layout from a sentence"},
     "reports.generate": {"method": "POST", "path": "/reports/{id}/generate", "query": [], "summary": "Generate a report now"},
     "reports.list": {"method": "GET", "path": "/reports", "query": [], "summary": "List client reports"},
+    "reports.remove": {"method": "DELETE", "path": "/reports/{id}", "query": [], "summary": "Delete a report"},
+    "reports.revoke": {"method": "DELETE", "path": "/reports/runs/{runId}/share", "query": [], "summary": "Withdraw a run's public link"},
     "reports.runs": {"method": "GET", "path": "/reports/runs", "query": ["reportId"], "summary": "List generated reports, newest first"},
+    "reports.save": {"method": "POST", "path": "/reports", "query": [], "summary": "Create or update a report"},
+    "reports.share": {"method": "POST", "path": "/reports/runs/{runId}/share", "query": [], "summary": "Make a public link to a run"},
+    "reports.summarise": {"method": "POST", "path": "/reports/{id}/summary", "query": [], "summary": "Draft the takeaways of a report"},
+    "reports.templateRemove": {"method": "DELETE", "path": "/reports/templates/{id}", "query": [], "summary": "Delete a saved template"},
+    "reports.templateSave": {"method": "POST", "path": "/reports/templates", "query": [], "summary": "Save a layout as a template"},
+    "reports.templates": {"method": "GET", "path": "/reports/templates", "query": [], "summary": "List report templates"},
+    "reports.testSend": {"method": "POST", "path": "/reports/{id}/test-send", "query": [], "summary": "Mail the report to yourself"},
+    "research.headline": {"method": "POST", "path": "/ai/research/headline", "query": [], "summary": "Check how a headline shows in search results"},
+    "research.topic": {"method": "POST", "path": "/ai/research/topic", "query": [], "summary": "Research a topic's keywords, questions and hashtags"},
     "reviewLinks.create": {"method": "POST", "path": "/posts/review-links", "query": [], "summary": "Create a share link for a post, or for a client's posts awaiting approval"},
     "reviewLinks.list": {"method": "GET", "path": "/posts/review-links", "query": [], "summary": "List share links, newest first"},
     "reviewLinks.revoke": {"method": "DELETE", "path": "/posts/review-links/{id}", "query": [], "summary": "Revoke a share link"},
     "setTemplates.list": {"method": "GET", "path": "/sets/templates", "query": [], "summary": "List the content each channel set starts a new post with"},
     "setTemplates.save": {"method": "POST", "path": "/sets/templates", "query": [], "summary": "Store or replace the starting content of a channel set"},
+    "settings.get": {"method": "GET", "path": "/settings", "query": [], "summary": "Get the workspace's scheduling settings"},
+    "settings.update": {"method": "PATCH", "path": "/settings", "query": [], "summary": "Change the workspace's scheduling settings"},
     "signatures.list": {"method": "GET", "path": "/signatures", "query": [], "summary": "List signatures"},
     "signatures.remove": {"method": "DELETE", "path": "/signatures/{id}", "query": [], "summary": "Delete a signature"},
     "signatures.save": {"method": "POST", "path": "/signatures", "query": [], "summary": "Create or update a signature"},
@@ -255,6 +656,9 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "snippets.list": {"method": "GET", "path": "/signatures/snippets", "query": ["kind"], "summary": "List snippets"},
     "snippets.remove": {"method": "DELETE", "path": "/signatures/snippets/{id}", "query": [], "summary": "Delete a snippet"},
     "snippets.save": {"method": "POST", "path": "/signatures/snippets", "query": [], "summary": "Create or update a snippet"},
+    "stock.attach": {"method": "POST", "path": "/media/stock", "query": [], "summary": "Import a stock result into the library"},
+    "stock.search": {"method": "GET", "path": "/media/stock", "query": ["source", "query", "kind", "page"], "summary": "Search stock media"},
+    "stock.sources": {"method": "GET", "path": "/media/stock/sources", "query": [], "summary": "List stock media sources"},
     "tags.list": {"method": "GET", "path": "/tags", "query": [], "summary": "List tags"},
     "tags.remove": {"method": "DELETE", "path": "/tags/{id}", "query": [], "summary": "Delete a tag"},
     "tags.save": {"method": "POST", "path": "/tags", "query": [], "summary": "Create or update a tag"},
@@ -263,9 +667,19 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "tasks.forPost": {"method": "GET", "path": "/posts/{postId}/tasks", "query": [], "summary": "List the tasks on a post"},
     "tasks.remove": {"method": "DELETE", "path": "/posts/tasks/{id}", "query": [], "summary": "Delete a task"},
     "tasks.update": {"method": "PATCH", "path": "/posts/tasks/{id}", "query": [], "summary": "Change a task, or mark it done"},
+    "tasks.waiting": {"method": "GET", "path": "/posts/waiting", "query": [], "summary": "What is waiting for the caller"},
+    "ugc.find": {"method": "GET", "path": "/media/ugc", "query": ["mode", "query", "clientId"], "summary": "Find public Instagram posts to reuse"},
+    "ugc.save": {"method": "POST", "path": "/media/ugc", "query": [], "summary": "Save a public post's media to the library"},
+    "usage.credits": {"method": "GET", "path": "/usage/credits", "query": [], "summary": "The workspace's X credits balance and what one X post costs"},
     "usage.get": {"method": "GET", "path": "/usage", "query": [], "summary": "The workspace's plan and what it has used of each limit"},
+    "views.list": {"method": "GET", "path": "/posts/views", "query": ["kind"], "summary": "List saved views"},
+    "views.remove": {"method": "DELETE", "path": "/posts/views/{id}", "query": [], "summary": "Delete a saved view"},
+    "views.save": {"method": "POST", "path": "/posts/views", "query": [], "summary": "Create or update a saved view"},
     "watermarks.apply": {"method": "POST", "path": "/media/{id}/watermark", "query": [], "summary": "Make a watermarked copy of a picture or video"},
+    "watermarks.assign": {"method": "PUT", "path": "/settings/watermarks/channels/{channelId}", "query": [], "summary": "Set which watermark a channel stamps automatically"},
     "watermarks.list": {"method": "GET", "path": "/media/watermarks", "query": [], "summary": "List the saved watermarks"},
+    "watermarks.remove": {"method": "DELETE", "path": "/settings/watermarks/{id}", "query": [], "summary": "Delete a watermark"},
+    "watermarks.save": {"method": "POST", "path": "/settings/watermarks", "query": [], "summary": "Create or update a watermark"},
     "webhooks.create": {"method": "POST", "path": "/webhooks", "query": [], "summary": "Add a webhook endpoint"},
     "webhooks.deliveries": {"method": "GET", "path": "/webhooks/{id}/deliveries", "query": ["status", "limit", "cursor"], "summary": "The delivery log of a webhook endpoint"},
     "webhooks.get": {"method": "GET", "path": "/webhooks/{id}", "query": [], "summary": "Get one webhook endpoint"},
@@ -275,15 +689,52 @@ OPERATIONS: dict[str, dict[str, Any]] = {
     "webhooks.rotateSecret": {"method": "POST", "path": "/webhooks/{id}/rotate-secret", "query": [], "summary": "Make a new signing secret"},
     "webhooks.test": {"method": "POST", "path": "/webhooks/{id}/test", "query": [], "summary": "Send a test event to a webhook endpoint"},
     "webhooks.update": {"method": "PATCH", "path": "/webhooks/{id}", "query": [], "summary": "Change a webhook endpoint"},
+    "workspaceDeletion.get": {"method": "GET", "path": "/settings/deletion", "query": [], "summary": "Whether the workspace is scheduled for deletion"},
+    "xCredits.status": {"method": "GET", "path": "/usage/credits/entries", "query": [], "summary": "X credits: balance, prices and the latest entries"},
 }
 
+AccessAssignInput = TypedDict("AccessAssignInput", {"userId": Required[str], "roleId": Required[str | None], "ownPostsOnly": Required[bool]}, total=False)
+AccessForChannelInput = TypedDict("AccessForChannelInput", {"id": Required[str]}, total=False)
+AccessRemoveRoleInput = TypedDict("AccessRemoveRoleInput", {"id": Required[str]}, total=False)
+AccessSaveRoleInput = TypedDict("AccessSaveRoleInput", {"id": str, "name": Required[str], "rights": Required[list[Literal["view", "draft", "schedule", "publish", "approve", "inbox_read", "inbox_reply", "analytics", "reports", "media", "automations", "manage_channels", "manage_tags", "billing"]]], "channelCap": Required[Literal["full", "approval", "drafts"]]}, total=False)
+AccessSetChannelInput = TypedDict("AccessSetChannelInput", {"userId": Required[str], "channelId": Required[str], "level": Required[Literal["none", "drafts", "approval", "full"] | None]}, total=False)
+AdvocacyAdvocateAddInput = TypedDict("AdvocacyAdvocateAddInput", {"programId": Required[str], "csv": Required[str], "invite": bool}, total=False)
+AdvocacyAdvocateAddMemberInput = TypedDict("AdvocacyAdvocateAddMemberInput", {"programId": Required[str], "userId": Required[str]}, total=False)
+AdvocacyAdvocateInviteInput = TypedDict("AdvocacyAdvocateInviteInput", {"id": Required[str]}, total=False)
+AdvocacyAdvocateLinkInput = TypedDict("AdvocacyAdvocateLinkInput", {"id": Required[str]}, total=False)
+AdvocacyAdvocateRemoveInput = TypedDict("AdvocacyAdvocateRemoveInput", {"id": Required[str]}, total=False)
+AdvocacyAdvocateReportInput = TypedDict("AdvocacyAdvocateReportInput", {"advocateId": Required[str], "programId": Required[str], "from": str, "to": str}, total=False)
+AdvocacyAdvocateRevokeInput = TypedDict("AdvocacyAdvocateRevokeInput", {"id": Required[str]}, total=False)
+AdvocacyAdvocateUpdateInput = TypedDict("AdvocacyAdvocateUpdateInput", {"id": Required[str], "name": str, "segments": list[str], "active": bool}, total=False)
+AdvocacyAdvocatesInput = TypedDict("AdvocacyAdvocatesInput", {"programId": Required[str]}, total=False)
+AdvocacyFeedRunInput = TypedDict("AdvocacyFeedRunInput", {"programId": Required[str]}, total=False)
+AdvocacyFromPostInput = TypedDict("AdvocacyFromPostInput", {"programId": Required[str], "postId": Required[str], "topicId": str | None}, total=False)
 AdvocacyLeaderboardInput = TypedDict("AdvocacyLeaderboardInput", {"programId": Required[str], "from": str, "to": str}, total=False)
+AdvocacyProgramRemoveInput = TypedDict("AdvocacyProgramRemoveInput", {"id": Required[str]}, total=False)
+AdvocacyProgramSaveInput = TypedDict("AdvocacyProgramSaveInput", {"id": str, "name": Required[str], "description": str, "clientId": str | None, "segments": list[str], "pointsPerShare": int, "pointsPerClick": int, "valuePerClickCents": int, "currency": str, "digestEnabled": bool, "notifyOnPublish": bool, "feedUrl": str | None, "feedTopicId": str | None, "active": bool}, total=False)
+AdvocacyReportInput = TypedDict("AdvocacyReportInput", {"programId": Required[str], "from": str, "to": str}, total=False)
+AdvocacyReportCsvInput = TypedDict("AdvocacyReportCsvInput", {"programId": Required[str], "from": str, "to": str}, total=False)
+AdvocacyScheduleInput = TypedDict("AdvocacyScheduleInput", {"storyId": Required[str], "variantId": str, "text": str, "channelIds": Required[list[str]], "at": Required[str]}, total=False)
 AdvocacyStoriesInput = TypedDict("AdvocacyStoriesInput", {"programId": Required[str], "status": Literal["draft", "published", "archived"]}, total=False)
+AdvocacyStoryRemoveInput = TypedDict("AdvocacyStoryRemoveInput", {"id": Required[str]}, total=False)
 AdvocacyStorySaveInput = TypedDict("AdvocacyStorySaveInput", {"id": str, "programId": Required[str], "topicId": str | None, "title": Required[str], "url": str | None, "mediaId": str | None, "note": str, "segments": list[str], "shareFrom": str | None, "shareUntil": str | None, "disclosure": str | None, "lockText": bool, "texts": list[dict[str, Any]]}, total=False)
+AdvocacyStoryStatusInput = TypedDict("AdvocacyStoryStatusInput", {"id": Required[str], "status": Required[Literal["draft", "published", "archived"]]}, total=False)
+AdvocacySuggestionDecideInput = TypedDict("AdvocacySuggestionDecideInput", {"id": Required[str], "decision": Required[Literal["accept", "decline"]], "intoStoryId": str, "note": str}, total=False)
+AdvocacySuggestionsInput = TypedDict("AdvocacySuggestionsInput", {"programId": Required[str], "status": Literal["pending", "accepted", "declined"]}, total=False)
+AdvocacyTopicRemoveInput = TypedDict("AdvocacyTopicRemoveInput", {"id": Required[str], "programId": Required[str]}, total=False)
+AdvocacyTopicSaveInput = TypedDict("AdvocacyTopicSaveInput", {"programId": Required[str], "id": str, "name": Required[str]}, total=False)
+AdvocacyTopicsInput = TypedDict("AdvocacyTopicsInput", {"programId": Required[str]}, total=False)
 AgentAskInput = TypedDict("AgentAskInput", {"threadId": str, "text": Required[str], "channelIds": list[str]}, total=False)
+AiCheckInput = TypedDict("AiCheckInput", {"parts": Required[list[dict[str, Any]]], "targets": Required[list[dict[str, Any]]], "postId": str, "links": bool, "policy": bool}, total=False)
+AiDraftInput = TypedDict("AiDraftInput", {"source": Required[dict[str, Any]], "channelIds": Required[list[str]], "thread": bool, "hashtags": bool, "tone": Literal["personal", "company"], "format": Literal["short", "long"], "research": bool, "mediaIds": list[str]}, total=False)
 AiImageInput = TypedDict("AiImageInput", {"prompt": Required[str], "aspect": Literal["1:1", "4:5", "16:9", "9:16"], "style": str, "generator": str, "clientId": str}, total=False)
+AiRewriteInput = TypedDict("AiRewriteInput", {"text": Required[str], "action": Required[Literal["shorten", "expand", "tone", "grammar", "translate", "continue"]], "tone": str, "language": str, "channelId": str}, total=False)
+AiSplitInput = TypedDict("AiSplitInput", {"text": Required[str], "channelId": Required[str]}, total=False)
 AiVideoStartInput = TypedDict("AiVideoStartInput", {"generator": str, "prompt": Required[str], "orientation": Literal["vertical", "horizontal"], "voiceId": str, "mediaIds": list[str], "clientId": str}, total=False)
 AiVideoStatusInput = TypedDict("AiVideoStatusInput", {"id": Required[str]}, total=False)
+AiVoiceGetInput = TypedDict("AiVoiceGetInput", {"channelId": str}, total=False)
+AiVoiceRegenerateInput = TypedDict("AiVoiceRegenerateInput", {"channelId": str}, total=False)
+AiVoiceSaveInput = TypedDict("AiVoiceSaveInput", {"channelId": str, "examples": Required[list[str]], "rules": Required[dict[str, Any]]}, total=False)
 AiToolsAltTextInput = TypedDict("AiToolsAltTextInput", {"mediaIds": Required[list[str]], "postText": str}, total=False)
 AiToolsCheckInput = TypedDict("AiToolsCheckInput", {"text": Required[str]}, total=False)
 AiToolsDraftInput = TypedDict("AiToolsDraftInput", {"brief": str, "text": str, "url": str, "channelIds": list[str], "thread": bool, "autoHashtag": bool, "hashtagCount": int, "hashtagPosition": Literal["end", "start"]}, total=False)
@@ -292,6 +743,31 @@ AiToolsRewriteInput = TypedDict("AiToolsRewriteInput", {"text": Required[str], "
 AiToolsScoreInput = TypedDict("AiToolsScoreInput", {"text": Required[str], "channelId": Required[str], "at": str, "mediaIds": list[str]}, total=False)
 AiToolsTranscribeInput = TypedDict("AiToolsTranscribeInput", {"name": Required[str], "mime": Required[str], "data": Required[str], "language": str}, total=False)
 AiToolsTranslateInput = TypedDict("AiToolsTranslateInput", {"text": Required[str], "languages": Required[list[str]], "channelId": str}, total=False)
+AiWritingAutofillGetInput = TypedDict("AiWritingAutofillGetInput", {"channelId": Required[str]}, total=False)
+AiWritingAutofillRunInput = TypedDict("AiWritingAutofillRunInput", {"channelId": Required[str], "mode": Required[Literal["slot", "week"]]}, total=False)
+AiWritingAutofillSetInput = TypedDict("AiWritingAutofillSetInput", {"channelId": Required[str], "mode": Required[Literal["off", "week", "topup"]], "topics": Required[list[str]], "publishWithoutAsking": Required[bool], "keepAhead": int}, total=False)
+AiWritingBatchInput = TypedDict("AiWritingBatchInput", {"topics": Required[list[str]], "channelId": Required[str], "switches": dict[str, Any]}, total=False)
+AiWritingCommandInput = TypedDict("AiWritingCommandInput", {"text": Required[str], "selection": str, "instruction": Required[str], "command": Literal["rewrite", "shorten", "expand", "tone", "grammar", "translate", "continue", "spintax", "hook", "hashtags", "draft"], "channelId": str}, total=False)
+AiWritingExtractFileInput = TypedDict("AiWritingExtractFileInput", {"name": Required[str], "mime": Required[str], "data": Required[str]}, total=False)
+AiWritingExtractUrlInput = TypedDict("AiWritingExtractUrlInput", {"url": Required[str]}, total=False)
+AiWritingHooksCheckInput = TypedDict("AiWritingHooksCheckInput", {"text": Required[str]}, total=False)
+AiWritingHooksRunInput = TypedDict("AiWritingHooksRunInput", {"action": Required[Literal["ideas", "hooks", "rewriteHook", "story", "ending"]], "input": Required[str], "channelId": str}, total=False)
+AiWritingInstructionsSetInput = TypedDict("AiWritingInstructionsSetInput", {"command": Required[Literal["rewrite", "shorten", "expand", "tone", "grammar", "translate", "continue", "spintax", "hook", "hashtags", "draft"]], "instruction": Required[str], "shared": bool}, total=False)
+AiWritingOwnKeySaveInput = TypedDict("AiWritingOwnKeySaveInput", {"key": Required[str], "baseUrl": Required[str], "model": Required[str], "vision": bool}, total=False)
+AiWritingPredictInput = TypedDict("AiWritingPredictInput", {"text": Required[str], "channelId": Required[str], "at": str, "mediaIds": list[str]}, total=False)
+AiWritingPromptsRemoveInput = TypedDict("AiWritingPromptsRemoveInput", {"id": Required[str]}, total=False)
+AiWritingPromptsSaveInput = TypedDict("AiWritingPromptsSaveInput", {"title": Required[str], "body": Required[str], "category": str, "shared": bool}, total=False)
+AiWritingSaveDraftsInput = TypedDict("AiWritingSaveDraftsInput", {"items": Required[list[dict[str, Any]]]}, total=False)
+AiWritingSpintaxInput = TypedDict("AiWritingSpintaxInput", {"text": Required[str]}, total=False)
+AiWritingStrategyDraftsInput = TypedDict("AiWritingStrategyDraftsInput", {"channelIds": Required[list[str]], "categories": Required[list[str]]}, total=False)
+AiWritingStrategyProposeInput = TypedDict("AiWritingStrategyProposeInput", {"url": str, "answers": dict[str, Any]}, total=False)
+AiWritingTranslateInput = TypedDict("AiWritingTranslateInput", {"text": Required[str], "languages": Required[list[str]], "channelId": str}, total=False)
+AiWritingVersionsInput = TypedDict("AiWritingVersionsInput", {"brief": Required[str], "channelIds": Required[list[str]], "count": int, "angles": bool, "switches": dict[str, Any]}, total=False)
+AiWritingVoiceLearningFeedbackInput = TypedDict("AiWritingVoiceLearningFeedbackInput", {"kind": Required[Literal["edited", "rejected"]], "before": Required[str], "after": str, "channelId": str}, total=False)
+AiWritingVoiceLearningFromPostsInput = TypedDict("AiWritingVoiceLearningFromPostsInput", {"channelId": str, "all": bool}, total=False)
+AiWritingVoiceLearningFromPostsNowInput = TypedDict("AiWritingVoiceLearningFromPostsNowInput", {"channelId": str}, total=False)
+AiWritingVoiceLearningFromWebsiteInput = TypedDict("AiWritingVoiceLearningFromWebsiteInput", {"url": Required[str], "channelId": str}, total=False)
+AnalyticsAllPostsInput = TypedDict("AnalyticsAllPostsInput", {"from": Required[str], "to": Required[str], "timezone": str, "channelIds": list[str], "source": Literal["indrava", "external", "all"]}, total=False)
 AnalyticsAudienceInput = TypedDict("AnalyticsAudienceInput", {"id": Required[str]}, total=False)
 AnalyticsBestTimeInput = TypedDict("AnalyticsBestTimeInput", {"from": Required[str], "to": Required[str], "timezone": str, "channelIds": list[str], "source": Literal["indrava", "external", "all"]}, total=False)
 AnalyticsBreakdownsInput = TypedDict("AnalyticsBreakdownsInput", {"from": Required[str], "to": Required[str], "timezone": str, "channelIds": list[str], "source": Literal["indrava", "external", "all"]}, total=False)
@@ -300,65 +776,146 @@ AnalyticsChannelsInput = TypedDict("AnalyticsChannelsInput", {"from": Required[s
 AnalyticsExportInput = TypedDict("AnalyticsExportInput", {"from": Required[str], "to": Required[str], "timezone": str, "channelIds": list[str], "source": Literal["indrava", "external", "all"], "table": Required[Literal["overview", "channels", "posts", "bestTime", "tags", "insights", "hashtags", "audience"]], "format": Literal["csv", "md", "xlsx"], "channelId": str, "days": float}, total=False)
 AnalyticsLookupInput = TypedDict("AnalyticsLookupInput", {"url": Required[str]}, total=False)
 AnalyticsOverviewInput = TypedDict("AnalyticsOverviewInput", {"from": Required[str], "to": Required[str], "timezone": str, "channelIds": list[str], "source": Literal["indrava", "external", "all"]}, total=False)
+AnalyticsPostsLatestInput = TypedDict("AnalyticsPostsLatestInput", {"postIds": Required[list[str]]}, total=False)
+AnalyticsReportInput = TypedDict("AnalyticsReportInput", {"from": Required[str], "to": Required[str], "timezone": str, "channelIds": list[str], "source": Literal["indrava", "external", "all"]}, total=False)
 AnalyticsTagsInput = TypedDict("AnalyticsTagsInput", {"from": Required[str], "to": Required[str], "timezone": str, "channelIds": list[str], "source": Literal["indrava", "external", "all"]}, total=False)
 AnalyticsTopPostsInput = TypedDict("AnalyticsTopPostsInput", {"from": Required[str], "to": Required[str], "timezone": str, "channelIds": list[str], "source": Literal["indrava", "external", "all"], "limit": int}, total=False)
+AnalyticsPrefsAddAnnotationInput = TypedDict("AnalyticsPrefsAddAnnotationInput", {"day": Required[str], "note": Required[str], "channelId": str}, total=False)
+AnalyticsPrefsAnnotationsInput = TypedDict("AnalyticsPrefsAnnotationsInput", {"from": Required[str], "to": Required[str], "channelId": str}, total=False)
+AnalyticsPrefsRefreshTakeawayInput = TypedDict("AnalyticsPrefsRefreshTakeawayInput", {"channelId": Required[str]}, total=False)
+AnalyticsPrefsRemoveAnnotationInput = TypedDict("AnalyticsPrefsRemoveAnnotationInput", {"id": Required[str]}, total=False)
+AnalyticsPrefsRemoveGoalInput = TypedDict("AnalyticsPrefsRemoveGoalInput", {"metric": Required[str]}, total=False)
+AnalyticsPrefsSaveMetricSetInput = TypedDict("AnalyticsPrefsSaveMetricSetInput", {"tiles": Required[list[str]], "columns": Required[list[str]]}, total=False)
+AnalyticsPrefsSetGoalInput = TypedDict("AnalyticsPrefsSetGoalInput", {"metric": Required[Literal["engagement", "impressions", "clicks", "followers", "posts"]], "days": Required[Literal[7] | Literal[30] | Literal[90]], "target": Required[float]}, total=False)
 ApprovalsDecideInput = TypedDict("ApprovalsDecideInput", {"postId": Required[str], "decision": Required[Literal["approved", "rejected"]], "comment": str}, total=False)
 ApprovalsDecideManyInput = TypedDict("ApprovalsDecideManyInput", {"postIds": Required[list[str]], "decision": Required[Literal["approved", "rejected"]], "comment": str}, total=False)
 ApprovalsListInput = TypedDict("ApprovalsListInput", {"status": Literal["pending", "approved", "rejected", "withdrawn"], "postId": str, "approverId": str, "clientId": str, "step": int}, total=False)
+ApprovalsRecordElsewhereInput = TypedDict("ApprovalsRecordElsewhereInput", {"postId": Required[str], "note": Required[str], "by": str}, total=False)
 ApprovalsRequestManyInput = TypedDict("ApprovalsRequestManyInput", {"postIds": Required[list[str]], "workflowId": str, "requestApproval": bool}, total=False)
+ApprovalsSettingsGetInput = TypedDict("ApprovalsSettingsGetInput", {"clientId": str | None}, total=False)
+ApprovalsSettingsSetInput = TypedDict("ApprovalsSettingsSetInput", {"clientId": str | None, "mode": Required[Literal["none", "one", "all"] | None], "approverIds": list[str], "rescheduleNeedsApproval": bool, "policy": Literal["required", "optional", "auto"] | None, "graceHours": int | None, "editLock": Literal["reapprove", "lock"] | None}, total=False)
 ApprovalsSubmitInput = TypedDict("ApprovalsSubmitInput", {"postId": Required[str], "assigneeIds": list[str], "workflowId": str, "requestApproval": bool}, total=False)
 ApprovalsWithdrawInput = TypedDict("ApprovalsWithdrawInput", {"postId": Required[str]}, total=False)
+ApprovalsWorkflowsRemoveInput = TypedDict("ApprovalsWorkflowsRemoveInput", {"id": Required[str]}, total=False)
+ApprovalsWorkflowsSaveInput = TypedDict("ApprovalsWorkflowsSaveInput", {"id": str, "clientId": str | None, "name": Required[str], "isDefault": bool, "policy": Literal["required", "optional", "auto"], "graceHours": int | None, "steps": Required[list[dict[str, Any]]]}, total=False)
+AuditListInput = TypedDict("AuditListInput", {"actorId": str, "action": Literal["post.created", "post.scheduled", "post.rescheduled", "post.published", "post.failed", "channel.connected", "channel.removed", "approval.decided"], "cursor": str}, total=False)
 AutomationsContactsInput = TypedDict("AutomationsContactsInput", {"q": str, "ruleId": str, "limit": int}, total=False)
+AutomationsContactsCsvInput = TypedDict("AutomationsContactsCsvInput", {"q": str, "ruleId": str}, total=False)
 AutomationsDeletePublishedInput = TypedDict("AutomationsDeletePublishedInput", {"id": Required[str], "channelId": str}, total=False)
 AutomationsEditPublishedInput = TypedDict("AutomationsEditPublishedInput", {"id": Required[str], "channelId": str, "text": Required[str]}, total=False)
 AutomationsFollowUpsInput = TypedDict("AutomationsFollowUpsInput", {"from": Required[str], "to": Required[str]}, total=False)
+AutomationsForPostInput = TypedDict("AutomationsForPostInput", {"postId": Required[str]}, total=False)
 AutomationsHistoryInput = TypedDict("AutomationsHistoryInput", {"ruleId": str, "status": Literal["pending", "done", "failed", "skipped"], "from": str, "to": str, "limit": int, "before": str}, total=False)
+AutomationsJobsForPostInput = TypedDict("AutomationsJobsForPostInput", {"postId": Required[str]}, total=False)
+AutomationsPickInput = TypedDict("AutomationsPickInput", {"ruleId": Required[str], "postId": Required[str], "picked": Required[bool]}, total=False)
 AutomationsPostRankingInput = TypedDict("AutomationsPostRankingInput", {"ruleId": str, "limit": int}, total=False)
+AutomationsRecapInput = TypedDict("AutomationsRecapInput", {"ruleId": Required[str]}, total=False)
 AutomationsRemoveInput = TypedDict("AutomationsRemoveInput", {"id": Required[str]}, total=False)
+AutomationsReorderInput = TypedDict("AutomationsReorderInput", {"ids": Required[list[str]]}, total=False)
 AutomationsRunsInput = TypedDict("AutomationsRunsInput", {"ruleId": Required[str]}, total=False)
 AutomationsSaveInput = TypedDict("AutomationsSaveInput", {"name": Required[str], "channelId": str, "trigger": Required[dict[str, Any]], "conditions": Required[dict[str, Any]], "action": Required[dict[str, Any]], "quietHours": dict[str, Any] | None, "enabled": bool, "id": str}, total=False)
+AutomationsSaveRuleInput = TypedDict("AutomationsSaveRuleInput", {"id": str, "name": Required[str], "channelId": str, "trigger": Required[dict[str, Any]], "conditions": dict[str, Any], "spec": Required[dict[str, Any]], "quietHours": dict[str, Any] | None, "enabled": bool}, total=False)
+AutomationsSetDefaultsInput = TypedDict("AutomationsSetDefaultsInput", {"channelId": Required[str], "ruleIds": Required[list[str]]}, total=False)
+AutomationsTestInput = TypedDict("AutomationsTestInput", {"name": Required[str], "channelId": str, "trigger": Required[dict[str, Any]], "conditions": Required[dict[str, Any]], "action": Required[dict[str, Any]], "quietHours": dict[str, Any] | None, "enabled": bool, "id": str, "text": str}, total=False)
+BillingPreviewInput = TypedDict("BillingPreviewInput", {"plan": Required[Literal["solo", "team", "agency"]], "interval": Literal["month", "year"]}, total=False)
+BioCloneInput = TypedDict("BioCloneInput", {"id": Required[str], "slug": Required[str]}, total=False)
+BioImportLinktreeInput = TypedDict("BioImportLinktreeInput", {"name": Required[str]}, total=False)
+BioImportPostsInput = TypedDict("BioImportPostsInput", {"channelId": Required[str]}, total=False)
+BioPostLinksInput = TypedDict("BioPostLinksInput", {"postId": Required[str]}, total=False)
+BioPreviewInput = TypedDict("BioPreviewInput", {"title": Required[str], "bio": Required[str], "avatarMediaId": Required[str | None], "theme": Required[Literal["paper", "ink", "sunset", "forest", "ocean", "rose", "lavender", "mono", "midnight", "sand", "mint", "candy", "slate", "neon", "coffee", "sky"]], "blocks": Required[list[dict[str, Any]]], "design": dict[str, Any] | None, "seo": dict[str, Any] | None}, total=False)
+BioRemoveInput = TypedDict("BioRemoveInput", {"id": Required[str]}, total=False)
+BioRemoveSignupInput = TypedDict("BioRemoveSignupInput", {"id": Required[str]}, total=False)
+BioSaveInput = TypedDict("BioSaveInput", {"title": Required[str], "bio": Required[str], "avatarMediaId": Required[str | None], "theme": Required[Literal["paper", "ink", "sunset", "forest", "ocean", "rose", "lavender", "mono", "midnight", "sand", "mint", "candy", "slate", "neon", "coffee", "sky"]], "blocks": Required[list[dict[str, Any]]], "design": dict[str, Any] | None, "seo": dict[str, Any] | None, "id": str, "slug": Required[str], "clientId": Required[str | None], "published": Required[bool], "mailchimp": dict[str, Any] | None}, total=False)
+BioSetPostLinksInput = TypedDict("BioSetPostLinksInput", {"postId": Required[str], "links": Required[list[dict[str, Any]]], "inGrid": bool}, total=False)
+BioSignupsInput = TypedDict("BioSignupsInput", {"id": Required[str], "limit": int, "offset": int}, total=False)
+BioSignupsCsvInput = TypedDict("BioSignupsCsvInput", {"id": Required[str]}, total=False)
 BioStatsInput = TypedDict("BioStatsInput", {"id": Required[str], "from": Required[str], "to": Required[str]}, total=False)
+BioStatsCsvInput = TypedDict("BioStatsCsvInput", {"id": Required[str], "from": Required[str], "to": Required[str]}, total=False)
+BoardAssignInput = TypedDict("BoardAssignInput", {"postIds": Required[list[str]], "assigneeId": Required[str | None]}, total=False)
+BoardAssignmentsInput = TypedDict("BoardAssignmentsInput", {"postIds": Required[list[str]]}, total=False)
+BoardFreeSlotsInput = TypedDict("BoardFreeSlotsInput", {"channelId": Required[str], "count": Required[int], "except": list[str]}, total=False)
+BoardGridInput = TypedDict("BoardGridInput", {"channelId": Required[str], "limit": int}, total=False)
+BoardSetStageInput = TypedDict("BoardSetStageInput", {"postIds": Required[list[str]], "stageId": Required[str | None]}, total=False)
+BoardStageRemoveInput = TypedDict("BoardStageRemoveInput", {"id": Required[str]}, total=False)
+BoardStageReorderInput = TypedDict("BoardStageReorderInput", {"ids": Required[list[str]]}, total=False)
+BoardStageSaveInput = TypedDict("BoardStageSaveInput", {"id": str, "name": Required[str], "color": str}, total=False)
+BrandKitGetInput = TypedDict("BrandKitGetInput", {"clientId": str}, total=False)
+BrandKitResetInput = TypedDict("BrandKitResetInput", {"clientId": str}, total=False)
+BrandKitSaveInput = TypedDict("BrandKitSaveInput", {"clientId": str, "name": Required[str | None], "handle": Required[str | None], "colors": Required[dict[str, Any] | None], "headingFont": Required[Literal["inter", "poppins", "montserrat", "roboto", "open-sans", "dm-sans", "space-grotesk", "oswald", "bebas-neue", "playfair-display", "merriweather", "lora", "source-serif", "caveat", "fira-code"] | None], "bodyFont": Required[Literal["inter", "poppins", "montserrat", "roboto", "open-sans", "dm-sans", "space-grotesk", "oswald", "bebas-neue", "playfair-display", "merriweather", "lora", "source-serif", "caveat", "fira-code"] | None], "logoMediaId": Required[str | None], "avatarMediaId": Required[str | None]}, total=False)
+BrandingClearInput = TypedDict("BrandingClearInput", {"clientId": str}, total=False)
+BrandingSaveInput = TypedDict("BrandingSaveInput", {"name": Required[str | None], "logoUrl": Required[str | None], "faviconUrl": Required[str | None], "accentLight": Required[str | None], "accentDark": Required[str | None], "supportEmail": Required[str | None], "connectProviders": Required[list[str] | None], "hideIndrava": Required[bool], "clientId": str}, total=False)
+BrandingSettingsInput = TypedDict("BrandingSettingsInput", {"clientId": str}, total=False)
+BroadcastsCampaignsHistoryInput = TypedDict("BroadcastsCampaignsHistoryInput", {"campaignId": Required[str]}, total=False)
+BroadcastsCampaignsRemoveInput = TypedDict("BroadcastsCampaignsRemoveInput", {"id": Required[str]}, total=False)
+BroadcastsCampaignsSaveInput = TypedDict("BroadcastsCampaignsSaveInput", {"id": str, "name": Required[str], "variables": dict[str, Any]}, total=False)
 BroadcastsGroupsChangeInput = TypedDict("BroadcastsGroupsChangeInput", {"id": Required[str], "add": list[str], "remove": list[str]}, total=False)
 BroadcastsGroupsMembersInput = TypedDict("BroadcastsGroupsMembersInput", {"id": Required[str], "partnerIds": Required[list[str]]}, total=False)
+BroadcastsGroupsPatchInput = TypedDict("BroadcastsGroupsPatchInput", {"id": Required[str], "name": str, "description": str, "clientId": str | None, "variables": dict[str, Any], "testWebhook": str | None, "username": str | None, "avatarUrl": str | None, "embedColor": int | None, "embedFooter": str | None, "embedImage": str | None, "allowPartnerPingEveryone": bool}, total=False)
 BroadcastsGroupsRemoveInput = TypedDict("BroadcastsGroupsRemoveInput", {"id": Required[str]}, total=False)
-BroadcastsGroupsSaveInput = TypedDict("BroadcastsGroupsSaveInput", {"id": str, "name": Required[str], "description": str, "clientId": str | None, "variables": dict[str, Any]}, total=False)
+BroadcastsGroupsSaveInput = TypedDict("BroadcastsGroupsSaveInput", {"id": str, "name": Required[str], "description": str, "clientId": str | None, "variables": dict[str, Any], "testWebhook": str | None, "username": str | None, "avatarUrl": str | None, "embedColor": int | None, "embedFooter": str | None, "embedImage": str | None, "allowPartnerPingEveryone": bool}, total=False)
 BroadcastsImportInput = TypedDict("BroadcastsImportInput", {"data": Required[str], "clientId": str | None}, total=False)
 BroadcastsMessagesGetInput = TypedDict("BroadcastsMessagesGetInput", {"id": Required[str]}, total=False)
 BroadcastsMessagesRemoveInput = TypedDict("BroadcastsMessagesRemoveInput", {"id": Required[str]}, total=False)
 BroadcastsMessagesRestoreInput = TypedDict("BroadcastsMessagesRestoreInput", {"id": Required[str], "version": Required[int]}, total=False)
 BroadcastsMessagesSaveInput = TypedDict("BroadcastsMessagesSaveInput", {"id": str, "name": Required[str], "tags": list[str], "content": str, "embeds": list[dict[str, Any]], "buttons": list[dict[str, Any]], "clientId": str | None}, total=False)
 BroadcastsMessagesVersionsInput = TypedDict("BroadcastsMessagesVersionsInput", {"id": Required[str]}, total=False)
+BroadcastsPartnersBulkInput = TypedDict("BroadcastsPartnersBulkInput", {"ids": Required[list[str]], "set": Required[dict[str, Any]]}, total=False)
+BroadcastsPartnersCheckInput = TypedDict("BroadcastsPartnersCheckInput", {"ids": list[str], "groupId": str}, total=False)
 BroadcastsPartnersExportInput = TypedDict("BroadcastsPartnersExportInput", {"format": Literal["csv", "json"], "groupId": str}, total=False)
 BroadcastsPartnersImportInput = TypedDict("BroadcastsPartnersImportInput", {"format": Required[Literal["csv", "json"]], "data": Required[str], "clientId": str | None}, total=False)
+BroadcastsPartnersPatchInput = TypedDict("BroadcastsPartnersPatchInput", {"id": Required[str], "webhook": str, "name": str, "server": str, "notes": str, "username": str | None, "avatarUrl": str | None, "roleIds": list[str], "pingHere": bool, "pingEveryone": bool, "locale": str | None, "variables": dict[str, Any], "enabled": bool, "clientId": str | None}, total=False)
 BroadcastsPartnersRemoveInput = TypedDict("BroadcastsPartnersRemoveInput", {"id": Required[str]}, total=False)
 BroadcastsPartnersSaveInput = TypedDict("BroadcastsPartnersSaveInput", {"id": str, "webhook": str, "name": Required[str], "server": str, "notes": str, "username": str | None, "avatarUrl": str | None, "roleIds": list[str], "pingHere": bool, "pingEveryone": bool, "locale": str | None, "variables": dict[str, Any], "enabled": bool, "clientId": str | None}, total=False)
 BroadcastsPartnersTestInput = TypedDict("BroadcastsPartnersTestInput", {"id": Required[str], "text": str}, total=False)
 BroadcastsPostsDeleteAllInput = TypedDict("BroadcastsPostsDeleteAllInput", {"postId": Required[str]}, total=False)
 BroadcastsPostsEditAllInput = TypedDict("BroadcastsPostsEditAllInput", {"postId": Required[str], "parts": Required[list[dict[str, Any]]], "embeds": str, "buttons": str, "threadName": str}, total=False)
 BroadcastsPostsRetryFailedInput = TypedDict("BroadcastsPostsRetryFailedInput", {"postId": Required[str]}, total=False)
-BroadcastsPreviewInput = TypedDict("BroadcastsPreviewInput", {"text": str, "embeds": list[dict[str, Any]], "buttons": list[dict[str, Any]], "threadName": str, "campaignId": str, "campaignVariables": dict[str, Any], "groupId": str, "partnerId": Required[str]}, total=False)
+BroadcastsPreviewInput = TypedDict("BroadcastsPreviewInput", {"text": str, "embeds": list[dict[str, Any]], "buttons": list[dict[str, Any]], "threadName": str, "campaignId": str, "campaignVariables": dict[str, Any], "groupId": str, "partnerId": Required[str], "messageId": str}, total=False)
+BroadcastsSendTestInput = TypedDict("BroadcastsSendTestInput", {"groupId": Required[str], "text": str, "embeds": list[dict[str, Any]], "buttons": list[dict[str, Any]], "threadName": str, "postId": str, "messageId": str, "campaignId": str, "sample": int}, total=False)
 BroadcastsSendsListInput = TypedDict("BroadcastsSendsListInput", {"postId": str, "partnerId": str, "status": Literal["sent", "failed", "deleted"], "limit": int}, total=False)
 BroadcastsSettingsSaveInput = TypedDict("BroadcastsSettingsSaveInput", {"deeplKey": str | None, "allowEveryone": bool, "maxPartners": int}, total=False)
 BroadcastsWebhooksAddInput = TypedDict("BroadcastsWebhooksAddInput", {"partnerId": str, "groupId": str, "urls": Required[list[str]], "label": str}, total=False)
 BroadcastsWebhooksRemoveInput = TypedDict("BroadcastsWebhooksRemoveInput", {"id": Required[str]}, total=False)
 BroadcastsWebhooksTestInput = TypedDict("BroadcastsWebhooksTestInput", {"id": Required[str], "text": str}, total=False)
 BroadcastsWebhooksUpdateInput = TypedDict("BroadcastsWebhooksUpdateInput", {"id": Required[str], "label": str, "enabled": bool, "webhook": str}, total=False)
+BulkCreateRowInput = TypedDict("BulkCreateRowInput", {"row": Required[dict[str, Any]], "format": Literal["YYYY-MM-DD HH:mm", "DD/MM/YYYY", "MM/DD/YYYY", "ISO"], "mode": Literal["draft", "schedule", "queue"], "timezone": str, "key": Required[str]}, total=False)
 BulkExportInput = TypedDict("BulkExportInput", {"format": Literal["YYYY-MM-DD HH:mm", "DD/MM/YYYY", "MM/DD/YYYY", "ISO"], "timezone": str, "status": list[Literal["draft", "scheduled", "pending_approval"]], "from": str, "to": str, "channelIds": list[str], "clientId": str, "tagId": str}, total=False)
 BulkImportInput = TypedDict("BulkImportInput", {"csv": str, "rows": list[dict[str, Any]], "format": Literal["YYYY-MM-DD HH:mm", "DD/MM/YYYY", "MM/DD/YYYY", "ISO"], "mode": Literal["draft", "schedule", "queue"], "timezone": str, "dryRun": bool, "allOrNothing": bool, "batchKey": str}, total=False)
+BulkLinksInput = TypedDict("BulkLinksInput", {"urls": Required[list[str]]}, total=False)
+BulkPinterestInput = TypedDict("BulkPinterestInput", {"text": str, "mediaIds": list[str], "link": str, "channelIds": Required[list[str]], "settings": dict[str, Any], "startAt": Required[str], "intervalMinutes": Required[int], "repeatDays": int, "action": Required[Literal["draft", "schedule"]], "clientId": str, "tagIds": list[str], "dryRun": bool, "batchKey": str}, total=False)
 BulkTemplateInput = TypedDict("BulkTemplateInput", {"format": Literal["YYYY-MM-DD HH:mm", "DD/MM/YYYY", "MM/DD/YYYY", "ISO"]}, total=False)
+BulkValidateInput = TypedDict("BulkValidateInput", {"csv": str, "rows": list[dict[str, Any]], "format": Literal["YYYY-MM-DD HH:mm", "DD/MM/YYYY", "MM/DD/YYYY", "ISO"], "mode": Literal["draft", "schedule", "queue"], "timezone": str}, total=False)
+CampaignsAttachInput = TypedDict("CampaignsAttachInput", {"campaignId": Required[str], "postIds": Required[list[str]]}, total=False)
+CampaignsDetachInput = TypedDict("CampaignsDetachInput", {"campaignId": Required[str], "postIds": Required[list[str]]}, total=False)
+CampaignsForPostsInput = TypedDict("CampaignsForPostsInput", {"postIds": Required[list[str]]}, total=False)
+CampaignsGetInput = TypedDict("CampaignsGetInput", {"id": Required[str]}, total=False)
+CampaignsInsightsInput = TypedDict("CampaignsInsightsInput", {"id": Required[str]}, total=False)
+CampaignsRemoveInput = TypedDict("CampaignsRemoveInput", {"id": Required[str]}, total=False)
+CampaignsSaveInput = TypedDict("CampaignsSaveInput", {"id": str, "name": Required[str], "color": str, "brief": str, "clientId": str | None, "ownerId": str | None, "startsOn": str | None, "endsOn": str | None, "networks": list[str], "utmCampaign": str | None, "insights": str | None, "goals": list[dict[str, Any]], "variables": dict[str, Any]}, total=False)
+CampaignsShareInput = TypedDict("CampaignsShareInput", {"id": Required[str]}, total=False)
+CampaignsUnshareInput = TypedDict("CampaignsUnshareInput", {"id": Required[str]}, total=False)
+ChannelMoveMoveInput = TypedDict("ChannelMoveMoveInput", {"channelIds": Required[list[str]], "workspaceId": Required[str]}, total=False)
+ChannelMoveOptionsInput = TypedDict("ChannelMoveOptionsInput", {"channelIds": Required[list[str]]}, total=False)
+ChannelMoveWorkspaceInput = TypedDict("ChannelMoveWorkspaceInput", {"name": Required[str]}, total=False)
 ChannelSetsRemoveInput = TypedDict("ChannelSetsRemoveInput", {"id": Required[str]}, total=False)
 ChannelSetsSaveInput = TypedDict("ChannelSetsSaveInput", {"id": str, "name": Required[str], "channelIds": Required[list[str]]}, total=False)
 ChannelsConnectInput = TypedDict("ChannelsConnectInput", {"provider": Required[str], "credentials": Required[dict[str, Any]]}, total=False)
 ChannelsDisableInput = TypedDict("ChannelsDisableInput", {"id": Required[str], "reason": str}, total=False)
 ChannelsEnableInput = TypedDict("ChannelsEnableInput", {"id": Required[str]}, total=False)
-ChannelsFieldOptionsInput = TypedDict("ChannelsFieldOptionsInput", {"channelId": Required[str], "field": Required[str], "query": str, "settings": dict[str, Any]}, total=False)
+ChannelsFieldOptionsInput = TypedDict("ChannelsFieldOptionsInput", {"channelId": Required[str], "field": str, "query": str, "settings": dict[str, Any]}, total=False)
+ChannelsFieldOptionsQueryInput = TypedDict("ChannelsFieldOptionsQueryInput", {"channelId": Required[str], "field": Required[str], "query": str, "settings": dict[str, Any]}, total=False)
 ChannelsGetInput = TypedDict("ChannelsGetInput", {"id": Required[str]}, total=False)
 ChannelsImpactInput = TypedDict("ChannelsImpactInput", {"id": Required[str]}, total=False)
-ChannelsListInput = TypedDict("ChannelsListInput", {"clientId": str}, total=False)
+ChannelsListInput = TypedDict("ChannelsListInput", {"clientId": str, "provider": str, "status": Literal["active", "needs_reauth", "disabled"]}, total=False)
 ChannelsRemoveInput = TypedDict("ChannelsRemoveInput", {"id": Required[str]}, total=False)
-ChannelsRenameInput = TypedDict("ChannelsRenameInput", {"id": Required[str], "name": Required[str | None]}, total=False)
+ChannelsRenameInput = TypedDict("ChannelsRenameInput", {"id": Required[str], "name": str | None, "defaults": dict[str, Any]}, total=False)
 ChannelsSetPreferencesInput = TypedDict("ChannelsSetPreferencesInput", {"id": Required[str], "settings": Required[dict[str, Any]]}, total=False)
+ChannelsSetPrivateInput = TypedDict("ChannelsSetPrivateInput", {"id": Required[str], "private": Required[bool]}, total=False)
 ChannelsUpdateCredentialsInput = TypedDict("ChannelsUpdateCredentialsInput", {"id": Required[str], "credentials": Required[dict[str, Any]]}, total=False)
+ClientsAssignInput = TypedDict("ClientsAssignInput", {"clientId": Required[str | None], "channelIds": list[str], "postIds": list[str], "messageIds": list[str], "dryRun": bool}, total=False)
+ClientsMembersSetInput = TypedDict("ClientsMembersSetInput", {"userId": Required[str], "clientIds": Required[list[str]]}, total=False)
+ClientsRemoveInput = TypedDict("ClientsRemoveInput", {"id": Required[str]}, total=False)
+ClientsSaveInput = TypedDict("ClientsSaveInput", {"id": str, "name": Required[str]}, total=False)
 CommentsAddInput = TypedDict("CommentsAddInput", {"postId": Required[str], "body": Required[str], "parentId": str, "quote": str, "suggestion": str, "mentionIds": list[str], "internal": bool}, total=False)
 CommentsEditInput = TypedDict("CommentsEditInput", {"id": Required[str], "body": Required[str], "mentionIds": list[str]}, total=False)
 CommentsListInput = TypedDict("CommentsListInput", {"postId": Required[str]}, total=False)
@@ -367,14 +924,59 @@ CommentsReplyInput = TypedDict("CommentsReplyInput", {"id": Required[str], "body
 CommentsResolveInput = TypedDict("CommentsResolveInput", {"id": Required[str], "resolved": Required[bool]}, total=False)
 CommentsSuggestionInput = TypedDict("CommentsSuggestionInput", {"id": Required[str], "accept": Required[bool]}, total=False)
 CompetitorsAddInput = TypedDict("CompetitorsAddInput", {"network": Required[str], "handle": Required[str], "clientId": str | None}, total=False)
+CompetitorsDetailInput = TypedDict("CompetitorsDetailInput", {"id": Required[str]}, total=False)
+CompetitorsRefreshInput = TypedDict("CompetitorsRefreshInput", {"id": Required[str]}, total=False)
+CompetitorsRemoveInput = TypedDict("CompetitorsRemoveInput", {"id": Required[str]}, total=False)
+CompetitorsStarInput = TypedDict("CompetitorsStarInput", {"id": Required[str], "starred": Required[bool]}, total=False)
+ComposeLinkCardInput = TypedDict("ComposeLinkCardInput", {"url": Required[str]}, total=False)
+ComposeMediaProblemsInput = TypedDict("ComposeMediaProblemsInput", {"targets": Required[list[dict[str, Any]]]}, total=False)
+ComposeStaggerInput = TypedDict("ComposeStaggerInput", {"postId": Required[str], "minutes": Required[int], "channelIds": Required[list[str]]}, total=False)
+ComposePrefsRemoveFinisherInput = TypedDict("ComposePrefsRemoveFinisherInput", {"id": Required[str]}, total=False)
+ComposePrefsSaveChannelDefaultInput = TypedDict("ComposePrefsSaveChannelDefaultInput", {"channelId": Required[str], "settings": Required[dict[str, Any]]}, total=False)
+ComposePrefsSaveFinisherInput = TypedDict("ComposePrefsSaveFinisherInput", {"id": str, "name": Required[str], "text": Required[str]}, total=False)
+ComposePrefsSetInput = TypedDict("ComposePrefsSetInput", {"focus": bool, "defaultAction": Literal["schedule", "queue", "now"], "skinTone": int, "device": Literal["mobile", "desktop"]}, total=False)
+ComposePrefsSetUndoInput = TypedDict("ComposePrefsSetUndoInput", {"undoSeconds": Required[int]}, total=False)
+ConnectionsClientInput = TypedDict("ConnectionsClientInput", {"provider": Required[str]}, total=False)
 ConnectionsCompleteInput = TypedDict("ConnectionsCompleteInput", {"connectionId": Required[str], "remoteIds": list[str]}, total=False)
-ConnectionsInviteLinkCreateInput = TypedDict("ConnectionsInviteLinkCreateInput", {"provider": Required[str], "clientId": str, "redirectUrl": str}, total=False)
+ConnectionsInviteLinkCreateInput = TypedDict("ConnectionsInviteLinkCreateInput", {"provider": str, "clientId": str, "redirectUrl": str, "expiresIn": int, "maxUses": int}, total=False)
+ConnectionsInviteLinkGetInput = TypedDict("ConnectionsInviteLinkGetInput", {"id": Required[str]}, total=False)
 ConnectionsInviteLinkRevokeInput = TypedDict("ConnectionsInviteLinkRevokeInput", {"id": Required[str]}, total=False)
 ConnectionsReconnectInput = TypedDict("ConnectionsReconnectInput", {"channelId": Required[str]}, total=False)
+ConnectionsSetClientInput = TypedDict("ConnectionsSetClientInput", {"provider": Required[str], "clientId": Required[str], "clientSecret": Required[str]}, total=False)
 ConnectionsStartInput = TypedDict("ConnectionsStartInput", {"provider": Required[str], "fields": dict[str, Any]}, total=False)
 ConnectionsStatusInput = TypedDict("ConnectionsStatusInput", {"channelId": Required[str]}, total=False)
+ContactsAddNoteInput = TypedDict("ContactsAddNoteInput", {"id": Required[str], "body": Required[str]}, total=False)
+ContactsExportCsvInput = TypedDict("ContactsExportCsvInput", {"q": str, "vip": bool, "warm": bool, "listId": str}, total=False)
+ContactsGetInput = TypedDict("ContactsGetInput", {"id": Required[str]}, total=False)
+ContactsListInput = TypedDict("ContactsListInput", {"q": str, "vip": bool, "warm": bool, "listId": str, "limit": int, "offset": int}, total=False)
+ContactsListsCreateInput = TypedDict("ContactsListsCreateInput", {"name": Required[str], "builtFrom": Literal["repliers", "messagers", "warm", "vip"] | None, "postId": str | None}, total=False)
+ContactsListsMembersInput = TypedDict("ContactsListsMembersInput", {"id": Required[str], "contactIds": Required[list[str]], "remove": bool}, total=False)
+ContactsListsRebuildInput = TypedDict("ContactsListsRebuildInput", {"id": Required[str]}, total=False)
+ContactsListsRemoveInput = TypedDict("ContactsListsRemoveInput", {"id": Required[str]}, total=False)
+ContactsMergeInput = TypedDict("ContactsMergeInput", {"id": Required[str], "otherId": Required[str]}, total=False)
+ContactsUpdateInput = TypedDict("ContactsUpdateInput", {"id": Required[str], "name": str, "email": str | None, "phone": str | None, "company": str | None, "vip": bool}, total=False)
+DesignsCarouselInput = TypedDict("DesignsCarouselInput", {"source": Required[dict[str, Any]], "mode": Literal["single", "series"], "slides": int, "style": Literal["bold", "light", "dark"], "language": str, "clientId": str}, total=False)
+DesignsFillInput = TypedDict("DesignsFillInput", {"templateId": Required[str], "inputs": dict[str, Any], "clientId": str}, total=False)
+DesignsFromLinkInput = TypedDict("DesignsFromLinkInput", {"url": Required[str], "clientId": str}, total=False)
+DesignsFromPostInput = TypedDict("DesignsFromPostInput", {"url": Required[str], "clientId": str}, total=False)
+DesignsGetInput = TypedDict("DesignsGetInput", {"id": Required[str]}, total=False)
+DesignsMissingMediaInput = TypedDict("DesignsMissingMediaInput", {"ids": Required[list[str]]}, total=False)
+DesignsRemoveInput = TypedDict("DesignsRemoveInput", {"id": Required[str]}, total=False)
 DesignsRenderInput = TypedDict("DesignsRenderInput", {"templateId": Required[str], "inputs": dict[str, Any], "format": Literal["png", "jpeg"], "clientId": str}, total=False)
 DesignsRenderStatusInput = TypedDict("DesignsRenderStatusInput", {"id": Required[str]}, total=False)
+DesignsSaveInput = TypedDict("DesignsSaveInput", {"id": str, "name": Required[str], "doc": Required[dict[str, Any]], "clientId": str | None, "previewMediaId": str | None}, total=False)
+DesignsTemplatesRemoveInput = TypedDict("DesignsTemplatesRemoveInput", {"id": Required[str]}, total=False)
+DesignsTemplatesSaveInput = TypedDict("DesignsTemplatesSaveInput", {"name": Required[str], "doc": Required[dict[str, Any]], "pageIndex": int}, total=False)
+DestinationsCreateInput = TypedDict("DestinationsCreateInput", {"type": Required[Literal["slack", "teams", "discord", "telegram", "webhook"]], "name": Required[str], "clientId": str | None, "secret": Required[dict[str, Any]], "kinds": list[Literal["post_failed", "post_warning", "channel_reauth", "publishing_paused", "reminder_due", "queue_low", "approval_requested", "approval_approved", "approval_rejected", "approval_reminder", "comment", "mention", "task_assigned", "inbox_comment", "inbox_dm", "inbox_review", "inbox_spike", "streak", "digest", "recap"]], "enabled": bool}, total=False)
+DestinationsRemoveInput = TypedDict("DestinationsRemoveInput", {"id": Required[str]}, total=False)
+DestinationsUpdateInput = TypedDict("DestinationsUpdateInput", {"id": Required[str], "name": str, "kinds": list[Literal["post_failed", "post_warning", "channel_reauth", "publishing_paused", "reminder_due", "queue_low", "approval_requested", "approval_approved", "approval_rejected", "approval_reminder", "comment", "mention", "task_assigned", "inbox_comment", "inbox_dm", "inbox_review", "inbox_spike", "streak", "digest", "recap"]], "enabled": bool}, total=False)
+DripsApproveInput = TypedDict("DripsApproveInput", {"id": Required[str]}, total=False)
+DripsDiscardInput = TypedDict("DripsDiscardInput", {"id": Required[str]}, total=False)
+DripsEditRunInput = TypedDict("DripsEditRunInput", {"id": Required[str], "steps": Required[list[dict[str, Any]]]}, total=False)
+DripsRemoveTemplateInput = TypedDict("DripsRemoveTemplateInput", {"id": Required[str]}, total=False)
+DripsSaveTemplateInput = TypedDict("DripsSaveTemplateInput", {"id": str, "name": Required[str], "clientId": str | None, "steps": Required[list[dict[str, Any]]], "time": str}, total=False)
+DripsShapeInput = TypedDict("DripsShapeInput", {"steps": Required[list[dict[str, Any]]], "startDate": Required[str]}, total=False)
+DripsStartInput = TypedDict("DripsStartInput", {"templateId": Required[str], "url": Required[str], "startDate": str}, total=False)
 EmbedTenantsAddMemberInput = TypedDict("EmbedTenantsAddMemberInput", {"externalId": Required[str], "userExternalId": Required[str], "role": Required[Literal["org:admin", "org:member", "org:editor", "org:approver", "org:client_reviewer"]]}, total=False)
 EmbedTenantsBrandingInput = TypedDict("EmbedTenantsBrandingInput", {"externalId": Required[str]}, total=False)
 EmbedTenantsChannelsInput = TypedDict("EmbedTenantsChannelsInput", {"externalId": Required[str]}, total=False)
@@ -390,29 +992,123 @@ EmbedTenantsRotateKeyInput = TypedDict("EmbedTenantsRotateKeyInput", {"externalI
 EmbedTenantsSetBrandingInput = TypedDict("EmbedTenantsSetBrandingInput", {"externalId": Required[str], "name": Required[str | None], "logoUrl": Required[str | None], "faviconUrl": Required[str | None], "accentLight": Required[str | None], "accentDark": Required[str | None], "supportEmail": Required[str | None], "connectProviders": Required[list[str] | None], "hideIndrava": Required[bool]}, total=False)
 EmbedTenantsSetMemberRoleInput = TypedDict("EmbedTenantsSetMemberRoleInput", {"externalId": Required[str], "userId": Required[str], "role": Required[Literal["org:admin", "org:member", "org:editor", "org:approver", "org:client_reviewer"]]}, total=False)
 EmbedTenantsSetPlanInput = TypedDict("EmbedTenantsSetPlanInput", {"externalId": Required[str], "plan": Required[Literal["free", "solo", "team", "agency"] | None]}, total=False)
+EvergreenMarkInput = TypedDict("EvergreenMarkInput", {"postId": Required[str], "minIntervalDays": Required[int]}, total=False)
+EvergreenProposeInput = TypedDict("EvergreenProposeInput", {"at": Required[str], "channelId": str}, total=False)
+EvergreenRecycleInput = TypedDict("EvergreenRecycleInput", {"postId": Required[str], "at": Required[str], "rewrite": bool}, total=False)
+EvergreenSetFillInput = TypedDict("EvergreenSetFillInput", {"channelId": Required[str], "enabled": Required[bool], "minGapDays": int}, total=False)
+EvergreenUnmarkInput = TypedDict("EvergreenUnmarkInput", {"postId": Required[str]}, total=False)
+EvergreenUpcomingInput = TypedDict("EvergreenUpcomingInput", {"from": Required[str], "to": Required[str]}, total=False)
+EvergreenUpdateInput = TypedDict("EvergreenUpdateInput", {"postId": Required[str], "minIntervalDays": int, "paused": bool, "expiresAt": str | None, "maxShares": int | None, "repost": bool}, total=False)
 FeedsArticlesInput = TypedDict("FeedsArticlesInput", {"id": Required[str], "search": str, "posted": Literal["all", "posted", "unposted"], "limit": int, "offset": int}, total=False)
+FeedsBacklogInput = TypedDict("FeedsBacklogInput", {"id": Required[str], "count": Required[int]}, total=False)
+FeedsDiscoverInput = TypedDict("FeedsDiscoverInput", {"url": Required[str]}, total=False)
+FeedsImportOpmlInput = TypedDict("FeedsImportOpmlInput", {"xml": Required[str], "channelIds": Required[list[str]]}, total=False)
 FeedsPreviewInput = TypedDict("FeedsPreviewInput", {"url": Required[str], "template": str}, total=False)
 FeedsRemoveInput = TypedDict("FeedsRemoveInput", {"id": Required[str]}, total=False)
+FeedsRemoveArticlesInput = TypedDict("FeedsRemoveArticlesInput", {"id": Required[str], "hashes": Required[list[str]]}, total=False)
 FeedsSaveInput = TypedDict("FeedsSaveInput", {"id": str, "name": Required[str], "url": Required[str], "channelIds": Required[list[str]], "template": str, "mode": Literal["draft", "queue", "publish"], "includeImage": bool, "intervalMinutes": int, "enabled": bool, "postLatest": bool, "shortenToFit": bool, "aiWrite": bool, "allChannels": bool, "tagId": str | None, "dripTemplateId": str | None, "generateImage": bool, "targetSettings": dict[str, Any]}, total=False)
+FeedsScheduleArticlesInput = TypedDict("FeedsScheduleArticlesInput", {"id": Required[str], "hashes": Required[list[str]], "mode": Literal["draft", "queue", "publish"], "listId": str}, total=False)
 FeedsSyncInput = TypedDict("FeedsSyncInput", {"id": Required[str]}, total=False)
+GaSelectInput = TypedDict("GaSelectInput", {"propertyId": Required[str]}, total=False)
+HandoffSetRecipientsInput = TypedDict("HandoffSetRecipientsInput", {"channelId": Required[str], "recipientIds": Required[list[str]]}, total=False)
+HandoffStatusInput = TypedDict("HandoffStatusInput", {"postId": Required[str]}, total=False)
 IdeasCreateInput = TypedDict("IdeasCreateInput", {"title": str | None, "text": str, "notes": str | None, "mediaIds": list[str], "tags": list[str], "groupId": str | None, "clientId": str | None, "sourceUrl": str | None}, total=False)
+IdeasGroupRemoveInput = TypedDict("IdeasGroupRemoveInput", {"id": Required[str]}, total=False)
+IdeasGroupSaveInput = TypedDict("IdeasGroupSaveInput", {"id": str, "name": Required[str]}, total=False)
 IdeasListInput = TypedDict("IdeasListInput", {"groupId": str, "search": str, "used": bool, "tag": str, "cursor": str, "limit": int}, total=False)
+IdeasRemoveInput = TypedDict("IdeasRemoveInput", {"id": Required[str]}, total=False)
+IdeasUpdateInput = TypedDict("IdeasUpdateInput", {"id": Required[str], "title": str | None, "text": str, "notes": str | None, "mediaIds": list[str], "tags": list[str], "groupId": str | None, "clientId": str | None, "sourceUrl": str | None}, total=False)
+IdeasUseInput = TypedDict("IdeasUseInput", {"id": Required[str], "used": bool}, total=False)
 InboxAnswerInput = TypedDict("InboxAnswerInput", {"id": Required[str], "text": Required[str | None]}, total=False)
 InboxAssignInput = TypedDict("InboxAssignInput", {"ids": Required[list[str]], "assigneeId": Required[str | None]}, total=False)
+InboxAssignManyInput = TypedDict("InboxAssignManyInput", {"ids": Required[list[str]], "assigneeId": Required[str | None]}, total=False)
+InboxIdsUnderPostInput = TypedDict("InboxIdsUnderPostInput", {"postId": Required[str], "state": Literal["open", "done", "snoozed", "all"]}, total=False)
 InboxLabelManyInput = TypedDict("InboxLabelManyInput", {"ids": Required[list[str]], "labelId": Required[str], "remove": bool}, total=False)
+InboxLabelsRemoveInput = TypedDict("InboxLabelsRemoveInput", {"id": Required[str]}, total=False)
+InboxLabelsSaveInput = TypedDict("InboxLabelsSaveInput", {"id": str, "name": Required[str], "parentId": str | None, "color": str}, total=False)
+InboxLabelsVolumeInput = TypedDict("InboxLabelsVolumeInput", {"since": Required[str]}, total=False)
 InboxListInput = TypedDict("InboxListInput", {"state": Literal["open", "done", "snoozed", "all"], "channelId": str, "clientId": str, "postId": str, "assignee": str, "q": str, "match": Literal["all", "any"], "filters": list[dict[str, Any]], "sort": Literal["newest", "oldest"], "cursor": str, "limit": int}, total=False)
 InboxModerateInput = TypedDict("InboxModerateInput", {"messageIds": list[str], "conversationIds": list[str], "action": Required[Literal["hide", "unhide", "delete", "like", "unlike", "block"]]}, total=False)
+InboxNotesAddInput = TypedDict("InboxNotesAddInput", {"conversationId": Required[str], "body": Required[str]}, total=False)
+InboxNotesRemoveInput = TypedDict("InboxNotesRemoveInput", {"id": Required[str]}, total=False)
+InboxPostsInput = TypedDict("InboxPostsInput", {"onlyWithComments": bool, "channelId": str, "limit": int}, total=False)
 InboxReplyInput = TypedDict("InboxReplyInput", {"id": Required[str], "text": Required[str], "done": bool}, total=False)
 InboxReviewsInput = TypedDict("InboxReviewsInput", {"rating": list[int], "answered": bool, "cursor": str, "limit": int}, total=False)
+InboxSaveManyInput = TypedDict("InboxSaveManyInput", {"ids": Required[list[str]], "saved": Required[bool]}, total=False)
+InboxSavedRepliesFillInput = TypedDict("InboxSavedRepliesFillInput", {"id": Required[str], "conversationId": Required[str], "agent": str}, total=False)
 InboxSavedRepliesListInput = TypedDict("InboxSavedRepliesListInput", {"q": str, "collection": str, "tag": str, "clientId": str}, total=False)
+InboxSavedRepliesRemoveInput = TypedDict("InboxSavedRepliesRemoveInput", {"id": Required[str]}, total=False)
+InboxSavedRepliesSaveInput = TypedDict("InboxSavedRepliesSaveInput", {"id": str, "title": Required[str], "body": Required[str], "collection": str | None, "tags": list[str], "clientId": str | None, "personal": bool}, total=False)
+InboxSetCaseInput = TypedDict("InboxSetCaseInput", {"id": Required[str], "type": str | None, "priority": Literal["low", "normal", "high", "urgent"] | None, "status": Literal["open", "pending", "solved"] | None, "description": str | None}, total=False)
+InboxSetReadInput = TypedDict("InboxSetReadInput", {"ids": Required[list[str]], "unread": Required[bool]}, total=False)
+InboxSetStateManyInput = TypedDict("InboxSetStateManyInput", {"ids": Required[list[str]], "state": Required[Literal["open", "done", "snoozed"]], "until": str}, total=False)
+InboxSuggestInput = TypedDict("InboxSuggestInput", {"id": Required[str]}, total=False)
 InboxThreadInput = TypedDict("InboxThreadInput", {"id": Required[str]}, total=False)
+InboxIntelAutoLogInput = TypedDict("InboxIntelAutoLogInput", {"limit": int}, total=False)
+InboxIntelBriefingInput = TypedDict("InboxIntelBriefingInput", {"clientId": str}, total=False)
+InboxIntelEditDraftInput = TypedDict("InboxIntelEditDraftInput", {"id": Required[str], "action": Required[Literal["rephrase", "shorten", "expand", "spelling", "tone", "translate"]], "draft": Required[str], "option": str}, total=False)
+InboxIntelHoursRemoveInput = TypedDict("InboxIntelHoursRemoveInput", {"channelId": Required[str]}, total=False)
+InboxIntelHoursSaveInput = TypedDict("InboxIntelHoursSaveInput", {"channelId": Required[str], "timezone": Required[str], "shifts": Required[list[dict[str, Any]]], "holidays": Required[list[str]], "awayMessage": Required[str]}, total=False)
+InboxIntelInsightsInput = TypedDict("InboxIntelInsightsInput", {"id": Required[str]}, total=False)
+InboxIntelRoutingSaveInput = TypedDict("InboxIntelRoutingSaveInput", {"rules": Required[list[dict[str, Any]]]}, total=False)
+InboxIntelSetSignalInput = TypedDict("InboxIntelSetSignalInput", {"id": Required[str], "messageId": Required[str], "sentiment": Literal["positive", "neutral", "negative"], "intent": Literal["question", "complaint", "praise", "lead", "spam", "other"], "spam": bool}, total=False)
+InboxIntelSettingsSaveInput = TypedDict("InboxIntelSettingsSaveInput", {"spamAutoDone": Required[bool], "slaMinutes": Required[int], "openCap": Required[int], "autoAnswer": Required[list[dict[str, Any]]]}, total=False)
 InboxIntelStatsInput = TypedDict("InboxIntelStatsInput", {"from": Required[str], "to": Required[str], "channelId": str, "clientId": str, "timezone": str}, total=False)
+InboxIntelStatsCsvInput = TypedDict("InboxIntelStatsCsvInput", {"from": Required[str], "to": Required[str], "channelId": str, "clientId": str, "timezone": str}, total=False)
+InboxIntelSuggestInput = TypedDict("InboxIntelSuggestInput", {"id": Required[str]}, total=False)
+InboxIntelSummaryInput = TypedDict("InboxIntelSummaryInput", {"id": Required[str]}, total=False)
+InboxIntelTeamsRemoveInput = TypedDict("InboxIntelTeamsRemoveInput", {"id": Required[str]}, total=False)
+InboxIntelTeamsSaveInput = TypedDict("InboxIntelTeamsSaveInput", {"id": str, "name": Required[str], "userIds": Required[list[str]]}, total=False)
+InboxIntelThemesInput = TypedDict("InboxIntelThemesInput", {"from": Required[str], "to": Required[str], "channelId": str, "clientId": str, "timezone": str}, total=False)
+InboxIntelTranslateInput = TypedDict("InboxIntelTranslateInput", {"id": Required[str], "messageId": Required[str], "language": Required[str]}, total=False)
 InfoPostAnalyticsInput = TypedDict("InfoPostAnalyticsInput", {"id": Required[str]}, total=False)
+KnowledgeAddFaqInput = TypedDict("KnowledgeAddFaqInput", {"clientId": str | None, "question": Required[str], "answer": Required[str]}, total=False)
+KnowledgeAddFileInput = TypedDict("KnowledgeAddFileInput", {"clientId": str | None, "name": Required[str], "base64": Required[str]}, total=False)
+KnowledgeAddRuleInput = TypedDict("KnowledgeAddRuleInput", {"clientId": str | None, "kind": Required[Literal["guidance", "escalation"]], "text": Required[str]}, total=False)
+KnowledgeAddSiteInput = TypedDict("KnowledgeAddSiteInput", {"clientId": str | None, "url": Required[str]}, total=False)
+KnowledgeAskInput = TypedDict("KnowledgeAskInput", {"clientId": str | None, "question": Required[str]}, total=False)
+KnowledgeGetInput = TypedDict("KnowledgeGetInput", {"id": Required[str]}, total=False)
+KnowledgeRefreshInput = TypedDict("KnowledgeRefreshInput", {"id": Required[str]}, total=False)
+KnowledgeRemoveInput = TypedDict("KnowledgeRemoveInput", {"id": Required[str]}, total=False)
+KnowledgeUpdateInput = TypedDict("KnowledgeUpdateInput", {"id": Required[str], "title": Required[str], "body": Required[str]}, total=False)
 LimitsChannelInput = TypedDict("LimitsChannelInput", {"id": Required[str]}, total=False)
+LinksAddDomainInput = TypedDict("LinksAddDomainInput", {"host": Required[str]}, total=False)
+LinksConnectShortenerInput = TypedDict("LinksConnectShortenerInput", {"vendor": Required[Literal["bitly", "rebrandly", "dub", "shortio"]], "label": Required[str], "token": Required[str], "domain": Required[str | None]}, total=False)
 LinksCreateInput = TypedDict("LinksCreateInput", {"url": Required[str], "slug": str, "utm": dict[str, Any]}, total=False)
 LinksListInput = TypedDict("LinksListInput", {"postId": str, "limit": int, "offset": int}, total=False)
 LinksRemoveInput = TypedDict("LinksRemoveInput", {"id": Required[str]}, total=False)
+LinksRemoveDomainInput = TypedDict("LinksRemoveDomainInput", {"host": Required[str]}, total=False)
+LinksRemoveShortenerInput = TypedDict("LinksRemoveShortenerInput", {"id": Required[str]}, total=False)
+LinksSetChannelShortenerInput = TypedDict("LinksSetChannelShortenerInput", {"channelId": Required[str], "shortenerId": Required[str | None]}, total=False)
+LinksSetChannelUtmInput = TypedDict("LinksSetChannelUtmInput", {"channelId": Required[str], "utm": Required[dict[str, Any] | None]}, total=False)
+LinksShortenerDomainsInput = TypedDict("LinksShortenerDomainsInput", {"vendor": Required[Literal["bitly", "rebrandly", "dub", "shortio"]], "token": Required[str]}, total=False)
 LinksStatsInput = TypedDict("LinksStatsInput", {"id": str, "from": Required[str], "to": Required[str]}, total=False)
+LinksUpdateSettingsInput = TypedDict("LinksUpdateSettingsInput", {"shorten": bool, "ask": bool, "utm": dict[str, Any], "shortenerId": str | None}, total=False)
+LinksVerifyDomainInput = TypedDict("LinksVerifyDomainInput", {"host": Required[str]}, total=False)
+ListeningActHitInput = TypedDict("ListeningActHitInput", {"id": Required[str], "channelId": Required[str], "action": Required[Literal["reply", "like", "repost"]], "text": str}, total=False)
+ListeningActPostInput = TypedDict("ListeningActPostInput", {"id": Required[str], "channelId": Required[str], "action": Required[Literal["reply", "like", "repost"] | Literal["skip"]], "text": str}, total=False)
+ListeningAddAccountInput = TypedDict("ListeningAddAccountInput", {"listId": Required[str], "network": Required[str], "handle": Required[str], "alert": bool}, total=False)
+ListeningDraftHitInput = TypedDict("ListeningDraftHitInput", {"id": Required[str], "channelId": Required[str]}, total=False)
+ListeningDraftPostInput = TypedDict("ListeningDraftPostInput", {"id": Required[str], "channelId": Required[str]}, total=False)
+ListeningHitToInboxInput = TypedDict("ListeningHitToInboxInput", {"id": Required[str], "channelId": Required[str]}, total=False)
+ListeningHitsInput = TypedDict("ListeningHitsInput", {"queryId": str, "state": Literal["new", "done", "dismissed"], "sentiment": Literal["positive", "neutral", "negative"], "before": str, "limit": int}, total=False)
+ListeningRemoveAccountInput = TypedDict("ListeningRemoveAccountInput", {"id": Required[str]}, total=False)
+ListeningRemoveListInput = TypedDict("ListeningRemoveListInput", {"id": Required[str]}, total=False)
+ListeningRemoveQueryInput = TypedDict("ListeningRemoveQueryInput", {"id": Required[str]}, total=False)
+ListeningRunQueryInput = TypedDict("ListeningRunQueryInput", {"id": Required[str]}, total=False)
+ListeningSaveListInput = TypedDict("ListeningSaveListInput", {"id": str, "name": Required[str], "kind": Required[Literal["prospects", "creators", "peers"]], "clientId": str | None}, total=False)
+ListeningSaveQueryInput = TypedDict("ListeningSaveQueryInput", {"id": str, "name": Required[str], "provider": Required[str], "clientId": str | None, "terms": Required[dict[str, Any]], "alert": bool, "active": bool}, total=False)
+ListeningSetAccountInput = TypedDict("ListeningSetAccountInput", {"id": Required[str], "alert": Required[bool]}, total=False)
+ListeningSetHitStateInput = TypedDict("ListeningSetHitStateInput", {"ids": Required[list[str]], "state": Required[Literal["new", "done", "dismissed"]]}, total=False)
+ListeningVolumeInput = TypedDict("ListeningVolumeInput", {"queryId": str, "days": int}, total=False)
+ListsAddItemsInput = TypedDict("ListsAddItemsInput", {"id": Required[str], "items": list[list[dict[str, Any]]], "text": str, "at": int}, total=False)
+ListsExportCsvInput = TypedDict("ListsExportCsvInput", {"id": Required[str]}, total=False)
+ListsItemsInput = TypedDict("ListsItemsInput", {"id": Required[str]}, total=False)
+ListsRemoveInput = TypedDict("ListsRemoveInput", {"id": Required[str]}, total=False)
+ListsRemoveItemInput = TypedDict("ListsRemoveItemInput", {"itemId": Required[str]}, total=False)
+ListsReorderInput = TypedDict("ListsReorderInput", {"id": Required[str], "ids": Required[list[str]]}, total=False)
+ListsSaveInput = TypedDict("ListsSaveInput", {"id": str, "name": Required[str], "clientId": str | None, "channelIds": Required[list[str]], "presets": dict[str, Any], "slots": list[dict[str, Any]], "repeat": bool, "autoPublish": bool, "enabled": bool, "seasonFrom": str | None, "seasonUntil": str | None, "minRestDays": int, "weighted": bool, "rewrite": bool, "feedId": str | None}, total=False)
+ListsUpdateItemInput = TypedDict("ListsUpdateItemInput", {"itemId": Required[str], "parts": list[dict[str, Any]], "paused": bool, "expiresAt": str | None, "maxShares": int | None, "reset": bool, "variations": list[list[dict[str, Any]]]}, total=False)
 LookupProfileInput = TypedDict("LookupProfileInput", {"network": Required[str], "handle": Required[str], "clientId": str}, total=False)
 MediaGetInput = TypedDict("MediaGetInput", {"id": Required[str]}, total=False)
 MediaImportUrlInput = TypedDict("MediaImportUrlInput", {"url": Required[str], "clientId": str, "folderId": str, "credit": str, "sourceUrl": str, "alt": str, "note": str}, total=False)
@@ -429,17 +1125,33 @@ MediaJobsSetThumbnailInput = TypedDict("MediaJobsSetThumbnailInput", {"id": Requ
 MediaJobsSlideshowInput = TypedDict("MediaJobsSlideshowInput", {"mediaIds": Required[list[str]], "secondsPerImage": Required[float], "transition": Required[Literal["none", "fade", "slide"]], "ratio": Required[Literal["1:1", "9:16", "16:9", "4:5"]], "audioMediaId": str}, total=False)
 MediaJobsStatusInput = TypedDict("MediaJobsStatusInput", {"id": Required[str]}, total=False)
 MediaOrganiseFilesMoveInput = TypedDict("MediaOrganiseFilesMoveInput", {"mediaIds": Required[list[str]], "folderId": Required[str | None]}, total=False)
+MediaOrganiseFilesSetMetaInput = TypedDict("MediaOrganiseFilesSetMetaInput", {"id": Required[str], "starred": bool, "note": str | None, "caption": str | None, "credit": str | None, "sourceUrl": str | None, "expiresAt": str | None, "reviewed": bool}, total=False)
 MediaOrganiseFilesUsedByInput = TypedDict("MediaOrganiseFilesUsedByInput", {"id": Required[str]}, total=False)
+MediaOrganiseFoldersCloneInput = TypedDict("MediaOrganiseFoldersCloneInput", {"id": Required[str], "clientId": Required[str | None]}, total=False)
 MediaOrganiseFoldersCreateInput = TypedDict("MediaOrganiseFoldersCreateInput", {"name": Required[str], "parentId": str | None, "clientId": str | None}, total=False)
 MediaOrganiseFoldersRemoveInput = TypedDict("MediaOrganiseFoldersRemoveInput", {"id": Required[str]}, total=False)
 MediaOrganiseFoldersUpdateInput = TypedDict("MediaOrganiseFoldersUpdateInput", {"id": Required[str], "name": str, "parentId": str | None}, total=False)
 MediaOrganiseLabelsApplyInput = TypedDict("MediaOrganiseLabelsApplyInput", {"labelId": Required[str], "mediaIds": Required[list[str]], "remove": bool}, total=False)
 MediaOrganiseLabelsRemoveInput = TypedDict("MediaOrganiseLabelsRemoveInput", {"id": Required[str]}, total=False)
 MediaOrganiseLabelsSaveInput = TypedDict("MediaOrganiseLabelsSaveInput", {"id": str, "name": Required[str], "color": Required[str]}, total=False)
+MediaSubmitCreateInput = TypedDict("MediaSubmitCreateInput", {"label": str, "clientId": str, "folderId": str, "days": int, "maxFiles": int, "consentText": str}, total=False)
+MediaSubmitRevokeInput = TypedDict("MediaSubmitRevokeInput", {"id": Required[str]}, total=False)
+MembersHandlesInput = TypedDict("MembersHandlesInput", {"ids": Required[list[str]]}, total=False)
 MentionsSearchInput = TypedDict("MentionsSearchInput", {"channelId": Required[str], "query": Required[str]}, total=False)
 NotificationsFeedInput = TypedDict("NotificationsFeedInput", {"limit": int, "before": str, "category": Literal["publishing", "approvals", "team", "inbox", "account", "growth"], "severity": Literal["urgent", "important", "routine"], "read": Literal["all", "unread", "read"], "from": str, "to": str}, total=False)
+NotificationsSetAlertInput = TypedDict("NotificationsSetAlertInput", {"kind": Required[Literal["post_failed", "channel_reconnect", "approval_request", "approval_decided", "plan_notice", "post_published", "streak_reminder", "automation_failed", "domain_unverified"]], "enabled": Required[bool]}, total=False)
+NotificationsSetRouteInput = TypedDict("NotificationsSetRouteInput", {"kind": Required[Literal["post_failed", "post_warning", "channel_reauth", "publishing_paused", "reminder_due", "queue_low", "approval_requested", "approval_approved", "approval_rejected", "approval_reminder", "comment", "mention", "task_assigned", "inbox_comment", "inbox_dm", "inbox_review", "inbox_spike", "streak", "digest", "recap"]], "bell": bool, "mail": bool, "push": bool}, total=False)
 PausePauseInput = TypedDict("PausePauseInput", {"clientId": str | None, "reason": str}, total=False)
 PauseResumeInput = TypedDict("PauseResumeInput", {"clientId": str | None, "overdue": Required[Literal["publish_now", "next_slots", "drafts"]]}, total=False)
+PlanningCalendarAddInput = TypedDict("PlanningCalendarAddInput", {"url": Required[str], "shared": bool}, total=False)
+PlanningCalendarRefreshInput = TypedDict("PlanningCalendarRefreshInput", {"id": Required[str]}, total=False)
+PlanningCalendarRemoveInput = TypedDict("PlanningCalendarRemoveInput", {"id": Required[str]}, total=False)
+PlanningCalendarUpdateInput = TypedDict("PlanningCalendarUpdateInput", {"id": Required[str], "name": str, "color": str, "hidden": bool}, total=False)
+PlanningEventsInput = TypedDict("PlanningEventsInput", {"from": Required[str], "to": Required[str], "zone": str}, total=False)
+PlanningHolidaysSetInput = TypedDict("PlanningHolidaysSetInput", {"countries": Required[list[str]]}, total=False)
+PlanningMediaUsedInput = TypedDict("PlanningMediaUsedInput", {"ids": Required[list[str]]}, total=False)
+PlanningNoteRemoveInput = TypedDict("PlanningNoteRemoveInput", {"id": Required[str]}, total=False)
+PlanningNoteSaveInput = TypedDict("PlanningNoteSaveInput", {"id": str, "title": Required[str], "body": str | None, "color": str, "clientId": str | None, "day": Required[str], "repeat": Literal["none", "weekly", "monthly", "yearly"]}, total=False)
 PostHistoryActivityInput = TypedDict("PostHistoryActivityInput", {"postId": Required[str]}, total=False)
 PostHistoryTrashPurgeInput = TypedDict("PostHistoryTrashPurgeInput", {"id": Required[str]}, total=False)
 PostHistoryTrashRestoreInput = TypedDict("PostHistoryTrashRestoreInput", {"id": Required[str], "to": Literal["draft", "original"]}, total=False)
@@ -447,22 +1159,32 @@ PostHistoryVersionsListInput = TypedDict("PostHistoryVersionsListInput", {"postI
 PostHistoryVersionsRestoreInput = TypedDict("PostHistoryVersionsRestoreInput", {"postId": Required[str], "id": Required[str]}, total=False)
 PostNotesGetInput = TypedDict("PostNotesGetInput", {"id": Required[str]}, total=False)
 PostNotesSaveInput = TypedDict("PostNotesSaveInput", {"id": Required[str], "title": str | None, "notes": str | None, "utm": dict[str, Any] | None}, total=False)
+PostRepostRepostInput = TypedDict("PostRepostRepostInput", {"id": Required[str], "targetId": Required[str], "coverSecond": float, "coverMediaId": str, "cover": Literal["auto"], "confirm": bool}, total=False)
+PostRulesRemoveFieldInput = TypedDict("PostRulesRemoveFieldInput", {"id": Required[str]}, total=False)
+PostRulesSaveInput = TypedDict("PostRulesSaveInput", {"minTags": Required[int], "banned": Required[list[str]]}, total=False)
+PostRulesSaveFieldInput = TypedDict("PostRulesSaveFieldInput", {"id": str, "name": Required[str], "kind": Required[Literal["text", "select"]], "options": list[str], "position": int}, total=False)
 PostRulesSetValuesInput = TypedDict("PostRulesSetValuesInput", {"postId": Required[str], "values": Required[dict[str, Any]]}, total=False)
 PostStatsGetInput = TypedDict("PostStatsGetInput", {"postId": Required[str], "days": Literal[7] | Literal[30] | Literal[90]}, total=False)
 PostTagsAddInput = TypedDict("PostTagsAddInput", {"tagId": Required[str], "postIds": Required[list[str]]}, total=False)
+PostTagsRemoveInput = TypedDict("PostTagsRemoveInput", {"tagId": Required[str], "postIds": Required[list[str]]}, total=False)
+PostsAttemptsInput = TypedDict("PostsAttemptsInput", {"id": Required[str], "targetId": Required[str]}, total=False)
 PostsBulkInput = TypedDict("PostsBulkInput", {"posts": Required[list[dict[str, Any]]]}, total=False)
 PostsCopyInput = TypedDict("PostsCopyInput", {"id": Required[str], "clients": Required[list[dict[str, Any]]]}, total=False)
-PostsCountInput = TypedDict("PostsCountInput", {"from": str, "to": str, "status": list[Literal["draft", "pending_approval", "scheduled", "publishing", "published", "failed"]], "channelId": str, "channelIds": list[str], "tagId": str, "clientId": str, "type": Literal["post", "reel", "story", "short", "poll", "article"], "authorId": str, "campaignId": str, "awaitingApproverId": str, "hasComments": bool, "fieldId": str, "fieldValue": str}, total=False)
-PostsExportInput = TypedDict("PostsExportInput", {"from": str, "to": str, "status": list[Literal["draft", "pending_approval", "scheduled", "publishing", "published", "failed"]], "channelId": str, "channelIds": list[str], "tagId": str, "clientId": str, "type": Literal["post", "reel", "story", "short", "poll", "article"], "authorId": str, "campaignId": str, "awaitingApproverId": str, "hasComments": bool, "fieldId": str, "fieldValue": str}, total=False)
-PostsGetInput = TypedDict("PostsGetInput", {"id": Required[str]}, total=False)
-PostsListInput = TypedDict("PostsListInput", {"from": str, "to": str, "status": list[Literal["draft", "pending_approval", "scheduled", "publishing", "published", "failed"]], "channelId": str, "channelIds": list[str], "tagId": str, "clientId": str, "type": Literal["post", "reel", "story", "short", "poll", "article"], "authorId": str, "campaignId": str, "awaitingApproverId": str, "hasComments": bool, "fieldId": str, "fieldValue": str, "cursor": str, "limit": int}, total=False)
+PostsCountInput = TypedDict("PostsCountInput", {"from": str, "to": str, "status": list[Literal["draft", "pending_approval", "scheduled", "publishing", "published", "failed", "partial", "media_pending"]], "channelId": str, "channelIds": list[str], "tagId": str, "clientId": str, "type": Literal["post", "reel", "story", "short", "poll", "article"], "authorId": str, "campaignId": str, "awaitingApproverId": str, "hasComments": bool, "fieldId": str, "fieldValue": str}, total=False)
+PostsExportInput = TypedDict("PostsExportInput", {"from": str, "to": str, "status": list[Literal["draft", "pending_approval", "scheduled", "publishing", "published", "failed", "partial", "media_pending"]], "channelId": str, "channelIds": list[str], "tagId": str, "clientId": str, "type": Literal["post", "reel", "story", "short", "poll", "article"], "authorId": str, "campaignId": str, "awaitingApproverId": str, "hasComments": bool, "fieldId": str, "fieldValue": str}, total=False)
+PostsGetInput = TypedDict("PostsGetInput", {"id": Required[str], "include": Literal["metrics"] | list[Literal["metrics"]]}, total=False)
+PostsListInput = TypedDict("PostsListInput", {"from": str, "to": str, "status": list[Literal["draft", "pending_approval", "scheduled", "publishing", "published", "failed", "partial", "media_pending"]], "channelId": str, "channelIds": list[str], "tagId": str, "clientId": str, "type": Literal["post", "reel", "story", "short", "poll", "article"], "authorId": str, "campaignId": str, "awaitingApproverId": str, "hasComments": bool, "fieldId": str, "fieldValue": str, "cursor": str, "limit": int, "include": Literal["metrics"] | list[Literal["metrics"]]}, total=False)
 PostsPatchInput = TypedDict("PostsPatchInput", {"id": Required[str], "action": Literal["draft", "schedule", "now"], "scheduledAt": str, "targets": list[dict[str, Any]], "mediaIds": list[str], "text": str, "targetIds": list[str]}, total=False)
+PostsPreviewInput = TypedDict("PostsPreviewInput", {"id": Required[str]}, total=False)
 PostsRemoveInput = TypedDict("PostsRemoveInput", {"id": Required[str], "targetIds": list[str]}, total=False)
 PostsRescheduleInput = TypedDict("PostsRescheduleInput", {"id": Required[str], "scheduledAt": Required[str]}, total=False)
-PostsRetryInput = TypedDict("PostsRetryInput", {"id": Required[str]}, total=False)
-PostsSaveInput = TypedDict("PostsSaveInput", {"id": str, "parts": Required[list[dict[str, Any]]], "targets": Required[list[dict[str, Any]]], "action": Required[Literal["draft", "schedule", "now"]], "scheduledAt": str, "tagIds": list[str], "clientId": str | None, "aiGenerated": bool, "idempotencyKey": str, "allowDuplicate": bool}, total=False)
+PostsRetryInput = TypedDict("PostsRetryInput", {"id": Required[str], "targetIds": list[str]}, total=False)
+PostsSaveInput = TypedDict("PostsSaveInput", {"id": str, "parts": Required[list[dict[str, Any]]], "targets": list[dict[str, Any]], "action": Required[Literal["draft", "schedule", "now"]], "scheduledAt": str, "tagIds": list[str], "clientId": str | None, "aiGenerated": bool, "cover": dict[str, Any] | Literal["auto"], "idempotencyKey": str, "standard": dict[str, Any], "autoFit": bool, "channelIds": Literal["all"] | list[str], "channelSetId": str, "providers": list[str], "allowDuplicate": bool, "dryRun": bool, "mediaAsync": bool}, total=False)
 PostsSetRemoteInput = TypedDict("PostsSetRemoteInput", {"id": Required[str], "targetId": Required[str], "part": int, "remoteId": str, "remoteUrl": Required[str]}, total=False)
-PostsValidateInput = TypedDict("PostsValidateInput", {"parts": Required[list[dict[str, Any]]], "targets": Required[list[dict[str, Any]]]}, total=False)
+PostsValidateInput = TypedDict("PostsValidateInput", {"id": str, "parts": Required[list[dict[str, Any]]], "targets": list[dict[str, Any]], "clientId": str | None, "aiGenerated": bool, "cover": dict[str, Any] | Literal["auto"], "standard": dict[str, Any], "autoFit": bool, "channelIds": Literal["all"] | list[str], "channelSetId": str, "providers": list[str], "preview": bool}, total=False)
+PreferencesSetInput = TypedDict("PreferencesSetInput", {"timezone": Required[str | None], "clock": Required[Literal["h12", "h23"] | None]}, total=False)
+PreferencesSetLanguageInput = TypedDict("PreferencesSetLanguageInput", {"language": Required[str | None]}, total=False)
+PreferencesSetNotifyInput = TypedDict("PreferencesSetNotifyInput", {"quietFrom": Required[str | None], "quietTo": Required[str | None], "mailOff": Required[bool]}, total=False)
 QueueBestTimesInput = TypedDict("QueueBestTimesInput", {"channelId": Required[str], "goal": Literal["engagement", "reach", "clicks"], "days": list[int], "perDay": int}, total=False)
 QueueDuplicateInput = TypedDict("QueueDuplicateInput", {"channelId": Required[str], "weekday": Required[int], "time": Required[str], "toWeekdays": Required[list[int]]}, total=False)
 QueueMoveInput = TypedDict("QueueMoveInput", {"channelId": Required[str], "postId": Required[str], "to": Required[Literal["top", "bottom"]]}, total=False)
@@ -473,14 +1195,31 @@ QueueSetGoalInput = TypedDict("QueueSetGoalInput", {"channelId": Required[str], 
 QueueSetZoneInput = TypedDict("QueueSetZoneInput", {"channelId": Required[str], "timezone": Required[str | None]}, total=False)
 QueueShuffleInput = TypedDict("QueueShuffleInput", {"channelId": Required[str]}, total=False)
 QueueStatusInput = TypedDict("QueueStatusInput", {"channelIds": list[str]}, total=False)
-RecurringCreateInput = TypedDict("RecurringCreateInput", {"parts": Required[list[dict[str, Any]]], "targets": Required[list[dict[str, Any]]], "rule": Required[dict[str, Any]], "tagIds": list[str], "startAt": Required[str]}, total=False)
+RecurringCreateInput = TypedDict("RecurringCreateInput", {"parts": Required[list[dict[str, Any]]], "targets": Required[list[dict[str, Any]]], "cover": dict[str, Any] | Literal["auto"], "standard": dict[str, Any], "autoFit": bool, "rule": Required[dict[str, Any]], "tagIds": list[str], "startAt": Required[str]}, total=False)
+RecurringNextInput = TypedDict("RecurringNextInput", {"count": int}, total=False)
 RecurringRemoveInput = TypedDict("RecurringRemoveInput", {"id": Required[str], "scope": Required[Literal["this", "following", "all"]]}, total=False)
-RecurringUpdateInput = TypedDict("RecurringUpdateInput", {"id": Required[str], "parts": Required[list[dict[str, Any]]], "targets": Required[list[dict[str, Any]]], "rule": Required[dict[str, Any]], "tagIds": list[str], "startAt": str, "scope": Required[Literal["following", "all"]]}, total=False)
+RecurringUpdateInput = TypedDict("RecurringUpdateInput", {"id": Required[str], "parts": Required[list[dict[str, Any]]], "targets": Required[list[dict[str, Any]]], "cover": dict[str, Any] | Literal["auto"], "standard": dict[str, Any], "autoFit": bool, "rule": Required[dict[str, Any]], "tagIds": list[str], "startAt": str, "scope": Required[Literal["following", "all"]]}, total=False)
+ReportsBlocksOfInput = TypedDict("ReportsBlocksOfInput", {"id": Required[str]}, total=False)
+ReportsFileMakeInput = TypedDict("ReportsFileMakeInput", {"runId": Required[str], "kind": Required[Literal["pptx", "xlsx"]]}, total=False)
+ReportsFileRemoveInput = TypedDict("ReportsFileRemoveInput", {"id": Required[str]}, total=False)
+ReportsFilesInput = TypedDict("ReportsFilesInput", {"reportId": str}, total=False)
+ReportsFromPromptInput = TypedDict("ReportsFromPromptInput", {"prompt": Required[str]}, total=False)
 ReportsGenerateInput = TypedDict("ReportsGenerateInput", {"id": Required[str], "send": bool}, total=False)
+ReportsRemoveInput = TypedDict("ReportsRemoveInput", {"id": Required[str]}, total=False)
+ReportsRevokeInput = TypedDict("ReportsRevokeInput", {"runId": Required[str]}, total=False)
 ReportsRunsInput = TypedDict("ReportsRunsInput", {"reportId": str}, total=False)
+ReportsSaveInput = TypedDict("ReportsSaveInput", {"id": str, "clientId": str | None, "period": Required[Literal["last_week", "last_month", "last_7_days", "last_30_days"]], "sections": list[Literal["overview", "trend", "channels", "top_posts", "best_times", "tags"]], "branding": Required[dict[str, Any]], "schedule": dict[str, Any] | None, "blocks": list[dict[str, Any]], "range": dict[str, Any] | None, "compare": dict[str, Any] | None, "lang": str | None, "replyTo": str | None, "message": str | None, "summary": str | None, "recipients": list[str]}, total=False)
+ReportsShareInput = TypedDict("ReportsShareInput", {"runId": Required[str]}, total=False)
+ReportsSummariseInput = TypedDict("ReportsSummariseInput", {"id": Required[str]}, total=False)
+ReportsTemplateRemoveInput = TypedDict("ReportsTemplateRemoveInput", {"id": Required[str]}, total=False)
+ReportsTemplateSaveInput = TypedDict("ReportsTemplateSaveInput", {"name": Required[str], "blocks": Required[list[dict[str, Any]]]}, total=False)
+ReportsTestSendInput = TypedDict("ReportsTestSendInput", {"id": Required[str]}, total=False)
+ResearchHeadlineInput = TypedDict("ResearchHeadlineInput", {"text": Required[str]}, total=False)
+ResearchTopicInput = TypedDict("ResearchTopicInput", {"topic": Required[str]}, total=False)
 ReviewLinksCreateInput = TypedDict("ReviewLinksCreateInput", {"postId": str, "clientId": str, "label": str, "email": str, "message": str, "expiresInDays": int, "kind": Literal["review", "calendar", "preview"], "periodDays": int, "showDrafts": bool, "verifyReviewer": bool, "redirectToLive": bool}, total=False)
 ReviewLinksRevokeInput = TypedDict("ReviewLinksRevokeInput", {"id": Required[str]}, total=False)
 SetTemplatesSaveInput = TypedDict("SetTemplatesSaveInput", {"setId": Required[str], "description": str | None, "parts": list[dict[str, Any]] | None, "targets": dict[str, Any]}, total=False)
+SettingsUpdateInput = TypedDict("SettingsUpdateInput", {"timezone": str, "weekStart": int, "defaultPostTime": str, "slotGapMinutes": int, "naturalTimes": bool, "queueLowBelow": int}, total=False)
 SignaturesRemoveInput = TypedDict("SignaturesRemoveInput", {"id": Required[str]}, total=False)
 SignaturesSaveInput = TypedDict("SignaturesSaveInput", {"id": str, "name": Required[str], "text": Required[str], "autoChannelIds": list[str]}, total=False)
 SlotsEnqueueInput = TypedDict("SlotsEnqueueInput", {"postId": Required[str], "position": Literal["top", "bottom"], "tagId": str, "from": str, "to": str, "natural": bool}, total=False)
@@ -489,6 +1228,8 @@ SlotsSetInput = TypedDict("SlotsSetInput", {"channelId": Required[str], "slots":
 SnippetsListInput = TypedDict("SnippetsListInput", {"kind": Literal["caption", "hashtags", "mentions", "shortcode", "template"]}, total=False)
 SnippetsRemoveInput = TypedDict("SnippetsRemoveInput", {"id": Required[str]}, total=False)
 SnippetsSaveInput = TypedDict("SnippetsSaveInput", {"id": str, "kind": Required[Literal["caption", "hashtags", "mentions", "shortcode", "template"]], "name": Required[str], "text": Required[str], "tags": list[str], "clientId": str | None}, total=False)
+StockAttachInput = TypedDict("StockAttachInput", {"source": Required[Literal["unsplash", "pexels", "pixabay", "giphy", "tenor"]], "url": Required[str], "description": str, "authorName": str, "pageUrl": str, "track": str, "clientId": str, "folderId": str}, total=False)
+StockSearchInput = TypedDict("StockSearchInput", {"source": Required[Literal["unsplash", "pexels", "pixabay", "giphy", "tenor"]], "query": Required[str], "kind": Required[Literal["image", "video", "gif"]], "page": int}, total=False)
 TagsRemoveInput = TypedDict("TagsRemoveInput", {"id": Required[str]}, total=False)
 TagsSaveInput = TypedDict("TagsSaveInput", {"id": str, "name": Required[str], "color": Required[str]}, total=False)
 TasksAssignManyInput = TypedDict("TasksAssignManyInput", {"assigneeId": Required[str], "text": Required[str], "dueAt": str, "postIds": Required[list[str]]}, total=False)
@@ -496,7 +1237,15 @@ TasksCreateInput = TypedDict("TasksCreateInput", {"postId": Required[str], "assi
 TasksForPostInput = TypedDict("TasksForPostInput", {"postId": Required[str]}, total=False)
 TasksRemoveInput = TypedDict("TasksRemoveInput", {"id": Required[str]}, total=False)
 TasksUpdateInput = TypedDict("TasksUpdateInput", {"id": Required[str], "text": str, "dueAt": str | None, "assigneeId": str, "done": bool}, total=False)
+UgcFindInput = TypedDict("UgcFindInput", {"mode": Required[Literal["hashtag", "profile", "tagged"]], "query": str, "clientId": str}, total=False)
+UgcSaveInput = TypedDict("UgcSaveInput", {"mediaUrl": Required[str], "postUrl": str, "author": str, "caption": str, "clientId": str, "folderId": str}, total=False)
+ViewsListInput = TypedDict("ViewsListInput", {"kind": Required[Literal["posts", "calendar", "inbox", "analytics"]]}, total=False)
+ViewsRemoveInput = TypedDict("ViewsRemoveInput", {"id": Required[str]}, total=False)
+ViewsSaveInput = TypedDict("ViewsSaveInput", {"id": str, "kind": Required[Literal["posts", "calendar", "inbox", "analytics"]], "name": Required[str], "filters": Required[dict[str, Any]], "shared": bool}, total=False)
 WatermarksApplyInput = TypedDict("WatermarksApplyInput", {"id": Required[str], "watermarkId": Required[str]}, total=False)
+WatermarksAssignInput = TypedDict("WatermarksAssignInput", {"channelId": Required[str], "watermarkId": Required[str | None], "images": bool, "videos": bool}, total=False)
+WatermarksRemoveInput = TypedDict("WatermarksRemoveInput", {"id": Required[str]}, total=False)
+WatermarksSaveInput = TypedDict("WatermarksSaveInput", {"id": str, "name": Required[str], "mediaId": Required[str], "fx": Required[float], "fy": Required[float], "sizePct": Required[int], "opacityPct": Required[int], "marginPct": Required[float]}, total=False)
 WebhooksCreateInput = TypedDict("WebhooksCreateInput", {"name": Required[str], "url": Required[str], "events": list[str], "channelIds": list[str], "clientIds": list[str], "headers": dict[str, Any], "active": bool}, total=False)
 WebhooksDeliveriesInput = TypedDict("WebhooksDeliveriesInput", {"id": Required[str], "status": Literal["pending", "success", "failed"], "limit": int, "cursor": str}, total=False)
 WebhooksGetInput = TypedDict("WebhooksGetInput", {"id": Required[str]}, total=False)
@@ -513,21 +1262,153 @@ class Operations:
     def call(self, operation: str, input: Any = None, **options: Any) -> Any:
         raise NotImplementedError
 
+    def access_assign(self, input: AccessAssignInput, **options: Any) -> Any:
+        """Give a member a role and the own-posts-only switch"""
+        return self.call("access.assign", input, **options)
+
+    def access_for_channel(self, input: AccessForChannelInput, **options: Any) -> Any:
+        """Who can use one channel"""
+        return self.call("access.forChannel", input, **options)
+
+    def access_overview(self, **options: Any) -> Any:
+        """Get the workspace's access overlay"""
+        return self.call("access.overview", None, **options)
+
+    def access_remove_role(self, input: AccessRemoveRoleInput, **options: Any) -> Any:
+        """Delete a custom role"""
+        return self.call("access.removeRole", input, **options)
+
+    def access_save_role(self, input: AccessSaveRoleInput, **options: Any) -> Any:
+        """Create or update a custom role"""
+        return self.call("access.saveRole", input, **options)
+
+    def access_set_channel(self, input: AccessSetChannelInput, **options: Any) -> Any:
+        """Set one member's level on one channel"""
+        return self.call("access.setChannel", input, **options)
+
+    def advocacy_advocate_add(self, input: AdvocacyAdvocateAddInput, **options: Any) -> Any:
+        """Add advocates by email"""
+        return self.call("advocacy.advocateAdd", input, **options)
+
+    def advocacy_advocate_add_member(self, input: AdvocacyAdvocateAddMemberInput, **options: Any) -> Any:
+        """Add a workspace member as an advocate"""
+        return self.call("advocacy.advocateAddMember", input, **options)
+
+    def advocacy_advocate_invite(self, input: AdvocacyAdvocateInviteInput, **options: Any) -> Any:
+        """Mail an advocate their link again"""
+        return self.call("advocacy.advocateInvite", input, **options)
+
+    def advocacy_advocate_link(self, input: AdvocacyAdvocateLinkInput, **options: Any) -> Any:
+        """Get an advocate's personal link"""
+        return self.call("advocacy.advocateLink", input, **options)
+
+    def advocacy_advocate_remove(self, input: AdvocacyAdvocateRemoveInput, **options: Any) -> Any:
+        """Remove an advocate"""
+        return self.call("advocacy.advocateRemove", input, **options)
+
+    def advocacy_advocate_report(self, input: AdvocacyAdvocateReportInput, **options: Any) -> Any:
+        """One advocate's advocacy figures"""
+        return self.call("advocacy.advocateReport", input, **options)
+
+    def advocacy_advocate_revoke(self, input: AdvocacyAdvocateRevokeInput, **options: Any) -> Any:
+        """Withdraw an advocate's links"""
+        return self.call("advocacy.advocateRevoke", input, **options)
+
+    def advocacy_advocate_update(self, input: AdvocacyAdvocateUpdateInput, **options: Any) -> Any:
+        """Change an advocate"""
+        return self.call("advocacy.advocateUpdate", input, **options)
+
+    def advocacy_advocates(self, input: AdvocacyAdvocatesInput, **options: Any) -> Any:
+        """List a programme's advocates"""
+        return self.call("advocacy.advocates", input, **options)
+
+    def advocacy_feed_run(self, input: AdvocacyFeedRunInput, **options: Any) -> Any:
+        """Read the programme's feed now"""
+        return self.call("advocacy.feedRun", input, **options)
+
+    def advocacy_from_post(self, input: AdvocacyFromPostInput, **options: Any) -> Any:
+        """Make a draft story from a post"""
+        return self.call("advocacy.fromPost", input, **options)
+
     def advocacy_leaderboard(self, input: AdvocacyLeaderboardInput, **options: Any) -> Any:
         """Advocacy leaderboard: points, shares and clicks per advocate"""
         return self.call("advocacy.leaderboard", input, **options)
+
+    def advocacy_program_remove(self, input: AdvocacyProgramRemoveInput, **options: Any) -> Any:
+        """Delete an advocacy programme"""
+        return self.call("advocacy.programRemove", input, **options)
+
+    def advocacy_program_save(self, input: AdvocacyProgramSaveInput, **options: Any) -> Any:
+        """Create or update an advocacy programme"""
+        return self.call("advocacy.programSave", input, **options)
+
+    def advocacy_programs(self, **options: Any) -> Any:
+        """List advocacy programmes"""
+        return self.call("advocacy.programs", None, **options)
+
+    def advocacy_report(self, input: AdvocacyReportInput, **options: Any) -> Any:
+        """Advocacy report of a programme"""
+        return self.call("advocacy.report", input, **options)
+
+    def advocacy_report_csv(self, input: AdvocacyReportCsvInput, **options: Any) -> Any:
+        """Advocacy report as CSV"""
+        return self.call("advocacy.reportCsv", input, **options)
+
+    def advocacy_schedule(self, input: AdvocacyScheduleInput, **options: Any) -> Any:
+        """Schedule a story to the caller's own channels"""
+        return self.call("advocacy.schedule", input, **options)
 
     def advocacy_stories(self, input: AdvocacyStoriesInput, **options: Any) -> Any:
         """List advocacy stories"""
         return self.call("advocacy.stories", input, **options)
 
+    def advocacy_story_remove(self, input: AdvocacyStoryRemoveInput, **options: Any) -> Any:
+        """Delete a story"""
+        return self.call("advocacy.storyRemove", input, **options)
+
     def advocacy_story_save(self, input: AdvocacyStorySaveInput, **options: Any) -> Any:
         """Create or update an advocacy story (a draft until published)"""
         return self.call("advocacy.storySave", input, **options)
 
+    def advocacy_story_status(self, input: AdvocacyStoryStatusInput, **options: Any) -> Any:
+        """Publish, archive or reopen a story"""
+        return self.call("advocacy.storyStatus", input, **options)
+
+    def advocacy_suggestion_decide(self, input: AdvocacySuggestionDecideInput, **options: Any) -> Any:
+        """Accept or decline a suggestion"""
+        return self.call("advocacy.suggestionDecide", input, **options)
+
+    def advocacy_suggestions(self, input: AdvocacySuggestionsInput, **options: Any) -> Any:
+        """List advocates' story suggestions"""
+        return self.call("advocacy.suggestions", input, **options)
+
+    def advocacy_topic_remove(self, input: AdvocacyTopicRemoveInput, **options: Any) -> Any:
+        """Delete a topic"""
+        return self.call("advocacy.topicRemove", input, **options)
+
+    def advocacy_topic_save(self, input: AdvocacyTopicSaveInput, **options: Any) -> Any:
+        """Create or rename a topic"""
+        return self.call("advocacy.topicSave", input, **options)
+
+    def advocacy_topics(self, input: AdvocacyTopicsInput, **options: Any) -> Any:
+        """List a programme's topics"""
+        return self.call("advocacy.topics", input, **options)
+
     def agent_ask(self, input: AgentAskInput, **options: Any) -> Any:
         """Ask Indrava's assistant to draft or plan posts"""
         return self.call("agent.ask", input, **options)
+
+    def ai_check(self, input: AiCheckInput, **options: Any) -> Any:
+        """Check a post before it is scheduled"""
+        return self.call("ai.check", input, **options)
+
+    def ai_disclosure(self, **options: Any) -> Any:
+        """List where each platform takes an AI-generated declaration"""
+        return self.call("ai.disclosure", None, **options)
+
+    def ai_draft(self, input: AiDraftInput, **options: Any) -> Any:
+        """Write a post for each channel, in each channel's voice"""
+        return self.call("ai.draft", input, **options)
 
     def ai_generation(self, **options: Any) -> Any:
         """List the image and video generators and the credits left"""
@@ -537,6 +1418,18 @@ class Operations:
         """Generate an image into the media library"""
         return self.call("ai.image", input, **options)
 
+    def ai_rewrite(self, input: AiRewriteInput, **options: Any) -> Any:
+        """Rewrite a post with a named action"""
+        return self.call("ai.rewrite", input, **options)
+
+    def ai_split(self, input: AiSplitInput, **options: Any) -> Any:
+        """Cut a long text into thread parts that fit a channel"""
+        return self.call("ai.split", input, **options)
+
+    def ai_status(self, **options: Any) -> Any:
+        """Get whether AI is available and this month's use"""
+        return self.call("ai.status", None, **options)
+
     def ai_video_start(self, input: AiVideoStartInput, **options: Any) -> Any:
         """Start generating a video into the media library"""
         return self.call("ai.videoStart", input, **options)
@@ -544,6 +1437,18 @@ class Operations:
     def ai_video_status(self, input: AiVideoStatusInput, **options: Any) -> Any:
         """Get the state of a video generation"""
         return self.call("ai.videoStatus", input, **options)
+
+    def ai_voice_get(self, input: AiVoiceGetInput | None = None, **options: Any) -> Any:
+        """Get the brand voice"""
+        return self.call("ai.voice.get", input, **options)
+
+    def ai_voice_regenerate(self, input: AiVoiceRegenerateInput | None = None, **options: Any) -> Any:
+        """Learn the voice again from the best posts and the examples"""
+        return self.call("ai.voice.regenerate", input, **options)
+
+    def ai_voice_save(self, input: AiVoiceSaveInput, **options: Any) -> Any:
+        """Set the brand voice"""
+        return self.call("ai.voice.save", input, **options)
 
     def ai_tools_alt_text(self, input: AiToolsAltTextInput, **options: Any) -> Any:
         """Write alt text for pictures in the media library"""
@@ -577,6 +1482,126 @@ class Operations:
         """Translate a post into one or more languages"""
         return self.call("aiTools.translate", input, **options)
 
+    def ai_writing_autofill_get(self, input: AiWritingAutofillGetInput, **options: Any) -> Any:
+        """Get a channel's AI queue filler"""
+        return self.call("aiWriting.autofill.get", input, **options)
+
+    def ai_writing_autofill_run(self, input: AiWritingAutofillRunInput, **options: Any) -> Any:
+        """Fill a channel's next empty slot, or its week, now"""
+        return self.call("aiWriting.autofill.run", input, **options)
+
+    def ai_writing_autofill_set(self, input: AiWritingAutofillSetInput, **options: Any) -> Any:
+        """Set a channel's AI queue filler"""
+        return self.call("aiWriting.autofill.set", input, **options)
+
+    def ai_writing_batch(self, input: AiWritingBatchInput, **options: Any) -> Any:
+        """Write one draft per topic for a channel"""
+        return self.call("aiWriting.batch", input, **options)
+
+    def ai_writing_catalogue(self, **options: Any) -> Any:
+        """List the built-in writing styles, prompt categories, prompts and commands"""
+        return self.call("aiWriting.catalogue", None, **options)
+
+    def ai_writing_command(self, input: AiWritingCommandInput, **options: Any) -> Any:
+        """Apply a free instruction to a post or a selection"""
+        return self.call("aiWriting.command", input, **options)
+
+    def ai_writing_extract_file(self, input: AiWritingExtractFileInput, **options: Any) -> Any:
+        """Read the text of a document, audio or video file"""
+        return self.call("aiWriting.extract.file", input, **options)
+
+    def ai_writing_extract_url(self, input: AiWritingExtractUrlInput, **options: Any) -> Any:
+        """Read the text of a web page or YouTube video"""
+        return self.call("aiWriting.extract.url", input, **options)
+
+    def ai_writing_hooks_check(self, input: AiWritingHooksCheckInput, **options: Any) -> Any:
+        """Judge a post's opening line"""
+        return self.call("aiWriting.hooks.check", input, **options)
+
+    def ai_writing_hooks_run(self, input: AiWritingHooksRunInput, **options: Any) -> Any:
+        """Write thread ideas, opening hooks, a rewritten hook, a story version or endings"""
+        return self.call("aiWriting.hooks.run", input, **options)
+
+    def ai_writing_instructions_list(self, **options: Any) -> Any:
+        """List standing instructions"""
+        return self.call("aiWriting.instructions.list", None, **options)
+
+    def ai_writing_instructions_set(self, input: AiWritingInstructionsSetInput, **options: Any) -> Any:
+        """Set a standing instruction for a command"""
+        return self.call("aiWriting.instructions.set", input, **options)
+
+    def ai_writing_own_key_get(self, **options: Any) -> Any:
+        """Get the workspace's own AI model"""
+        return self.call("aiWriting.ownKey.get", None, **options)
+
+    def ai_writing_own_key_remove(self, **options: Any) -> Any:
+        """Stop using the workspace's own AI model"""
+        return self.call("aiWriting.ownKey.remove", None, **options)
+
+    def ai_writing_own_key_save(self, input: AiWritingOwnKeySaveInput, **options: Any) -> Any:
+        """Use the workspace's own AI model"""
+        return self.call("aiWriting.ownKey.save", input, **options)
+
+    def ai_writing_predict(self, input: AiWritingPredictInput, **options: Any) -> Any:
+        """Predict a draft's engagement on a channel"""
+        return self.call("aiWriting.predict", input, **options)
+
+    def ai_writing_prompts_list(self, **options: Any) -> Any:
+        """List saved prompts"""
+        return self.call("aiWriting.prompts.list", None, **options)
+
+    def ai_writing_prompts_remove(self, input: AiWritingPromptsRemoveInput, **options: Any) -> Any:
+        """Delete a saved prompt"""
+        return self.call("aiWriting.prompts.remove", input, **options)
+
+    def ai_writing_prompts_save(self, input: AiWritingPromptsSaveInput, **options: Any) -> Any:
+        """Save a prompt"""
+        return self.call("aiWriting.prompts.save", input, **options)
+
+    def ai_writing_save_drafts(self, input: AiWritingSaveDraftsInput, **options: Any) -> Any:
+        """Save generated texts as drafts"""
+        return self.call("aiWriting.saveDrafts", input, **options)
+
+    def ai_writing_spintax(self, input: AiWritingSpintaxInput, **options: Any) -> Any:
+        """Rewrite a post as spintax"""
+        return self.call("aiWriting.spintax", input, **options)
+
+    def ai_writing_strategy_drafts(self, input: AiWritingStrategyDraftsInput, **options: Any) -> Any:
+        """Write a first batch of drafts: one per category per channel"""
+        return self.call("aiWriting.strategy.drafts", input, **options)
+
+    def ai_writing_strategy_propose(self, input: AiWritingStrategyProposeInput | None = None, **options: Any) -> Any:
+        """Propose platforms, content categories and a weekly schedule"""
+        return self.call("aiWriting.strategy.propose", input, **options)
+
+    def ai_writing_translate(self, input: AiWritingTranslateInput, **options: Any) -> Any:
+        """Translate a post into several languages"""
+        return self.call("aiWriting.translate", input, **options)
+
+    def ai_writing_versions(self, input: AiWritingVersionsInput, **options: Any) -> Any:
+        """Write 3 to 5 scored versions of a post per channel"""
+        return self.call("aiWriting.versions", input, **options)
+
+    def ai_writing_voice_learning_feedback(self, input: AiWritingVoiceLearningFeedbackInput, **options: Any) -> Any:
+        """Record an edit to, or rejection of, an AI text"""
+        return self.call("aiWriting.voiceLearning.feedback", input, **options)
+
+    def ai_writing_voice_learning_from_posts(self, input: AiWritingVoiceLearningFromPostsInput | None = None, **options: Any) -> Any:
+        """Queue learning the voice from past posts"""
+        return self.call("aiWriting.voiceLearning.fromPosts", input, **options)
+
+    def ai_writing_voice_learning_from_posts_now(self, input: AiWritingVoiceLearningFromPostsNowInput | None = None, **options: Any) -> Any:
+        """Learn the voice from past posts now"""
+        return self.call("aiWriting.voiceLearning.fromPostsNow", input, **options)
+
+    def ai_writing_voice_learning_from_website(self, input: AiWritingVoiceLearningFromWebsiteInput, **options: Any) -> Any:
+        """Learn voice, audience and products from a web page"""
+        return self.call("aiWriting.voiceLearning.fromWebsite", input, **options)
+
+    def analytics_all_posts(self, input: AnalyticsAllPostsInput, **options: Any) -> Any:
+        """Every post of a period, made in Indrava or found on the platform"""
+        return self.call("analytics.allPosts", input, **options)
+
     def analytics_audience(self, input: AnalyticsAudienceInput, **options: Any) -> Any:
         """A channel's audience by age, gender, country, city and language"""
         return self.call("analytics.audience", input, **options)
@@ -609,9 +1634,29 @@ class Operations:
         """Totals for a period, with change against the period before"""
         return self.call("analytics.overview", input, **options)
 
+    def analytics_platforms(self, **options: Any) -> Any:
+        """List the platforms that report numbers"""
+        return self.call("analytics.platforms", None, **options)
+
+    def analytics_post_totals(self, **options: Any) -> Any:
+        """Latest totals of each post published in the last 90 days"""
+        return self.call("analytics.postTotals", None, **options)
+
+    def analytics_posts_latest(self, input: AnalyticsPostsLatestInput, **options: Any) -> Any:
+        """The latest numbers of many posts, per channel"""
+        return self.call("analytics.postsLatest", input, **options)
+
+    def analytics_report(self, input: AnalyticsReportInput, **options: Any) -> Any:
+        """Everything a client report needs for one period"""
+        return self.call("analytics.report", input, **options)
+
     def analytics_sync_external(self, **options: Any) -> Any:
         """Read posts made outside Indrava and the audience split now"""
         return self.call("analytics.syncExternal", None, **options)
+
+    def analytics_sync_status(self, **options: Any) -> Any:
+        """When the numbers were last read and when the next reads run"""
+        return self.call("analytics.syncStatus", None, **options)
 
     def analytics_tags(self, input: AnalyticsTagsInput, **options: Any) -> Any:
         """Performance per tag in a period"""
@@ -620,6 +1665,42 @@ class Operations:
     def analytics_top_posts(self, input: AnalyticsTopPostsInput, **options: Any) -> Any:
         """The best-performing posts of a period"""
         return self.call("analytics.topPosts", input, **options)
+
+    def analytics_prefs_add_annotation(self, input: AnalyticsPrefsAddAnnotationInput, **options: Any) -> Any:
+        """Add a note to the charts on one day"""
+        return self.call("analyticsPrefs.addAnnotation", input, **options)
+
+    def analytics_prefs_annotations(self, input: AnalyticsPrefsAnnotationsInput, **options: Any) -> Any:
+        """Chart notes of a period"""
+        return self.call("analyticsPrefs.annotations", input, **options)
+
+    def analytics_prefs_goals(self, **options: Any) -> Any:
+        """List the workspace's metric goals"""
+        return self.call("analyticsPrefs.goals", None, **options)
+
+    def analytics_prefs_metric_set(self, **options: Any) -> Any:
+        """The analytics tiles and columns the caller chose"""
+        return self.call("analyticsPrefs.metricSet", None, **options)
+
+    def analytics_prefs_refresh_takeaway(self, input: AnalyticsPrefsRefreshTakeawayInput, **options: Any) -> Any:
+        """Score one channel's week again now"""
+        return self.call("analyticsPrefs.refreshTakeaway", input, **options)
+
+    def analytics_prefs_remove_annotation(self, input: AnalyticsPrefsRemoveAnnotationInput, **options: Any) -> Any:
+        """Delete a chart note"""
+        return self.call("analyticsPrefs.removeAnnotation", input, **options)
+
+    def analytics_prefs_remove_goal(self, input: AnalyticsPrefsRemoveGoalInput, **options: Any) -> Any:
+        """Remove the goal of one metric"""
+        return self.call("analyticsPrefs.removeGoal", input, **options)
+
+    def analytics_prefs_save_metric_set(self, input: AnalyticsPrefsSaveMetricSetInput, **options: Any) -> Any:
+        """Choose the analytics tiles and columns to show"""
+        return self.call("analyticsPrefs.saveMetricSet", input, **options)
+
+    def analytics_prefs_set_goal(self, input: AnalyticsPrefsSetGoalInput, **options: Any) -> Any:
+        """Set the goal of one metric"""
+        return self.call("analyticsPrefs.setGoal", input, **options)
 
     def analytics_prefs_takeaways(self, **options: Any) -> Any:
         """The weekly score and suggestions of each channel"""
@@ -637,9 +1718,21 @@ class Operations:
         """List approval requests (pending ones unless `status` says otherwise)"""
         return self.call("approvals.list", input, **options)
 
+    def approvals_record_elsewhere(self, input: ApprovalsRecordElsewhereInput, **options: Any) -> Any:
+        """Record an approval given outside Indrava"""
+        return self.call("approvals.recordElsewhere", input, **options)
+
     def approvals_request_many(self, input: ApprovalsRequestManyInput, **options: Any) -> Any:
         """Submit up to 100 drafts for approval in one call"""
         return self.call("approvals.requestMany", input, **options)
+
+    def approvals_settings_get(self, input: ApprovalsSettingsGetInput | None = None, **options: Any) -> Any:
+        """Get the approval workflow of the workspace or one client"""
+        return self.call("approvals.settings.get", input, **options)
+
+    def approvals_settings_set(self, input: ApprovalsSettingsSetInput, **options: Any) -> Any:
+        """Set the approval workflow of the workspace or one client"""
+        return self.call("approvals.settings.set", input, **options)
 
     def approvals_submit(self, input: ApprovalsSubmitInput, **options: Any) -> Any:
         """Submit a draft: for approval, or straight to the calendar when none is needed"""
@@ -649,9 +1742,41 @@ class Operations:
         """Take a post back from approval: it becomes a draft again"""
         return self.call("approvals.withdraw", input, **options)
 
+    def approvals_workflows_list(self, **options: Any) -> Any:
+        """List named approval workflows"""
+        return self.call("approvals.workflows.list", None, **options)
+
+    def approvals_workflows_remove(self, input: ApprovalsWorkflowsRemoveInput, **options: Any) -> Any:
+        """Delete a named approval workflow"""
+        return self.call("approvals.workflows.remove", input, **options)
+
+    def approvals_workflows_save(self, input: ApprovalsWorkflowsSaveInput, **options: Any) -> Any:
+        """Create or replace a named approval workflow"""
+        return self.call("approvals.workflows.save", input, **options)
+
+    def audit_actions(self, **options: Any) -> Any:
+        """List the actions the audit trail records"""
+        return self.call("audit.actions", None, **options)
+
+    def audit_list(self, input: AuditListInput | None = None, **options: Any) -> Any:
+        """List the workspace's audit trail"""
+        return self.call("audit.list", input, **options)
+
+    def automations_comment_providers(self, **options: Any) -> Any:
+        """Platforms comment rules work on"""
+        return self.call("automations.commentProviders", None, **options)
+
     def automations_contacts(self, input: AutomationsContactsInput | None = None, **options: Any) -> Any:
         """People who gave an address in an automation flow"""
         return self.call("automations.contacts", input, **options)
+
+    def automations_contacts_csv(self, input: AutomationsContactsCsvInput | None = None, **options: Any) -> Any:
+        """Flow contacts as CSV"""
+        return self.call("automations.contactsCsv", input, **options)
+
+    def automations_defaults(self, **options: Any) -> Any:
+        """Rules each channel's new posts join by default"""
+        return self.call("automations.defaults", None, **options)
 
     def automations_delete_published(self, input: AutomationsDeletePublishedInput, **options: Any) -> Any:
         """Delete a published post at the platform (the post stays in Indrava)"""
@@ -665,9 +1790,17 @@ class Operations:
         """Quotes, reposts and plugs still to go out in a time range"""
         return self.call("automations.followUps", input, **options)
 
+    def automations_for_post(self, input: AutomationsForPostInput, **options: Any) -> Any:
+        """The rules a post can be picked for"""
+        return self.call("automations.forPost", input, **options)
+
     def automations_history(self, input: AutomationsHistoryInput | None = None, **options: Any) -> Any:
         """Automation run history across rules, filtered by rule, status and dates"""
         return self.call("automations.history", input, **options)
+
+    def automations_jobs_for_post(self, input: AutomationsJobsForPostInput, **options: Any) -> Any:
+        """A post's timed automation jobs"""
+        return self.call("automations.jobsForPost", input, **options)
 
     def automations_list(self, **options: Any) -> Any:
         """List automation rules"""
@@ -677,13 +1810,29 @@ class Operations:
         """Per rule: triggered, sent, answered, failed, link clicks and each flow step"""
         return self.call("automations.numbers", None, **options)
 
+    def automations_pick(self, input: AutomationsPickInput, **options: Any) -> Any:
+        """Pick a post for a rule, or take it out"""
+        return self.call("automations.pick", input, **options)
+
     def automations_post_ranking(self, input: AutomationsPostRankingInput | None = None, **options: Any) -> Any:
         """Posts ranked by how many automation runs they brought"""
         return self.call("automations.postRanking", input, **options)
 
+    def automations_recap(self, input: AutomationsRecapInput, **options: Any) -> Any:
+        """A direct-message campaign's recap"""
+        return self.call("automations.recap", input, **options)
+
     def automations_remove(self, input: AutomationsRemoveInput, **options: Any) -> Any:
         """Delete an automation rule and its run history"""
         return self.call("automations.remove", input, **options)
+
+    def automations_reorder(self, input: AutomationsReorderInput, **options: Any) -> Any:
+        """Set the order rules see a message in"""
+        return self.call("automations.reorder", input, **options)
+
+    def automations_repost_providers(self, **options: Any) -> Any:
+        """Platforms a repost action works on"""
+        return self.call("automations.repostProviders", None, **options)
 
     def automations_runs(self, input: AutomationsRunsInput, **options: Any) -> Any:
         """A rule's 50 newest runs: what it did, or why it could not"""
@@ -693,13 +1842,177 @@ class Operations:
         """Create an automation rule, or with `id` change one"""
         return self.call("automations.save", input, **options)
 
+    def automations_save_rule(self, input: AutomationsSaveRuleInput, **options: Any) -> Any:
+        """Create a rule-builder rule, or with `id` change one"""
+        return self.call("automations.saveRule", input, **options)
+
+    def automations_set_defaults(self, input: AutomationsSetDefaultsInput, **options: Any) -> Any:
+        """Set the rules a channel's new posts join"""
+        return self.call("automations.setDefaults", input, **options)
+
+    def automations_templates(self, **options: Any) -> Any:
+        """Ready-made rule structures"""
+        return self.call("automations.templates", None, **options)
+
+    def automations_test(self, input: AutomationsTestInput, **options: Any) -> Any:
+        """Try a comment rule without saving it"""
+        return self.call("automations.test", input, **options)
+
+    def automations_usage(self, **options: Any) -> Any:
+        """Automatic answers used this month"""
+        return self.call("automations.usage", None, **options)
+
+    def billing_invoices(self, **options: Any) -> Any:
+        """List the workspace's invoices"""
+        return self.call("billing.invoices", None, **options)
+
+    def billing_preview(self, input: BillingPreviewInput, **options: Any) -> Any:
+        """Preview the next invoice after a plan change"""
+        return self.call("billing.preview", input, **options)
+
+    def billing_retention(self, **options: Any) -> Any:
+        """The discount offered in place of cancelling"""
+        return self.call("billing.retention", None, **options)
+
+    def billing_status(self, **options: Any) -> Any:
+        """The workspace's plan, usage of each limit and the plans on offer"""
+        return self.call("billing.status", None, **options)
+
+    def bio_clone(self, input: BioCloneInput, **options: Any) -> Any:
+        """Copy a page under a new address"""
+        return self.call("bio.clone", input, **options)
+
+    def bio_import_linktree(self, input: BioImportLinktreeInput, **options: Any) -> Any:
+        """Read a public Linktree page into a draft"""
+        return self.call("bio.importLinktree", input, **options)
+
+    def bio_import_posts(self, input: BioImportPostsInput, **options: Any) -> Any:
+        """Add a channel's last 50 posts to the grid"""
+        return self.call("bio.importPosts", input, **options)
+
     def bio_list(self, **options: Any) -> Any:
         """List link-in-bio pages with their public addresses"""
         return self.call("bio.list", None, **options)
 
+    def bio_post_links(self, input: BioPostLinksInput, **options: Any) -> Any:
+        """A post's links in the page grid"""
+        return self.call("bio.postLinks", input, **options)
+
+    def bio_preview(self, input: BioPreviewInput, **options: Any) -> Any:
+        """Render an unsaved page as HTML"""
+        return self.call("bio.preview", input, **options)
+
+    def bio_remove(self, input: BioRemoveInput, **options: Any) -> Any:
+        """Delete a link-in-bio page"""
+        return self.call("bio.remove", input, **options)
+
+    def bio_remove_signup(self, input: BioRemoveSignupInput, **options: Any) -> Any:
+        """Delete one sign-up"""
+        return self.call("bio.removeSignup", input, **options)
+
+    def bio_save(self, input: BioSaveInput, **options: Any) -> Any:
+        """Create or replace a link-in-bio page"""
+        return self.call("bio.save", input, **options)
+
+    def bio_set_post_links(self, input: BioSetPostLinksInput, **options: Any) -> Any:
+        """Put a post in the page grid with its links"""
+        return self.call("bio.setPostLinks", input, **options)
+
+    def bio_signups(self, input: BioSignupsInput, **options: Any) -> Any:
+        """List the addresses left in a page's sign-up form"""
+        return self.call("bio.signups", input, **options)
+
+    def bio_signups_csv(self, input: BioSignupsCsvInput, **options: Any) -> Any:
+        """A page's sign-ups as CSV"""
+        return self.call("bio.signupsCsv", input, **options)
+
     def bio_stats(self, input: BioStatsInput, **options: Any) -> Any:
         """Views, clicks and click-through of a bio page"""
         return self.call("bio.stats", input, **options)
+
+    def bio_stats_csv(self, input: BioStatsCsvInput, **options: Any) -> Any:
+        """A page's numbers as CSV"""
+        return self.call("bio.statsCsv", input, **options)
+
+    def board_assign(self, input: BoardAssignInput, **options: Any) -> Any:
+        """Assign posts to a member"""
+        return self.call("board.assign", input, **options)
+
+    def board_assignments(self, input: BoardAssignmentsInput, **options: Any) -> Any:
+        """Stage and assignee of posts"""
+        return self.call("board.assignments", input, **options)
+
+    def board_free_slots(self, input: BoardFreeSlotsInput, **options: Any) -> Any:
+        """Next free posting times of a channel"""
+        return self.call("board.freeSlots", input, **options)
+
+    def board_grid(self, input: BoardGridInput, **options: Any) -> Any:
+        """A channel's feed grid"""
+        return self.call("board.grid", input, **options)
+
+    def board_set_stage(self, input: BoardSetStageInput, **options: Any) -> Any:
+        """Move posts to a stage"""
+        return self.call("board.setStage", input, **options)
+
+    def board_stage_remove(self, input: BoardStageRemoveInput, **options: Any) -> Any:
+        """Delete a board stage"""
+        return self.call("board.stageRemove", input, **options)
+
+    def board_stage_reorder(self, input: BoardStageReorderInput, **options: Any) -> Any:
+        """Reorder the board's stages"""
+        return self.call("board.stageReorder", input, **options)
+
+    def board_stage_save(self, input: BoardStageSaveInput, **options: Any) -> Any:
+        """Create or rename a board stage"""
+        return self.call("board.stageSave", input, **options)
+
+    def board_stages(self, **options: Any) -> Any:
+        """List the board's stages"""
+        return self.call("board.stages", None, **options)
+
+    def brand_kit_get(self, input: BrandKitGetInput | None = None, **options: Any) -> Any:
+        """The brand kit templates are filled with"""
+        return self.call("brandKit.get", input, **options)
+
+    def brand_kit_reset(self, input: BrandKitResetInput | None = None, **options: Any) -> Any:
+        """Reset the brand kit"""
+        return self.call("brandKit.reset", input, **options)
+
+    def brand_kit_save(self, input: BrandKitSaveInput, **options: Any) -> Any:
+        """Save the brand kit"""
+        return self.call("brandKit.save", input, **options)
+
+    def branding_clear(self, input: BrandingClearInput | None = None, **options: Any) -> Any:
+        """Clear the white-label brand"""
+        return self.call("branding.clear", input, **options)
+
+    def branding_get(self, **options: Any) -> Any:
+        """The brand the app shows the caller"""
+        return self.call("branding.get", None, **options)
+
+    def branding_save(self, input: BrandingSaveInput, **options: Any) -> Any:
+        """Save the white-label brand"""
+        return self.call("branding.save", input, **options)
+
+    def branding_settings(self, input: BrandingSettingsInput | None = None, **options: Any) -> Any:
+        """The stored white-label brand"""
+        return self.call("branding.settings", input, **options)
+
+    def broadcasts_campaigns_history(self, input: BroadcastsCampaignsHistoryInput, **options: Any) -> Any:
+        """What went out under a broadcast campaign, per partner"""
+        return self.call("broadcasts.campaigns.history", input, **options)
+
+    def broadcasts_campaigns_list(self, **options: Any) -> Any:
+        """List broadcast campaigns"""
+        return self.call("broadcasts.campaigns.list", None, **options)
+
+    def broadcasts_campaigns_remove(self, input: BroadcastsCampaignsRemoveInput, **options: Any) -> Any:
+        """Delete a broadcast campaign"""
+        return self.call("broadcasts.campaigns.remove", input, **options)
+
+    def broadcasts_campaigns_save(self, input: BroadcastsCampaignsSaveInput, **options: Any) -> Any:
+        """Create a broadcast campaign, or change one with `id`"""
+        return self.call("broadcasts.campaigns.save", input, **options)
 
     def broadcasts_export(self, **options: Any) -> Any:
         """Export broadcast groups and saved messages"""
@@ -716,6 +2029,10 @@ class Operations:
     def broadcasts_groups_members(self, input: BroadcastsGroupsMembersInput, **options: Any) -> Any:
         """Set a group's partners"""
         return self.call("broadcasts.groups.members", input, **options)
+
+    def broadcasts_groups_patch(self, input: BroadcastsGroupsPatchInput, **options: Any) -> Any:
+        """Change some fields of a broadcast group"""
+        return self.call("broadcasts.groups.patch", input, **options)
 
     def broadcasts_groups_remove(self, input: BroadcastsGroupsRemoveInput, **options: Any) -> Any:
         """Delete a broadcast group"""
@@ -753,6 +2070,14 @@ class Operations:
         """List a saved message's versions"""
         return self.call("broadcasts.messages.versions", input, **options)
 
+    def broadcasts_partners_bulk(self, input: BroadcastsPartnersBulkInput, **options: Any) -> Any:
+        """Change the same fields on many broadcast partners"""
+        return self.call("broadcasts.partners.bulk", input, **options)
+
+    def broadcasts_partners_check(self, input: BroadcastsPartnersCheckInput | None = None, **options: Any) -> Any:
+        """Check partner webhooks without posting"""
+        return self.call("broadcasts.partners.check", input, **options)
+
     def broadcasts_partners_export(self, input: BroadcastsPartnersExportInput | None = None, **options: Any) -> Any:
         """Export broadcast partners"""
         return self.call("broadcasts.partners.export", input, **options)
@@ -764,6 +2089,10 @@ class Operations:
     def broadcasts_partners_list(self, **options: Any) -> Any:
         """List broadcast partners"""
         return self.call("broadcasts.partners.list", None, **options)
+
+    def broadcasts_partners_patch(self, input: BroadcastsPartnersPatchInput, **options: Any) -> Any:
+        """Change some fields of a broadcast partner"""
+        return self.call("broadcasts.partners.patch", input, **options)
 
     def broadcasts_partners_remove(self, input: BroadcastsPartnersRemoveInput, **options: Any) -> Any:
         """Delete a broadcast partner"""
@@ -792,6 +2121,10 @@ class Operations:
     def broadcasts_preview(self, input: BroadcastsPreviewInput, **options: Any) -> Any:
         """Preview a broadcast for one partner"""
         return self.call("broadcasts.preview", input, **options)
+
+    def broadcasts_send_test(self, input: BroadcastsSendTestInput, **options: Any) -> Any:
+        """Send a group's broadcast to its test webhook"""
+        return self.call("broadcasts.sendTest", input, **options)
 
     def broadcasts_sends_list(self, input: BroadcastsSendsListInput | None = None, **options: Any) -> Any:
         """List what each partner received"""
@@ -825,6 +2158,10 @@ class Operations:
         """Change an extra broadcast webhook"""
         return self.call("broadcasts.webhooks.update", input, **options)
 
+    def bulk_create_row(self, input: BulkCreateRowInput, **options: Any) -> Any:
+        """Import one row"""
+        return self.call("bulk.createRow", input, **options)
+
     def bulk_export(self, input: BulkExportInput | None = None, **options: Any) -> Any:
         """Export the plan as a CSV"""
         return self.call("bulk.export", input, **options)
@@ -833,9 +2170,73 @@ class Operations:
         """Import many posts from a CSV or a list of rows"""
         return self.call("bulk.import", input, **options)
 
+    def bulk_links(self, input: BulkLinksInput, **options: Any) -> Any:
+        """Read the title and description of many addresses"""
+        return self.call("bulk.links", input, **options)
+
+    def bulk_pinterest(self, input: BulkPinterestInput, **options: Any) -> Any:
+        """Send one pin to many boards"""
+        return self.call("bulk.pinterest", input, **options)
+
     def bulk_template(self, input: BulkTemplateInput | None = None, **options: Any) -> Any:
         """Download the CSV template for bulk import"""
         return self.call("bulk.template", input, **options)
+
+    def bulk_validate(self, input: BulkValidateInput | None = None, **options: Any) -> Any:
+        """Check import rows without creating anything"""
+        return self.call("bulk.validate", input, **options)
+
+    def campaigns_attach(self, input: CampaignsAttachInput, **options: Any) -> Any:
+        """Add posts to a campaign"""
+        return self.call("campaigns.attach", input, **options)
+
+    def campaigns_detach(self, input: CampaignsDetachInput, **options: Any) -> Any:
+        """Take posts out of a campaign"""
+        return self.call("campaigns.detach", input, **options)
+
+    def campaigns_for_posts(self, input: CampaignsForPostsInput, **options: Any) -> Any:
+        """Campaigns of some posts"""
+        return self.call("campaigns.forPosts", input, **options)
+
+    def campaigns_get(self, input: CampaignsGetInput, **options: Any) -> Any:
+        """Get a campaign with its numbers"""
+        return self.call("campaigns.get", input, **options)
+
+    def campaigns_insights(self, input: CampaignsInsightsInput, **options: Any) -> Any:
+        """Write a campaign's summary with AI"""
+        return self.call("campaigns.insights", input, **options)
+
+    def campaigns_list(self, **options: Any) -> Any:
+        """List campaigns"""
+        return self.call("campaigns.list", None, **options)
+
+    def campaigns_remove(self, input: CampaignsRemoveInput, **options: Any) -> Any:
+        """Delete a campaign"""
+        return self.call("campaigns.remove", input, **options)
+
+    def campaigns_save(self, input: CampaignsSaveInput, **options: Any) -> Any:
+        """Create or update a campaign"""
+        return self.call("campaigns.save", input, **options)
+
+    def campaigns_share(self, input: CampaignsShareInput, **options: Any) -> Any:
+        """Make a public link to a campaign"""
+        return self.call("campaigns.share", input, **options)
+
+    def campaigns_unshare(self, input: CampaignsUnshareInput, **options: Any) -> Any:
+        """Withdraw a campaign's public link"""
+        return self.call("campaigns.unshare", input, **options)
+
+    def channel_move_move(self, input: ChannelMoveMoveInput, **options: Any) -> Any:
+        """Move channels, with their logins and history, to another workspace you manage"""
+        return self.call("channelMove.move", input, **options)
+
+    def channel_move_options(self, input: ChannelMoveOptionsInput, **options: Any) -> Any:
+        """The workspaces these channels can move to, and the channels that go with them"""
+        return self.call("channelMove.options", input, **options)
+
+    def channel_move_workspace(self, input: ChannelMoveWorkspaceInput, **options: Any) -> Any:
+        """Create a workspace you administer, to move channels into"""
+        return self.call("channelMove.workspace", input, **options)
 
     def channel_sets_list(self, **options: Any) -> Any:
         """List channel sets"""
@@ -862,8 +2263,12 @@ class Operations:
         return self.call("channels.enable", input, **options)
 
     def channels_field_options(self, input: ChannelsFieldOptionsInput, **options: Any) -> Any:
-        """List the choices of a live settings field"""
+        """List the choices of the live settings fields"""
         return self.call("channels.fieldOptions", input, **options)
+
+    def channels_field_options_query(self, input: ChannelsFieldOptionsQueryInput, **options: Any) -> Any:
+        """List the choices of a live settings field, the form's values in the body"""
+        return self.call("channels.fieldOptionsQuery", input, **options)
 
     def channels_get(self, input: ChannelsGetInput, **options: Any) -> Any:
         """Get one channel with its platform's rules"""
@@ -886,20 +2291,44 @@ class Operations:
         return self.call("channels.remove", input, **options)
 
     def channels_rename(self, input: ChannelsRenameInput, **options: Any) -> Any:
-        """Give a channel a display name of your own"""
+        """Rename a channel or set the post settings its posts start with"""
         return self.call("channels.rename", input, **options)
 
     def channels_set_preferences(self, input: ChannelsSetPreferencesInput, **options: Any) -> Any:
         """Save a channel's own preferences"""
         return self.call("channels.setPreferences", input, **options)
 
+    def channels_set_private(self, input: ChannelsSetPrivateInput, **options: Any) -> Any:
+        """Make a channel private to the caller, or release it"""
+        return self.call("channels.setPrivate", input, **options)
+
     def channels_update_credentials(self, input: ChannelsUpdateCredentialsInput, **options: Any) -> Any:
         """Replace the credentials of a channel that connects with fields"""
         return self.call("channels.updateCredentials", input, **options)
 
+    def clients_assign(self, input: ClientsAssignInput, **options: Any) -> Any:
+        """Move channels and posts to a client, or to none with `clientId: null`"""
+        return self.call("clients.assign", input, **options)
+
     def clients_list(self, **options: Any) -> Any:
         """List clients"""
         return self.call("clients.list", None, **options)
+
+    def clients_members_list(self, **options: Any) -> Any:
+        """List members limited to some clients"""
+        return self.call("clients.members.list", None, **options)
+
+    def clients_members_set(self, input: ClientsMembersSetInput, **options: Any) -> Any:
+        """Limit a member to some clients"""
+        return self.call("clients.members.set", input, **options)
+
+    def clients_remove(self, input: ClientsRemoveInput, **options: Any) -> Any:
+        """Delete a client; its channels and posts stay, without a client"""
+        return self.call("clients.remove", input, **options)
+
+    def clients_save(self, input: ClientsSaveInput, **options: Any) -> Any:
+        """Create a client, or rename one with `id`"""
+        return self.call("clients.save", input, **options)
 
     def comments_add(self, input: CommentsAddInput, **options: Any) -> Any:
         """Comment on a post, or on a passage of it, or suggest an edit"""
@@ -933,17 +2362,89 @@ class Operations:
         """Follow a public account as a competitor"""
         return self.call("competitors.add", input, **options)
 
+    def competitors_detail(self, input: CompetitorsDetailInput, **options: Any) -> Any:
+        """One competitor in detail"""
+        return self.call("competitors.detail", input, **options)
+
     def competitors_list(self, **options: Any) -> Any:
         """List the followed competitors with their numbers"""
         return self.call("competitors.list", None, **options)
+
+    def competitors_networks(self, **options: Any) -> Any:
+        """List networks whose accounts can be followed"""
+        return self.call("competitors.networks", None, **options)
+
+    def competitors_refresh(self, input: CompetitorsRefreshInput, **options: Any) -> Any:
+        """Read a competitor's numbers now"""
+        return self.call("competitors.refresh", input, **options)
+
+    def competitors_remove(self, input: CompetitorsRemoveInput, **options: Any) -> Any:
+        """Stop following a competitor"""
+        return self.call("competitors.remove", input, **options)
+
+    def competitors_star(self, input: CompetitorsStarInput, **options: Any) -> Any:
+        """Star or unstar a competitor"""
+        return self.call("competitors.star", input, **options)
+
+    def compose_link_card(self, input: ComposeLinkCardInput, **options: Any) -> Any:
+        """Get a public page's link card"""
+        return self.call("compose.linkCard", input, **options)
+
+    def compose_media_problems(self, input: ComposeMediaProblemsInput, **options: Any) -> Any:
+        """Check attached media against each channel"""
+        return self.call("compose.mediaProblems", input, **options)
+
+    def compose_stagger(self, input: ComposeStaggerInput, **options: Any) -> Any:
+        """Spread a scheduled post over its channels"""
+        return self.call("compose.stagger", input, **options)
+
+    def compose_prefs_channel_defaults(self, **options: Any) -> Any:
+        """List each channel's default post settings"""
+        return self.call("composePrefs.channelDefaults", None, **options)
+
+    def compose_prefs_finishers(self, **options: Any) -> Any:
+        """List saved closing posts"""
+        return self.call("composePrefs.finishers", None, **options)
+
+    def compose_prefs_get(self, **options: Any) -> Any:
+        """Get the caller's composer preferences"""
+        return self.call("composePrefs.get", None, **options)
+
+    def compose_prefs_remove_finisher(self, input: ComposePrefsRemoveFinisherInput, **options: Any) -> Any:
+        """Delete a closing post"""
+        return self.call("composePrefs.removeFinisher", input, **options)
+
+    def compose_prefs_save_channel_default(self, input: ComposePrefsSaveChannelDefaultInput, **options: Any) -> Any:
+        """Replace a channel's default post settings"""
+        return self.call("composePrefs.saveChannelDefault", input, **options)
+
+    def compose_prefs_save_finisher(self, input: ComposePrefsSaveFinisherInput, **options: Any) -> Any:
+        """Create or update a closing post"""
+        return self.call("composePrefs.saveFinisher", input, **options)
+
+    def compose_prefs_set(self, input: ComposePrefsSetInput | None = None, **options: Any) -> Any:
+        """Change the caller's composer preferences"""
+        return self.call("composePrefs.set", input, **options)
+
+    def compose_prefs_set_undo(self, input: ComposePrefsSetUndoInput, **options: Any) -> Any:
+        """Set how long publish-now waits so it can be undone"""
+        return self.call("composePrefs.setUndo", input, **options)
+
+    def connections_client(self, input: ConnectionsClientInput, **options: Any) -> Any:
+        """The workspace's own app for a platform"""
+        return self.call("connections.client", input, **options)
 
     def connections_complete(self, input: ConnectionsCompleteInput, **options: Any) -> Any:
         """Finish an OAuth connection after the sign-in"""
         return self.call("connections.complete", input, **options)
 
-    def connections_invite_link_create(self, input: ConnectionsInviteLinkCreateInput, **options: Any) -> Any:
-        """Create a one-hour link that lets someone without an account connect a channel"""
+    def connections_invite_link_create(self, input: ConnectionsInviteLinkCreateInput | None = None, **options: Any) -> Any:
+        """Create a link that lets someone without an account connect a channel"""
         return self.call("connections.inviteLink.create", input, **options)
+
+    def connections_invite_link_get(self, input: ConnectionsInviteLinkGetInput, **options: Any) -> Any:
+        """Whether a connect link was used, and the channels it connected"""
+        return self.call("connections.inviteLink.get", input, **options)
 
     def connections_invite_link_list(self, **options: Any) -> Any:
         """List the connect links that still work"""
@@ -957,6 +2458,10 @@ class Operations:
         """Get a hosted link that signs a channel in again"""
         return self.call("connections.reconnect", input, **options)
 
+    def connections_set_client(self, input: ConnectionsSetClientInput, **options: Any) -> Any:
+        """Use the workspace's own app for a platform"""
+        return self.call("connections.setClient", input, **options)
+
     def connections_start(self, input: ConnectionsStartInput, **options: Any) -> Any:
         """Get the sign-in URL that connects a channel on an OAuth platform"""
         return self.call("connections.start", input, **options)
@@ -964,6 +2469,86 @@ class Operations:
     def connections_status(self, input: ConnectionsStatusInput, **options: Any) -> Any:
         """Live state of a channel's connection"""
         return self.call("connections.status", input, **options)
+
+    def contacts_add_note(self, input: ContactsAddNoteInput, **options: Any) -> Any:
+        """Add a note to a contact"""
+        return self.call("contacts.addNote", input, **options)
+
+    def contacts_export_csv(self, input: ContactsExportCsvInput | None = None, **options: Any) -> Any:
+        """Contacts as CSV"""
+        return self.call("contacts.exportCsv", input, **options)
+
+    def contacts_get(self, input: ContactsGetInput, **options: Any) -> Any:
+        """One contact's profile"""
+        return self.call("contacts.get", input, **options)
+
+    def contacts_list(self, input: ContactsListInput | None = None, **options: Any) -> Any:
+        """List contacts"""
+        return self.call("contacts.list", input, **options)
+
+    def contacts_lists_create(self, input: ContactsListsCreateInput, **options: Any) -> Any:
+        """Create a contact list"""
+        return self.call("contacts.lists.create", input, **options)
+
+    def contacts_lists_list(self, **options: Any) -> Any:
+        """List contact lists"""
+        return self.call("contacts.lists.list", None, **options)
+
+    def contacts_lists_members(self, input: ContactsListsMembersInput, **options: Any) -> Any:
+        """Add contacts to a hand-made list, or take them off"""
+        return self.call("contacts.lists.members", input, **options)
+
+    def contacts_lists_rebuild(self, input: ContactsListsRebuildInput, **options: Any) -> Any:
+        """Refill a list that fills itself"""
+        return self.call("contacts.lists.rebuild", input, **options)
+
+    def contacts_lists_remove(self, input: ContactsListsRemoveInput, **options: Any) -> Any:
+        """Delete a contact list"""
+        return self.call("contacts.lists.remove", input, **options)
+
+    def contacts_merge(self, input: ContactsMergeInput, **options: Any) -> Any:
+        """Merge another contact into this one"""
+        return self.call("contacts.merge", input, **options)
+
+    def contacts_total(self, **options: Any) -> Any:
+        """How many contacts there are"""
+        return self.call("contacts.total", None, **options)
+
+    def contacts_update(self, input: ContactsUpdateInput, **options: Any) -> Any:
+        """Change a contact"""
+        return self.call("contacts.update", input, **options)
+
+    def designs_carousel(self, input: DesignsCarouselInput, **options: Any) -> Any:
+        """Write carousels with AI and lay them out"""
+        return self.call("designs.carousel", input, **options)
+
+    def designs_fill(self, input: DesignsFillInput, **options: Any) -> Any:
+        """Fill a template with the brand kit and inputs"""
+        return self.call("designs.fill", input, **options)
+
+    def designs_from_link(self, input: DesignsFromLinkInput, **options: Any) -> Any:
+        """Read a web page as card material"""
+        return self.call("designs.fromLink", input, **options)
+
+    def designs_from_post(self, input: DesignsFromPostInput, **options: Any) -> Any:
+        """Read a post on X, Bluesky or Mastodon as card material"""
+        return self.call("designs.fromPost", input, **options)
+
+    def designs_get(self, input: DesignsGetInput, **options: Any) -> Any:
+        """Get one design with its document"""
+        return self.call("designs.get", input, **options)
+
+    def designs_list(self, **options: Any) -> Any:
+        """List designs"""
+        return self.call("designs.list", None, **options)
+
+    def designs_missing_media(self, input: DesignsMissingMediaInput, **options: Any) -> Any:
+        """Which of these media files no longer exist"""
+        return self.call("designs.missingMedia", input, **options)
+
+    def designs_remove(self, input: DesignsRemoveInput, **options: Any) -> Any:
+        """Delete a design"""
+        return self.call("designs.remove", input, **options)
 
     def designs_render(self, input: DesignsRenderInput, **options: Any) -> Any:
         """Render a template into library images"""
@@ -973,9 +2558,85 @@ class Operations:
         """Get the state of a render"""
         return self.call("designs.renderStatus", input, **options)
 
+    def designs_save(self, input: DesignsSaveInput, **options: Any) -> Any:
+        """Create or update a design"""
+        return self.call("designs.save", input, **options)
+
     def designs_templates_list(self, **options: Any) -> Any:
         """List design templates"""
         return self.call("designs.templates.list", None, **options)
+
+    def designs_templates_remove(self, input: DesignsTemplatesRemoveInput, **options: Any) -> Any:
+        """Delete a workspace template"""
+        return self.call("designs.templates.remove", input, **options)
+
+    def designs_templates_save(self, input: DesignsTemplatesSaveInput, **options: Any) -> Any:
+        """Save a page of a design as a workspace template"""
+        return self.call("designs.templates.save", input, **options)
+
+    def destinations_create(self, input: DestinationsCreateInput, **options: Any) -> Any:
+        """Add a chat destination"""
+        return self.call("destinations.create", input, **options)
+
+    def destinations_kinds(self, **options: Any) -> Any:
+        """List the kinds of news a destination can take"""
+        return self.call("destinations.kinds", None, **options)
+
+    def destinations_list(self, **options: Any) -> Any:
+        """List chat destinations for notifications"""
+        return self.call("destinations.list", None, **options)
+
+    def destinations_remove(self, input: DestinationsRemoveInput, **options: Any) -> Any:
+        """Delete a chat destination"""
+        return self.call("destinations.remove", input, **options)
+
+    def destinations_test(self, input: dict[str, Any] | None = None, **options: Any) -> Any:
+        """Send a test message to a chat destination"""
+        return self.call("destinations.test", input, **options)
+
+    def destinations_update(self, input: DestinationsUpdateInput, **options: Any) -> Any:
+        """Rename a chat destination, change its kinds or switch it"""
+        return self.call("destinations.update", input, **options)
+
+    def developers_info(self, **options: Any) -> Any:
+        """API facts: base URL, scopes and app events"""
+        return self.call("developers.info", None, **options)
+
+    def drips_approve(self, input: DripsApproveInput, **options: Any) -> Any:
+        """Schedule a drip run's posts"""
+        return self.call("drips.approve", input, **options)
+
+    def drips_discard(self, input: DripsDiscardInput, **options: Any) -> Any:
+        """Discard a drip run"""
+        return self.call("drips.discard", input, **options)
+
+    def drips_edit_run(self, input: DripsEditRunInput, **options: Any) -> Any:
+        """Edit a drip run in review"""
+        return self.call("drips.editRun", input, **options)
+
+    def drips_remove_template(self, input: DripsRemoveTemplateInput, **options: Any) -> Any:
+        """Delete a drip template"""
+        return self.call("drips.removeTemplate", input, **options)
+
+    def drips_runs(self, **options: Any) -> Any:
+        """List drip runs"""
+        return self.call("drips.runs", None, **options)
+
+    def drips_save_template(self, input: DripsSaveTemplateInput, **options: Any) -> Any:
+        """Create or update a drip template"""
+        return self.call("drips.saveTemplate", input, **options)
+
+    def drips_shape(self, input: DripsShapeInput, **options: Any) -> Any:
+        """Preview the dates a drip template gives"""
+        return self.call("drips.shape", input, **options)
+
+    def drips_start(self, input: DripsStartInput, **options: Any) -> Any:
+        """Start a drip from a page"""
+        return self.call("drips.start", input, **options)
+
+    def drips_templates(self, **options: Any) -> Any:
+        """List drip templates"""
+        return self.call("drips.templates", None, **options)
 
     def embed_tenants_add_member(self, input: EmbedTenantsAddMemberInput, **options: Any) -> Any:
         """Add a member to a tenant workspace"""
@@ -1041,9 +2702,57 @@ class Operations:
         """Choose the plan of one tenant workspace"""
         return self.call("embed.tenants.setPlan", input, **options)
 
+    def evergreen_fills(self, **options: Any) -> Any:
+        """List which channels fill empty slots from the pool"""
+        return self.call("evergreen.fills", None, **options)
+
+    def evergreen_list(self, **options: Any) -> Any:
+        """List the evergreen pool"""
+        return self.call("evergreen.list", None, **options)
+
+    def evergreen_mark(self, input: EvergreenMarkInput, **options: Any) -> Any:
+        """Mark a post evergreen"""
+        return self.call("evergreen.mark", input, **options)
+
+    def evergreen_propose(self, input: EvergreenProposeInput, **options: Any) -> Any:
+        """Suggest the evergreen post for a slot"""
+        return self.call("evergreen.propose", input, **options)
+
+    def evergreen_recycle(self, input: EvergreenRecycleInput, **options: Any) -> Any:
+        """Schedule a fresh copy of an evergreen post"""
+        return self.call("evergreen.recycle", input, **options)
+
+    def evergreen_set_fill(self, input: EvergreenSetFillInput, **options: Any) -> Any:
+        """Turn evergreen slot filling on or off for a channel"""
+        return self.call("evergreen.setFill", input, **options)
+
+    def evergreen_unmark(self, input: EvergreenUnmarkInput, **options: Any) -> Any:
+        """Take a post out of the evergreen pool"""
+        return self.call("evergreen.unmark", input, **options)
+
+    def evergreen_upcoming(self, input: EvergreenUpcomingInput, **options: Any) -> Any:
+        """What will probably go out between two dates"""
+        return self.call("evergreen.upcoming", input, **options)
+
+    def evergreen_update(self, input: EvergreenUpdateInput, **options: Any) -> Any:
+        """Change one evergreen post's limits"""
+        return self.call("evergreen.update", input, **options)
+
     def feeds_articles(self, input: FeedsArticlesInput, **options: Any) -> Any:
         """List the articles a feed has listed"""
         return self.call("feeds.articles", input, **options)
+
+    def feeds_backlog(self, input: FeedsBacklogInput, **options: Any) -> Any:
+        """Post a feed's newest items now"""
+        return self.call("feeds.backlog", input, **options)
+
+    def feeds_discover(self, input: FeedsDiscoverInput, **options: Any) -> Any:
+        """Find the feeds a site announces"""
+        return self.call("feeds.discover", input, **options)
+
+    def feeds_import_opml(self, input: FeedsImportOpmlInput, **options: Any) -> Any:
+        """Create feeds from an OPML file"""
+        return self.call("feeds.importOpml", input, **options)
 
     def feeds_list(self, **options: Any) -> Any:
         """List feeds"""
@@ -1057,21 +2766,89 @@ class Operations:
         """Delete a feed"""
         return self.call("feeds.remove", input, **options)
 
+    def feeds_remove_articles(self, input: FeedsRemoveArticlesInput, **options: Any) -> Any:
+        """Forget articles a feed listed"""
+        return self.call("feeds.removeArticles", input, **options)
+
     def feeds_save(self, input: FeedsSaveInput, **options: Any) -> Any:
         """Create or update a feed that turns new items into posts"""
         return self.call("feeds.save", input, **options)
+
+    def feeds_schedule_articles(self, input: FeedsScheduleArticlesInput, **options: Any) -> Any:
+        """Turn picked articles into posts or list items"""
+        return self.call("feeds.scheduleArticles", input, **options)
 
     def feeds_sync(self, input: FeedsSyncInput, **options: Any) -> Any:
         """Read a feed now"""
         return self.call("feeds.sync", input, **options)
 
+    def flags_get(self, **options: Any) -> Any:
+        """Get the feature flags on for this workspace"""
+        return self.call("flags.get", None, **options)
+
+    def ga_disconnect(self, **options: Any) -> Any:
+        """Disconnect Google Analytics"""
+        return self.call("ga.disconnect", None, **options)
+
+    def ga_properties(self, **options: Any) -> Any:
+        """List the Google Analytics properties the connected account can read"""
+        return self.call("ga.properties", None, **options)
+
+    def ga_select(self, input: GaSelectInput, **options: Any) -> Any:
+        """Pick the Google Analytics property reports read"""
+        return self.call("ga.select", input, **options)
+
+    def ga_status(self, **options: Any) -> Any:
+        """Whether Google Analytics is connected, and to which property"""
+        return self.call("ga.status", None, **options)
+
+    def handoff_channels(self, **options: Any) -> Any:
+        """List Reminder channels and who is asked to post"""
+        return self.call("handoff.channels", None, **options)
+
+    def handoff_set_recipients(self, input: HandoffSetRecipientsInput, **options: Any) -> Any:
+        """Set who is asked to post for a Reminder channel"""
+        return self.call("handoff.setRecipients", input, **options)
+
+    def handoff_status(self, input: HandoffStatusInput, **options: Any) -> Any:
+        """Where a post's Reminder hand-offs stand"""
+        return self.call("handoff.status", input, **options)
+
+    def home_team(self, **options: Any) -> Any:
+        """Count the workspace's members and open invitations"""
+        return self.call("home.team", None, **options)
+
     def ideas_create(self, input: IdeasCreateInput | None = None, **options: Any) -> Any:
         """Save an idea"""
         return self.call("ideas.create", input, **options)
 
+    def ideas_group_remove(self, input: IdeasGroupRemoveInput, **options: Any) -> Any:
+        """Delete an idea group"""
+        return self.call("ideas.groupRemove", input, **options)
+
+    def ideas_group_save(self, input: IdeasGroupSaveInput, **options: Any) -> Any:
+        """Create or rename an idea group"""
+        return self.call("ideas.groupSave", input, **options)
+
+    def ideas_groups(self, **options: Any) -> Any:
+        """List idea groups"""
+        return self.call("ideas.groups", None, **options)
+
     def ideas_list(self, input: IdeasListInput | None = None, **options: Any) -> Any:
         """List the ideas library"""
         return self.call("ideas.list", input, **options)
+
+    def ideas_remove(self, input: IdeasRemoveInput, **options: Any) -> Any:
+        """Delete an idea"""
+        return self.call("ideas.remove", input, **options)
+
+    def ideas_update(self, input: IdeasUpdateInput, **options: Any) -> Any:
+        """Change an idea"""
+        return self.call("ideas.update", input, **options)
+
+    def ideas_use(self, input: IdeasUseInput, **options: Any) -> Any:
+        """Mark an idea used or unused"""
+        return self.call("ideas.use", input, **options)
 
     def inbox_answer(self, input: InboxAnswerInput, **options: Any) -> Any:
         """Edit or delete (text null) our answer to a review"""
@@ -1081,6 +2858,18 @@ class Operations:
         """Hand conversations to a member, or to nobody"""
         return self.call("inbox.assign", input, **options)
 
+    def inbox_assign_many(self, input: InboxAssignManyInput, **options: Any) -> Any:
+        """Assign many conversations"""
+        return self.call("inbox.assignMany", input, **options)
+
+    def inbox_channels(self, **options: Any) -> Any:
+        """The channels the inbox reads"""
+        return self.call("inbox.channels", None, **options)
+
+    def inbox_ids_under_post(self, input: InboxIdsUnderPostInput, **options: Any) -> Any:
+        """Ids of the conversations under one of our posts"""
+        return self.call("inbox.idsUnderPost", input, **options)
+
     def inbox_label_many(self, input: InboxLabelManyInput, **options: Any) -> Any:
         """Put a label on conversations, or take it off"""
         return self.call("inbox.labelMany", input, **options)
@@ -1088,6 +2877,18 @@ class Operations:
     def inbox_labels_list(self, **options: Any) -> Any:
         """List the inbox labels, with how many conversations each holds"""
         return self.call("inbox.labels.list", None, **options)
+
+    def inbox_labels_remove(self, input: InboxLabelsRemoveInput, **options: Any) -> Any:
+        """Delete a label"""
+        return self.call("inbox.labels.remove", input, **options)
+
+    def inbox_labels_save(self, input: InboxLabelsSaveInput, **options: Any) -> Any:
+        """Create a label, or with `id` change one"""
+        return self.call("inbox.labels.save", input, **options)
+
+    def inbox_labels_volume(self, input: InboxLabelsVolumeInput, **options: Any) -> Any:
+        """Conversations labelled since a date, per label"""
+        return self.call("inbox.labels.volume", input, **options)
 
     def inbox_list(self, input: InboxListInput | None = None, **options: Any) -> Any:
         """List inbox conversations, latest activity first"""
@@ -1097,6 +2898,18 @@ class Operations:
         """Hide, unhide, delete, like or block the author of comments, at the platform"""
         return self.call("inbox.moderate", input, **options)
 
+    def inbox_notes_add(self, input: InboxNotesAddInput, **options: Any) -> Any:
+        """Add an internal note to a conversation"""
+        return self.call("inbox.notes.add", input, **options)
+
+    def inbox_notes_remove(self, input: InboxNotesRemoveInput, **options: Any) -> Any:
+        """Delete an internal note"""
+        return self.call("inbox.notes.remove", input, **options)
+
+    def inbox_posts(self, input: InboxPostsInput | None = None, **options: Any) -> Any:
+        """Our published posts that have conversations"""
+        return self.call("inbox.posts", input, **options)
+
     def inbox_reply(self, input: InboxReplyInput, **options: Any) -> Any:
         """Reply to the person's latest message, as the channel: in public, as a private message, or as the answer to a review"""
         return self.call("inbox.reply", input, **options)
@@ -1105,21 +2918,133 @@ class Operations:
         """List reviews, newest first"""
         return self.call("inbox.reviews", input, **options)
 
+    def inbox_save_many(self, input: InboxSaveManyInput, **options: Any) -> Any:
+        """Bookmark or unbookmark conversations"""
+        return self.call("inbox.saveMany", input, **options)
+
+    def inbox_saved_replies_fill(self, input: InboxSavedRepliesFillInput, **options: Any) -> Any:
+        """A saved reply filled for a conversation"""
+        return self.call("inbox.savedReplies.fill", input, **options)
+
     def inbox_saved_replies_list(self, input: InboxSavedRepliesListInput | None = None, **options: Any) -> Any:
         """List the workspace's saved replies"""
         return self.call("inbox.savedReplies.list", input, **options)
+
+    def inbox_saved_replies_remove(self, input: InboxSavedRepliesRemoveInput, **options: Any) -> Any:
+        """Delete a saved reply"""
+        return self.call("inbox.savedReplies.remove", input, **options)
+
+    def inbox_saved_replies_save(self, input: InboxSavedRepliesSaveInput, **options: Any) -> Any:
+        """Create a saved reply, or with `id` change one"""
+        return self.call("inbox.savedReplies.save", input, **options)
+
+    def inbox_set_case(self, input: InboxSetCaseInput, **options: Any) -> Any:
+        """Open or change a conversation's case"""
+        return self.call("inbox.setCase", input, **options)
+
+    def inbox_set_read(self, input: InboxSetReadInput, **options: Any) -> Any:
+        """Mark conversations read or unread"""
+        return self.call("inbox.setRead", input, **options)
 
     def inbox_set_state(self, input: dict[str, Any] | None = None, **options: Any) -> Any:
         """Mark conversations done, reopen them, or snooze them until a time"""
         return self.call("inbox.setState", input, **options)
 
+    def inbox_set_state_many(self, input: InboxSetStateManyInput, **options: Any) -> Any:
+        """Mark many conversations done, open or snoozed"""
+        return self.call("inbox.setStateMany", input, **options)
+
+    def inbox_suggest(self, input: InboxSuggestInput, **options: Any) -> Any:
+        """Draft a reply to a conversation with AI"""
+        return self.call("inbox.suggest", input, **options)
+
     def inbox_thread(self, input: InboxThreadInput, **options: Any) -> Any:
         """One conversation with its messages"""
         return self.call("inbox.thread", input, **options)
 
+    def inbox_intel_auto_log(self, input: InboxIntelAutoLogInput | None = None, **options: Any) -> Any:
+        """What the AI answered or handed over on its own"""
+        return self.call("inboxIntel.autoLog", input, **options)
+
+    def inbox_intel_briefing(self, input: InboxIntelBriefingInput | None = None, **options: Any) -> Any:
+        """The inbox's last day in numbers"""
+        return self.call("inboxIntel.briefing", input, **options)
+
+    def inbox_intel_edit_draft(self, input: InboxIntelEditDraftInput, **options: Any) -> Any:
+        """Rework a typed reply with AI"""
+        return self.call("inboxIntel.editDraft", input, **options)
+
+    def inbox_intel_hours_list(self, **options: Any) -> Any:
+        """Business hours, per channel"""
+        return self.call("inboxIntel.hours.list", None, **options)
+
+    def inbox_intel_hours_remove(self, input: InboxIntelHoursRemoveInput, **options: Any) -> Any:
+        """Remove a channel's business hours"""
+        return self.call("inboxIntel.hours.remove", input, **options)
+
+    def inbox_intel_hours_save(self, input: InboxIntelHoursSaveInput, **options: Any) -> Any:
+        """Set a channel's business hours"""
+        return self.call("inboxIntel.hours.save", input, **options)
+
+    def inbox_intel_insights(self, input: InboxIntelInsightsInput, **options: Any) -> Any:
+        """What is known about a conversation"""
+        return self.call("inboxIntel.insights", input, **options)
+
+    def inbox_intel_routing_list(self, **options: Any) -> Any:
+        """Inbox routing rules, in order"""
+        return self.call("inboxIntel.routing.list", None, **options)
+
+    def inbox_intel_routing_save(self, input: InboxIntelRoutingSaveInput, **options: Any) -> Any:
+        """Replace the inbox routing rules"""
+        return self.call("inboxIntel.routing.save", input, **options)
+
+    def inbox_intel_set_signal(self, input: InboxIntelSetSignalInput, **options: Any) -> Any:
+        """Correct the reading of a message"""
+        return self.call("inboxIntel.setSignal", input, **options)
+
+    def inbox_intel_settings_get(self, **options: Any) -> Any:
+        """The inbox's settings"""
+        return self.call("inboxIntel.settings.get", None, **options)
+
+    def inbox_intel_settings_save(self, input: InboxIntelSettingsSaveInput, **options: Any) -> Any:
+        """Change the inbox's settings"""
+        return self.call("inboxIntel.settings.save", input, **options)
+
     def inbox_intel_stats(self, input: InboxIntelStatsInput, **options: Any) -> Any:
         """Inbox numbers: volume, reply times, SLA breaches, sentiment, comment score"""
         return self.call("inboxIntel.stats", input, **options)
+
+    def inbox_intel_stats_csv(self, input: InboxIntelStatsCsvInput, **options: Any) -> Any:
+        """Inbox numbers as CSV"""
+        return self.call("inboxIntel.statsCsv", input, **options)
+
+    def inbox_intel_suggest(self, input: InboxIntelSuggestInput, **options: Any) -> Any:
+        """Suggest a reply in the workspace's voice, from its knowledge base"""
+        return self.call("inboxIntel.suggest", input, **options)
+
+    def inbox_intel_summary(self, input: InboxIntelSummaryInput, **options: Any) -> Any:
+        """Summarise a long conversation"""
+        return self.call("inboxIntel.summary", input, **options)
+
+    def inbox_intel_teams_list(self, **options: Any) -> Any:
+        """Inbox teams and their members"""
+        return self.call("inboxIntel.teams.list", None, **options)
+
+    def inbox_intel_teams_remove(self, input: InboxIntelTeamsRemoveInput, **options: Any) -> Any:
+        """Delete an inbox team"""
+        return self.call("inboxIntel.teams.remove", input, **options)
+
+    def inbox_intel_teams_save(self, input: InboxIntelTeamsSaveInput, **options: Any) -> Any:
+        """Create a team, or with `id` change one"""
+        return self.call("inboxIntel.teams.save", input, **options)
+
+    def inbox_intel_themes(self, input: InboxIntelThemesInput, **options: Any) -> Any:
+        """Group a period's comments into topics"""
+        return self.call("inboxIntel.themes", input, **options)
+
+    def inbox_intel_translate(self, input: InboxIntelTranslateInput, **options: Any) -> Any:
+        """Translate one incoming message"""
+        return self.call("inboxIntel.translate", input, **options)
 
     def info_me(self, **options: Any) -> Any:
         """Who this key or token is: workspace, scopes, plan and timezone"""
@@ -1129,9 +3054,57 @@ class Operations:
         """The latest numbers of one post, per channel"""
         return self.call("info.postAnalytics", input, **options)
 
+    def knowledge_add_faq(self, input: KnowledgeAddFaqInput, **options: Any) -> Any:
+        """Add a question and answer"""
+        return self.call("knowledge.addFaq", input, **options)
+
+    def knowledge_add_file(self, input: KnowledgeAddFileInput, **options: Any) -> Any:
+        """Add a TXT, MD or DOCX file"""
+        return self.call("knowledge.addFile", input, **options)
+
+    def knowledge_add_rule(self, input: KnowledgeAddRuleInput, **options: Any) -> Any:
+        """Add a guidance or escalation rule"""
+        return self.call("knowledge.addRule", input, **options)
+
+    def knowledge_add_site(self, input: KnowledgeAddSiteInput, **options: Any) -> Any:
+        """Add a web page, read now and every week"""
+        return self.call("knowledge.addSite", input, **options)
+
+    def knowledge_ask(self, input: KnowledgeAskInput, **options: Any) -> Any:
+        """Try the knowledge base on a question"""
+        return self.call("knowledge.ask", input, **options)
+
+    def knowledge_get(self, input: KnowledgeGetInput, **options: Any) -> Any:
+        """Get one knowledge entry with its text"""
+        return self.call("knowledge.get", input, **options)
+
+    def knowledge_list(self, **options: Any) -> Any:
+        """List the AI knowledge base"""
+        return self.call("knowledge.list", None, **options)
+
+    def knowledge_refresh(self, input: KnowledgeRefreshInput, **options: Any) -> Any:
+        """Read a website entry again"""
+        return self.call("knowledge.refresh", input, **options)
+
+    def knowledge_remove(self, input: KnowledgeRemoveInput, **options: Any) -> Any:
+        """Delete a knowledge entry"""
+        return self.call("knowledge.remove", input, **options)
+
+    def knowledge_update(self, input: KnowledgeUpdateInput, **options: Any) -> Any:
+        """Rewrite a question or rule"""
+        return self.call("knowledge.update", input, **options)
+
     def limits_channel(self, input: LimitsChannelInput, **options: Any) -> Any:
         """What a channel's platform allows and how much is used"""
         return self.call("limits.channel", input, **options)
+
+    def links_add_domain(self, input: LinksAddDomainInput, **options: Any) -> Any:
+        """Claim a custom short-link domain"""
+        return self.call("links.addDomain", input, **options)
+
+    def links_connect_shortener(self, input: LinksConnectShortenerInput, **options: Any) -> Any:
+        """Connect a shortener account"""
+        return self.call("links.connectShortener", input, **options)
 
     def links_create(self, input: LinksCreateInput, **options: Any) -> Any:
         """Create a short link that is not tied to a post"""
@@ -1145,9 +3118,165 @@ class Operations:
         """Delete a short link"""
         return self.call("links.remove", input, **options)
 
+    def links_remove_domain(self, input: LinksRemoveDomainInput, **options: Any) -> Any:
+        """Remove a custom short-link domain or its claim"""
+        return self.call("links.removeDomain", input, **options)
+
+    def links_remove_shortener(self, input: LinksRemoveShortenerInput, **options: Any) -> Any:
+        """Disconnect a shortener"""
+        return self.call("links.removeShortener", input, **options)
+
+    def links_set_channel_shortener(self, input: LinksSetChannelShortenerInput, **options: Any) -> Any:
+        """Choose the shortener one channel's links go through"""
+        return self.call("links.setChannelShortener", input, **options)
+
+    def links_set_channel_utm(self, input: LinksSetChannelUtmInput, **options: Any) -> Any:
+        """Set or clear one channel's UTM template"""
+        return self.call("links.setChannelUtm", input, **options)
+
+    def links_settings(self, **options: Any) -> Any:
+        """Link settings: shortening, UTM templates, shorteners and custom domains"""
+        return self.call("links.settings", None, **options)
+
+    def links_shortener_domains(self, input: LinksShortenerDomainsInput, **options: Any) -> Any:
+        """List the branded domains a shortener token can use"""
+        return self.call("links.shortenerDomains", input, **options)
+
+    def links_shorteners(self, **options: Any) -> Any:
+        """List connected shorteners (Bitly, Rebrandly, Dub, Short.io)"""
+        return self.call("links.shorteners", None, **options)
+
     def links_stats(self, input: LinksStatsInput, **options: Any) -> Any:
         """Clicks per day and referrer, for one link or all of them"""
         return self.call("links.stats", input, **options)
+
+    def links_update_settings(self, input: LinksUpdateSettingsInput | None = None, **options: Any) -> Any:
+        """Change the workspace's link settings"""
+        return self.call("links.updateSettings", input, **options)
+
+    def links_verify_domain(self, input: LinksVerifyDomainInput, **options: Any) -> Any:
+        """Verify a claimed domain by its DNS records"""
+        return self.call("links.verifyDomain", input, **options)
+
+    def listening_act_hit(self, input: ListeningActHitInput, **options: Any) -> Any:
+        """Reply to, like or repost a hit"""
+        return self.call("listening.actHit", input, **options)
+
+    def listening_act_post(self, input: ListeningActPostInput, **options: Any) -> Any:
+        """Reply to, like, repost or skip a watched post"""
+        return self.call("listening.actPost", input, **options)
+
+    def listening_add_account(self, input: ListeningAddAccountInput, **options: Any) -> Any:
+        """Add an account to a watch list"""
+        return self.call("listening.addAccount", input, **options)
+
+    def listening_draft_hit(self, input: ListeningDraftHitInput, **options: Any) -> Any:
+        """Draft a reply to a hit"""
+        return self.call("listening.draftHit", input, **options)
+
+    def listening_draft_post(self, input: ListeningDraftPostInput, **options: Any) -> Any:
+        """Draft a reply to a watched post"""
+        return self.call("listening.draftPost", input, **options)
+
+    def listening_feed(self, **options: Any) -> Any:
+        """The engagement feed"""
+        return self.call("listening.feed", None, **options)
+
+    def listening_hit_to_inbox(self, input: ListeningHitToInboxInput, **options: Any) -> Any:
+        """Move a hit to the inbox"""
+        return self.call("listening.hitToInbox", input, **options)
+
+    def listening_hits(self, input: ListeningHitsInput | None = None, **options: Any) -> Any:
+        """List listening hits"""
+        return self.call("listening.hits", input, **options)
+
+    def listening_lists(self, **options: Any) -> Any:
+        """List watch lists"""
+        return self.call("listening.lists", None, **options)
+
+    def listening_networks(self, **options: Any) -> Any:
+        """List the networks listening can search"""
+        return self.call("listening.networks", None, **options)
+
+    def listening_queries(self, **options: Any) -> Any:
+        """List saved listening searches"""
+        return self.call("listening.queries", None, **options)
+
+    def listening_refresh_feed(self, **options: Any) -> Any:
+        """Refresh the engagement feed"""
+        return self.call("listening.refreshFeed", None, **options)
+
+    def listening_remove_account(self, input: ListeningRemoveAccountInput, **options: Any) -> Any:
+        """Remove an account from its watch list"""
+        return self.call("listening.removeAccount", input, **options)
+
+    def listening_remove_list(self, input: ListeningRemoveListInput, **options: Any) -> Any:
+        """Delete a watch list"""
+        return self.call("listening.removeList", input, **options)
+
+    def listening_remove_query(self, input: ListeningRemoveQueryInput, **options: Any) -> Any:
+        """Delete a saved search"""
+        return self.call("listening.removeQuery", input, **options)
+
+    def listening_run_query(self, input: ListeningRunQueryInput, **options: Any) -> Any:
+        """Run a saved search now"""
+        return self.call("listening.runQuery", input, **options)
+
+    def listening_save_list(self, input: ListeningSaveListInput, **options: Any) -> Any:
+        """Create or update a watch list"""
+        return self.call("listening.saveList", input, **options)
+
+    def listening_save_query(self, input: ListeningSaveQueryInput, **options: Any) -> Any:
+        """Create or update a saved listening search"""
+        return self.call("listening.saveQuery", input, **options)
+
+    def listening_set_account(self, input: ListeningSetAccountInput, **options: Any) -> Any:
+        """Mark a watched account as key"""
+        return self.call("listening.setAccount", input, **options)
+
+    def listening_set_hit_state(self, input: ListeningSetHitStateInput, **options: Any) -> Any:
+        """Set the state of hits"""
+        return self.call("listening.setHitState", input, **options)
+
+    def listening_volume(self, input: ListeningVolumeInput | None = None, **options: Any) -> Any:
+        """Mention volume per day"""
+        return self.call("listening.volume", input, **options)
+
+    def lists_add_items(self, input: ListsAddItemsInput, **options: Any) -> Any:
+        """Add posts to a content list"""
+        return self.call("lists.addItems", input, **options)
+
+    def lists_export_csv(self, input: ListsExportCsvInput, **options: Any) -> Any:
+        """Export a content list as CSV"""
+        return self.call("lists.exportCsv", input, **options)
+
+    def lists_items(self, input: ListsItemsInput, **options: Any) -> Any:
+        """List a content list's items"""
+        return self.call("lists.items", input, **options)
+
+    def lists_list(self, **options: Any) -> Any:
+        """List content lists"""
+        return self.call("lists.list", None, **options)
+
+    def lists_remove(self, input: ListsRemoveInput, **options: Any) -> Any:
+        """Delete a content list and its items"""
+        return self.call("lists.remove", input, **options)
+
+    def lists_remove_item(self, input: ListsRemoveItemInput, **options: Any) -> Any:
+        """Delete one item of a content list"""
+        return self.call("lists.removeItem", input, **options)
+
+    def lists_reorder(self, input: ListsReorderInput, **options: Any) -> Any:
+        """Reorder a content list"""
+        return self.call("lists.reorder", input, **options)
+
+    def lists_save(self, input: ListsSaveInput, **options: Any) -> Any:
+        """Create or update a content list"""
+        return self.call("lists.save", input, **options)
+
+    def lists_update_item(self, input: ListsUpdateItemInput, **options: Any) -> Any:
+        """Change one item of a content list"""
+        return self.call("lists.updateItem", input, **options)
 
     def lookup_profile(self, input: LookupProfileInput, **options: Any) -> Any:
         """Look up the public profile of any account"""
@@ -1173,6 +3302,14 @@ class Operations:
         """Rename a file or set its alt text"""
         return self.call("media.update", input, **options)
 
+    def media_usage(self, **options: Any) -> Any:
+        """Storage used and allowed"""
+        return self.call("media.usage", None, **options)
+
+    def media_jobs_active(self, **options: Any) -> Any:
+        """Files with work under way or failed"""
+        return self.call("mediaJobs.active", None, **options)
+
     def media_jobs_adjust(self, input: MediaJobsAdjustInput, **options: Any) -> Any:
         """Convert a file to fit a platform's media limits"""
         return self.call("mediaJobs.adjust", input, **options)
@@ -1197,6 +3334,10 @@ class Operations:
         """Get an editing job"""
         return self.call("mediaJobs.job", input, **options)
 
+    def media_jobs_jobs(self, **options: Any) -> Any:
+        """List the newest editing jobs"""
+        return self.call("mediaJobs.jobs", None, **options)
+
     def media_jobs_set_thumbnail(self, input: MediaJobsSetThumbnailInput, **options: Any) -> Any:
         """Choose a video's preview picture"""
         return self.call("mediaJobs.setThumbnail", input, **options)
@@ -1213,9 +3354,17 @@ class Operations:
         """Move files into a folder"""
         return self.call("mediaOrganise.files.move", input, **options)
 
+    def media_organise_files_set_meta(self, input: MediaOrganiseFilesSetMetaInput, **options: Any) -> Any:
+        """Star a file, or set its note, caption, credit, source or expiry"""
+        return self.call("mediaOrganise.files.setMeta", input, **options)
+
     def media_organise_files_used_by(self, input: MediaOrganiseFilesUsedByInput, **options: Any) -> Any:
         """List what uses a media file"""
         return self.call("mediaOrganise.files.usedBy", input, **options)
+
+    def media_organise_folders_clone(self, input: MediaOrganiseFoldersCloneInput, **options: Any) -> Any:
+        """Copy a folder to another client"""
+        return self.call("mediaOrganise.folders.clone", input, **options)
 
     def media_organise_folders_create(self, input: MediaOrganiseFoldersCreateInput, **options: Any) -> Any:
         """Create a media folder"""
@@ -1249,6 +3398,22 @@ class Operations:
         """Create or update a media label"""
         return self.call("mediaOrganise.labels.save", input, **options)
 
+    def media_submit_create(self, input: MediaSubmitCreateInput | None = None, **options: Any) -> Any:
+        """Make an upload link for contributors"""
+        return self.call("mediaSubmit.create", input, **options)
+
+    def media_submit_list(self, **options: Any) -> Any:
+        """List upload links for contributors"""
+        return self.call("mediaSubmit.list", None, **options)
+
+    def media_submit_revoke(self, input: MediaSubmitRevokeInput, **options: Any) -> Any:
+        """Switch off an upload link"""
+        return self.call("mediaSubmit.revoke", input, **options)
+
+    def members_handles(self, input: MembersHandlesInput, **options: Any) -> Any:
+        """Short handles for members without a name"""
+        return self.call("members.handles", input, **options)
+
     def members_list(self, **options: Any) -> Any:
         """List the workspace's members"""
         return self.call("members.list", None, **options)
@@ -1265,9 +3430,29 @@ class Operations:
         """List notifications"""
         return self.call("notifications.feed", input, **options)
 
+    def notifications_get(self, **options: Any) -> Any:
+        """Get the caller's email alerts"""
+        return self.call("notifications.get", None, **options)
+
     def notifications_mark_read(self, **options: Any) -> Any:
         """Mark every notification as read"""
         return self.call("notifications.markRead", None, **options)
+
+    def notifications_matrix(self, **options: Any) -> Any:
+        """Get the caller's notification matrix"""
+        return self.call("notifications.matrix", None, **options)
+
+    def notifications_set_alert(self, input: NotificationsSetAlertInput, **options: Any) -> Any:
+        """Switch one email alert for the caller"""
+        return self.call("notifications.setAlert", input, **options)
+
+    def notifications_set_route(self, input: NotificationsSetRouteInput, **options: Any) -> Any:
+        """Set one row of the caller's notification matrix"""
+        return self.call("notifications.setRoute", input, **options)
+
+    def notifications_unread(self, **options: Any) -> Any:
+        """Count the caller's unread notifications"""
+        return self.call("notifications.unread", None, **options)
 
     def pause_get(self, **options: Any) -> Any:
         """Where publishing is paused"""
@@ -1280,6 +3465,50 @@ class Operations:
     def pause_resume(self, input: PauseResumeInput, **options: Any) -> Any:
         """Resume publishing, and say what happens to posts whose time passed"""
         return self.call("pause.resume", input, **options)
+
+    def planning_calendar_add(self, input: PlanningCalendarAddInput, **options: Any) -> Any:
+        """Subscribe to an external calendar (iCal)"""
+        return self.call("planning.calendarAdd", input, **options)
+
+    def planning_calendar_refresh(self, input: PlanningCalendarRefreshInput, **options: Any) -> Any:
+        """Fetch a calendar again now"""
+        return self.call("planning.calendarRefresh", input, **options)
+
+    def planning_calendar_remove(self, input: PlanningCalendarRemoveInput, **options: Any) -> Any:
+        """Unsubscribe from a calendar"""
+        return self.call("planning.calendarRemove", input, **options)
+
+    def planning_calendar_update(self, input: PlanningCalendarUpdateInput, **options: Any) -> Any:
+        """Rename, recolour or hide a calendar"""
+        return self.call("planning.calendarUpdate", input, **options)
+
+    def planning_calendars(self, **options: Any) -> Any:
+        """List subscribed external calendars"""
+        return self.call("planning.calendars", None, **options)
+
+    def planning_events(self, input: PlanningEventsInput, **options: Any) -> Any:
+        """Calendar events besides posts"""
+        return self.call("planning.events", input, **options)
+
+    def planning_holidays(self, **options: Any) -> Any:
+        """Holiday countries shown on the calendar"""
+        return self.call("planning.holidays", None, **options)
+
+    def planning_holidays_set(self, input: PlanningHolidaysSetInput, **options: Any) -> Any:
+        """Choose holiday countries"""
+        return self.call("planning.holidaysSet", input, **options)
+
+    def planning_media_used(self, input: PlanningMediaUsedInput, **options: Any) -> Any:
+        """Which media files posts already use"""
+        return self.call("planning.mediaUsed", input, **options)
+
+    def planning_note_remove(self, input: PlanningNoteRemoveInput, **options: Any) -> Any:
+        """Delete a calendar note"""
+        return self.call("planning.noteRemove", input, **options)
+
+    def planning_note_save(self, input: PlanningNoteSaveInput, **options: Any) -> Any:
+        """Create or update a calendar note"""
+        return self.call("planning.noteSave", input, **options)
 
     def post_history_activity(self, input: PostHistoryActivityInput, **options: Any) -> Any:
         """List what happened to a post"""
@@ -1313,9 +3542,25 @@ class Operations:
         """Set a post's title, private notes and UTM values"""
         return self.call("postNotes.save", input, **options)
 
+    def post_repost_repost(self, input: PostRepostRepostInput, **options: Any) -> Any:
+        """Post a published Instagram reel again with a new cover"""
+        return self.call("postRepost.repost", input, **options)
+
     def post_rules_get(self, **options: Any) -> Any:
         """Get the workspace's post rules and custom fields"""
         return self.call("postRules.get", None, **options)
+
+    def post_rules_remove_field(self, input: PostRulesRemoveFieldInput, **options: Any) -> Any:
+        """Delete a custom post field"""
+        return self.call("postRules.removeField", input, **options)
+
+    def post_rules_save(self, input: PostRulesSaveInput, **options: Any) -> Any:
+        """Set the workspace's post rules"""
+        return self.call("postRules.save", input, **options)
+
+    def post_rules_save_field(self, input: PostRulesSaveFieldInput, **options: Any) -> Any:
+        """Create or update a custom post field"""
+        return self.call("postRules.saveField", input, **options)
 
     def post_rules_set_values(self, input: PostRulesSetValuesInput, **options: Any) -> Any:
         """Set the custom fields of a post"""
@@ -1328,6 +3573,14 @@ class Operations:
     def post_tags_add(self, input: PostTagsAddInput, **options: Any) -> Any:
         """Add a tag to many posts, whatever their status"""
         return self.call("postTags.add", input, **options)
+
+    def post_tags_remove(self, input: PostTagsRemoveInput, **options: Any) -> Any:
+        """Take a tag off many posts, whatever their status"""
+        return self.call("postTags.remove", input, **options)
+
+    def posts_attempts(self, input: PostsAttemptsInput, **options: Any) -> Any:
+        """The publish attempts of one channel of a post"""
+        return self.call("posts.attempts", input, **options)
 
     def posts_bulk(self, input: PostsBulkInput, **options: Any) -> Any:
         """Create or update up to 100 posts in one call"""
@@ -1357,6 +3610,10 @@ class Operations:
         """Change a post's time, status, settings or attachments"""
         return self.call("posts.patch", input, **options)
 
+    def posts_preview(self, input: PostsPreviewInput, **options: Any) -> Any:
+        """How each channel will show a post"""
+        return self.call("posts.preview", input, **options)
+
     def posts_remove(self, input: PostsRemoveInput, **options: Any) -> Any:
         """Move a post to the trash, or remove it from some of its channels"""
         return self.call("posts.remove", input, **options)
@@ -1380,6 +3637,22 @@ class Operations:
     def posts_validate(self, input: PostsValidateInput, **options: Any) -> Any:
         """Check a post against each channel's rules without saving it"""
         return self.call("posts.validate", input, **options)
+
+    def preferences_get(self, **options: Any) -> Any:
+        """Get the caller's own display and quiet-hour choices"""
+        return self.call("preferences.get", None, **options)
+
+    def preferences_set(self, input: PreferencesSetInput, **options: Any) -> Any:
+        """Set the caller's own timezone and clock"""
+        return self.call("preferences.set", input, **options)
+
+    def preferences_set_language(self, input: PreferencesSetLanguageInput, **options: Any) -> Any:
+        """Set the caller's interface language"""
+        return self.call("preferences.setLanguage", input, **options)
+
+    def preferences_set_notify(self, input: PreferencesSetNotifyInput, **options: Any) -> Any:
+        """Set the caller's quiet hours and mail switch"""
+        return self.call("preferences.setNotify", input, **options)
 
     def queue_best_times(self, input: QueueBestTimesInput, **options: Any) -> Any:
         """Best times to post on a channel"""
@@ -1425,6 +3698,10 @@ class Operations:
         """Queue status: goals, streaks and queue length per channel"""
         return self.call("queue.status", input, **options)
 
+    def queue_zones(self, **options: Any) -> Any:
+        """Time zones of the channels' queues"""
+        return self.call("queue.zones", None, **options)
+
     def recurring_create(self, input: RecurringCreateInput, **options: Any) -> Any:
         """Start a recurring series"""
         return self.call("recurring.create", input, **options)
@@ -1432,6 +3709,10 @@ class Operations:
     def recurring_list(self, **options: Any) -> Any:
         """List recurring series"""
         return self.call("recurring.list", None, **options)
+
+    def recurring_next(self, input: RecurringNextInput | None = None, **options: Any) -> Any:
+        """Preview the next occurrences of each series"""
+        return self.call("recurring.next", input, **options)
 
     def recurring_remove(self, input: RecurringRemoveInput, **options: Any) -> Any:
         """Skip the next occurrence, end a series, or delete it"""
@@ -1441,6 +3722,26 @@ class Operations:
         """Change a series' rule and content"""
         return self.call("recurring.update", input, **options)
 
+    def reports_blocks_of(self, input: ReportsBlocksOfInput, **options: Any) -> Any:
+        """Get a report's layout as blocks"""
+        return self.call("reports.blocksOf", input, **options)
+
+    def reports_file_make(self, input: ReportsFileMakeInput, **options: Any) -> Any:
+        """Make a PPTX or XLSX of a run"""
+        return self.call("reports.fileMake", input, **options)
+
+    def reports_file_remove(self, input: ReportsFileRemoveInput, **options: Any) -> Any:
+        """Delete a generated report file"""
+        return self.call("reports.fileRemove", input, **options)
+
+    def reports_files(self, input: ReportsFilesInput | None = None, **options: Any) -> Any:
+        """List generated report files"""
+        return self.call("reports.files", input, **options)
+
+    def reports_from_prompt(self, input: ReportsFromPromptInput, **options: Any) -> Any:
+        """Draft a report layout from a sentence"""
+        return self.call("reports.fromPrompt", input, **options)
+
     def reports_generate(self, input: ReportsGenerateInput, **options: Any) -> Any:
         """Generate a report now"""
         return self.call("reports.generate", input, **options)
@@ -1449,9 +3750,53 @@ class Operations:
         """List client reports"""
         return self.call("reports.list", None, **options)
 
+    def reports_remove(self, input: ReportsRemoveInput, **options: Any) -> Any:
+        """Delete a report"""
+        return self.call("reports.remove", input, **options)
+
+    def reports_revoke(self, input: ReportsRevokeInput, **options: Any) -> Any:
+        """Withdraw a run's public link"""
+        return self.call("reports.revoke", input, **options)
+
     def reports_runs(self, input: ReportsRunsInput | None = None, **options: Any) -> Any:
         """List generated reports, newest first"""
         return self.call("reports.runs", input, **options)
+
+    def reports_save(self, input: ReportsSaveInput, **options: Any) -> Any:
+        """Create or update a report"""
+        return self.call("reports.save", input, **options)
+
+    def reports_share(self, input: ReportsShareInput, **options: Any) -> Any:
+        """Make a public link to a run"""
+        return self.call("reports.share", input, **options)
+
+    def reports_summarise(self, input: ReportsSummariseInput, **options: Any) -> Any:
+        """Draft the takeaways of a report"""
+        return self.call("reports.summarise", input, **options)
+
+    def reports_template_remove(self, input: ReportsTemplateRemoveInput, **options: Any) -> Any:
+        """Delete a saved template"""
+        return self.call("reports.templateRemove", input, **options)
+
+    def reports_template_save(self, input: ReportsTemplateSaveInput, **options: Any) -> Any:
+        """Save a layout as a template"""
+        return self.call("reports.templateSave", input, **options)
+
+    def reports_templates(self, **options: Any) -> Any:
+        """List report templates"""
+        return self.call("reports.templates", None, **options)
+
+    def reports_test_send(self, input: ReportsTestSendInput, **options: Any) -> Any:
+        """Mail the report to yourself"""
+        return self.call("reports.testSend", input, **options)
+
+    def research_headline(self, input: ResearchHeadlineInput, **options: Any) -> Any:
+        """Check how a headline shows in search results"""
+        return self.call("research.headline", input, **options)
+
+    def research_topic(self, input: ResearchTopicInput, **options: Any) -> Any:
+        """Research a topic's keywords, questions and hashtags"""
+        return self.call("research.topic", input, **options)
 
     def review_links_create(self, input: ReviewLinksCreateInput | None = None, **options: Any) -> Any:
         """Create a share link for a post, or for a client's posts awaiting approval"""
@@ -1472,6 +3817,14 @@ class Operations:
     def set_templates_save(self, input: SetTemplatesSaveInput, **options: Any) -> Any:
         """Store or replace the starting content of a channel set"""
         return self.call("setTemplates.save", input, **options)
+
+    def settings_get(self, **options: Any) -> Any:
+        """Get the workspace's scheduling settings"""
+        return self.call("settings.get", None, **options)
+
+    def settings_update(self, input: SettingsUpdateInput | None = None, **options: Any) -> Any:
+        """Change the workspace's scheduling settings"""
+        return self.call("settings.update", input, **options)
 
     def signatures_list(self, **options: Any) -> Any:
         """List signatures"""
@@ -1513,6 +3866,18 @@ class Operations:
         """Create or update a snippet"""
         return self.call("snippets.save", input, **options)
 
+    def stock_attach(self, input: StockAttachInput, **options: Any) -> Any:
+        """Import a stock result into the library"""
+        return self.call("stock.attach", input, **options)
+
+    def stock_search(self, input: StockSearchInput, **options: Any) -> Any:
+        """Search stock media"""
+        return self.call("stock.search", input, **options)
+
+    def stock_sources(self, **options: Any) -> Any:
+        """List stock media sources"""
+        return self.call("stock.sources", None, **options)
+
     def tags_list(self, **options: Any) -> Any:
         """List tags"""
         return self.call("tags.list", None, **options)
@@ -1545,17 +3910,57 @@ class Operations:
         """Change a task, or mark it done"""
         return self.call("tasks.update", input, **options)
 
+    def tasks_waiting(self, **options: Any) -> Any:
+        """What is waiting for the caller"""
+        return self.call("tasks.waiting", None, **options)
+
+    def ugc_find(self, input: UgcFindInput, **options: Any) -> Any:
+        """Find public Instagram posts to reuse"""
+        return self.call("ugc.find", input, **options)
+
+    def ugc_save(self, input: UgcSaveInput, **options: Any) -> Any:
+        """Save a public post's media to the library"""
+        return self.call("ugc.save", input, **options)
+
+    def usage_credits(self, **options: Any) -> Any:
+        """The workspace's X credits balance and what one X post costs"""
+        return self.call("usage.credits", None, **options)
+
     def usage_get(self, **options: Any) -> Any:
         """The workspace's plan and what it has used of each limit"""
         return self.call("usage.get", None, **options)
+
+    def views_list(self, input: ViewsListInput, **options: Any) -> Any:
+        """List saved views"""
+        return self.call("views.list", input, **options)
+
+    def views_remove(self, input: ViewsRemoveInput, **options: Any) -> Any:
+        """Delete a saved view"""
+        return self.call("views.remove", input, **options)
+
+    def views_save(self, input: ViewsSaveInput, **options: Any) -> Any:
+        """Create or update a saved view"""
+        return self.call("views.save", input, **options)
 
     def watermarks_apply(self, input: WatermarksApplyInput, **options: Any) -> Any:
         """Make a watermarked copy of a picture or video"""
         return self.call("watermarks.apply", input, **options)
 
+    def watermarks_assign(self, input: WatermarksAssignInput, **options: Any) -> Any:
+        """Set which watermark a channel stamps automatically"""
+        return self.call("watermarks.assign", input, **options)
+
     def watermarks_list(self, **options: Any) -> Any:
         """List the saved watermarks"""
         return self.call("watermarks.list", None, **options)
+
+    def watermarks_remove(self, input: WatermarksRemoveInput, **options: Any) -> Any:
+        """Delete a watermark"""
+        return self.call("watermarks.remove", input, **options)
+
+    def watermarks_save(self, input: WatermarksSaveInput, **options: Any) -> Any:
+        """Create or update a watermark"""
+        return self.call("watermarks.save", input, **options)
 
     def webhooks_create(self, input: WebhooksCreateInput, **options: Any) -> Any:
         """Add a webhook endpoint"""
@@ -1593,6 +3998,14 @@ class Operations:
         """Change a webhook endpoint"""
         return self.call("webhooks.update", input, **options)
 
+    def workspace_deletion_get(self, **options: Any) -> Any:
+        """Whether the workspace is scheduled for deletion"""
+        return self.call("workspaceDeletion.get", None, **options)
+
+    def x_credits_status(self, **options: Any) -> Any:
+        """X credits: balance, prices and the latest entries"""
+        return self.call("xCredits.status", None, **options)
+
 
 class AsyncOperations:
     """The same methods as coroutines; `AsyncClient` supplies `call`."""
@@ -1600,21 +4013,153 @@ class AsyncOperations:
     async def call(self, operation: str, input: Any = None, **options: Any) -> Any:
         raise NotImplementedError
 
+    async def access_assign(self, input: AccessAssignInput, **options: Any) -> Any:
+        """Give a member a role and the own-posts-only switch"""
+        return await self.call("access.assign", input, **options)
+
+    async def access_for_channel(self, input: AccessForChannelInput, **options: Any) -> Any:
+        """Who can use one channel"""
+        return await self.call("access.forChannel", input, **options)
+
+    async def access_overview(self, **options: Any) -> Any:
+        """Get the workspace's access overlay"""
+        return await self.call("access.overview", None, **options)
+
+    async def access_remove_role(self, input: AccessRemoveRoleInput, **options: Any) -> Any:
+        """Delete a custom role"""
+        return await self.call("access.removeRole", input, **options)
+
+    async def access_save_role(self, input: AccessSaveRoleInput, **options: Any) -> Any:
+        """Create or update a custom role"""
+        return await self.call("access.saveRole", input, **options)
+
+    async def access_set_channel(self, input: AccessSetChannelInput, **options: Any) -> Any:
+        """Set one member's level on one channel"""
+        return await self.call("access.setChannel", input, **options)
+
+    async def advocacy_advocate_add(self, input: AdvocacyAdvocateAddInput, **options: Any) -> Any:
+        """Add advocates by email"""
+        return await self.call("advocacy.advocateAdd", input, **options)
+
+    async def advocacy_advocate_add_member(self, input: AdvocacyAdvocateAddMemberInput, **options: Any) -> Any:
+        """Add a workspace member as an advocate"""
+        return await self.call("advocacy.advocateAddMember", input, **options)
+
+    async def advocacy_advocate_invite(self, input: AdvocacyAdvocateInviteInput, **options: Any) -> Any:
+        """Mail an advocate their link again"""
+        return await self.call("advocacy.advocateInvite", input, **options)
+
+    async def advocacy_advocate_link(self, input: AdvocacyAdvocateLinkInput, **options: Any) -> Any:
+        """Get an advocate's personal link"""
+        return await self.call("advocacy.advocateLink", input, **options)
+
+    async def advocacy_advocate_remove(self, input: AdvocacyAdvocateRemoveInput, **options: Any) -> Any:
+        """Remove an advocate"""
+        return await self.call("advocacy.advocateRemove", input, **options)
+
+    async def advocacy_advocate_report(self, input: AdvocacyAdvocateReportInput, **options: Any) -> Any:
+        """One advocate's advocacy figures"""
+        return await self.call("advocacy.advocateReport", input, **options)
+
+    async def advocacy_advocate_revoke(self, input: AdvocacyAdvocateRevokeInput, **options: Any) -> Any:
+        """Withdraw an advocate's links"""
+        return await self.call("advocacy.advocateRevoke", input, **options)
+
+    async def advocacy_advocate_update(self, input: AdvocacyAdvocateUpdateInput, **options: Any) -> Any:
+        """Change an advocate"""
+        return await self.call("advocacy.advocateUpdate", input, **options)
+
+    async def advocacy_advocates(self, input: AdvocacyAdvocatesInput, **options: Any) -> Any:
+        """List a programme's advocates"""
+        return await self.call("advocacy.advocates", input, **options)
+
+    async def advocacy_feed_run(self, input: AdvocacyFeedRunInput, **options: Any) -> Any:
+        """Read the programme's feed now"""
+        return await self.call("advocacy.feedRun", input, **options)
+
+    async def advocacy_from_post(self, input: AdvocacyFromPostInput, **options: Any) -> Any:
+        """Make a draft story from a post"""
+        return await self.call("advocacy.fromPost", input, **options)
+
     async def advocacy_leaderboard(self, input: AdvocacyLeaderboardInput, **options: Any) -> Any:
         """Advocacy leaderboard: points, shares and clicks per advocate"""
         return await self.call("advocacy.leaderboard", input, **options)
+
+    async def advocacy_program_remove(self, input: AdvocacyProgramRemoveInput, **options: Any) -> Any:
+        """Delete an advocacy programme"""
+        return await self.call("advocacy.programRemove", input, **options)
+
+    async def advocacy_program_save(self, input: AdvocacyProgramSaveInput, **options: Any) -> Any:
+        """Create or update an advocacy programme"""
+        return await self.call("advocacy.programSave", input, **options)
+
+    async def advocacy_programs(self, **options: Any) -> Any:
+        """List advocacy programmes"""
+        return await self.call("advocacy.programs", None, **options)
+
+    async def advocacy_report(self, input: AdvocacyReportInput, **options: Any) -> Any:
+        """Advocacy report of a programme"""
+        return await self.call("advocacy.report", input, **options)
+
+    async def advocacy_report_csv(self, input: AdvocacyReportCsvInput, **options: Any) -> Any:
+        """Advocacy report as CSV"""
+        return await self.call("advocacy.reportCsv", input, **options)
+
+    async def advocacy_schedule(self, input: AdvocacyScheduleInput, **options: Any) -> Any:
+        """Schedule a story to the caller's own channels"""
+        return await self.call("advocacy.schedule", input, **options)
 
     async def advocacy_stories(self, input: AdvocacyStoriesInput, **options: Any) -> Any:
         """List advocacy stories"""
         return await self.call("advocacy.stories", input, **options)
 
+    async def advocacy_story_remove(self, input: AdvocacyStoryRemoveInput, **options: Any) -> Any:
+        """Delete a story"""
+        return await self.call("advocacy.storyRemove", input, **options)
+
     async def advocacy_story_save(self, input: AdvocacyStorySaveInput, **options: Any) -> Any:
         """Create or update an advocacy story (a draft until published)"""
         return await self.call("advocacy.storySave", input, **options)
 
+    async def advocacy_story_status(self, input: AdvocacyStoryStatusInput, **options: Any) -> Any:
+        """Publish, archive or reopen a story"""
+        return await self.call("advocacy.storyStatus", input, **options)
+
+    async def advocacy_suggestion_decide(self, input: AdvocacySuggestionDecideInput, **options: Any) -> Any:
+        """Accept or decline a suggestion"""
+        return await self.call("advocacy.suggestionDecide", input, **options)
+
+    async def advocacy_suggestions(self, input: AdvocacySuggestionsInput, **options: Any) -> Any:
+        """List advocates' story suggestions"""
+        return await self.call("advocacy.suggestions", input, **options)
+
+    async def advocacy_topic_remove(self, input: AdvocacyTopicRemoveInput, **options: Any) -> Any:
+        """Delete a topic"""
+        return await self.call("advocacy.topicRemove", input, **options)
+
+    async def advocacy_topic_save(self, input: AdvocacyTopicSaveInput, **options: Any) -> Any:
+        """Create or rename a topic"""
+        return await self.call("advocacy.topicSave", input, **options)
+
+    async def advocacy_topics(self, input: AdvocacyTopicsInput, **options: Any) -> Any:
+        """List a programme's topics"""
+        return await self.call("advocacy.topics", input, **options)
+
     async def agent_ask(self, input: AgentAskInput, **options: Any) -> Any:
         """Ask Indrava's assistant to draft or plan posts"""
         return await self.call("agent.ask", input, **options)
+
+    async def ai_check(self, input: AiCheckInput, **options: Any) -> Any:
+        """Check a post before it is scheduled"""
+        return await self.call("ai.check", input, **options)
+
+    async def ai_disclosure(self, **options: Any) -> Any:
+        """List where each platform takes an AI-generated declaration"""
+        return await self.call("ai.disclosure", None, **options)
+
+    async def ai_draft(self, input: AiDraftInput, **options: Any) -> Any:
+        """Write a post for each channel, in each channel's voice"""
+        return await self.call("ai.draft", input, **options)
 
     async def ai_generation(self, **options: Any) -> Any:
         """List the image and video generators and the credits left"""
@@ -1624,6 +4169,18 @@ class AsyncOperations:
         """Generate an image into the media library"""
         return await self.call("ai.image", input, **options)
 
+    async def ai_rewrite(self, input: AiRewriteInput, **options: Any) -> Any:
+        """Rewrite a post with a named action"""
+        return await self.call("ai.rewrite", input, **options)
+
+    async def ai_split(self, input: AiSplitInput, **options: Any) -> Any:
+        """Cut a long text into thread parts that fit a channel"""
+        return await self.call("ai.split", input, **options)
+
+    async def ai_status(self, **options: Any) -> Any:
+        """Get whether AI is available and this month's use"""
+        return await self.call("ai.status", None, **options)
+
     async def ai_video_start(self, input: AiVideoStartInput, **options: Any) -> Any:
         """Start generating a video into the media library"""
         return await self.call("ai.videoStart", input, **options)
@@ -1631,6 +4188,18 @@ class AsyncOperations:
     async def ai_video_status(self, input: AiVideoStatusInput, **options: Any) -> Any:
         """Get the state of a video generation"""
         return await self.call("ai.videoStatus", input, **options)
+
+    async def ai_voice_get(self, input: AiVoiceGetInput | None = None, **options: Any) -> Any:
+        """Get the brand voice"""
+        return await self.call("ai.voice.get", input, **options)
+
+    async def ai_voice_regenerate(self, input: AiVoiceRegenerateInput | None = None, **options: Any) -> Any:
+        """Learn the voice again from the best posts and the examples"""
+        return await self.call("ai.voice.regenerate", input, **options)
+
+    async def ai_voice_save(self, input: AiVoiceSaveInput, **options: Any) -> Any:
+        """Set the brand voice"""
+        return await self.call("ai.voice.save", input, **options)
 
     async def ai_tools_alt_text(self, input: AiToolsAltTextInput, **options: Any) -> Any:
         """Write alt text for pictures in the media library"""
@@ -1664,6 +4233,126 @@ class AsyncOperations:
         """Translate a post into one or more languages"""
         return await self.call("aiTools.translate", input, **options)
 
+    async def ai_writing_autofill_get(self, input: AiWritingAutofillGetInput, **options: Any) -> Any:
+        """Get a channel's AI queue filler"""
+        return await self.call("aiWriting.autofill.get", input, **options)
+
+    async def ai_writing_autofill_run(self, input: AiWritingAutofillRunInput, **options: Any) -> Any:
+        """Fill a channel's next empty slot, or its week, now"""
+        return await self.call("aiWriting.autofill.run", input, **options)
+
+    async def ai_writing_autofill_set(self, input: AiWritingAutofillSetInput, **options: Any) -> Any:
+        """Set a channel's AI queue filler"""
+        return await self.call("aiWriting.autofill.set", input, **options)
+
+    async def ai_writing_batch(self, input: AiWritingBatchInput, **options: Any) -> Any:
+        """Write one draft per topic for a channel"""
+        return await self.call("aiWriting.batch", input, **options)
+
+    async def ai_writing_catalogue(self, **options: Any) -> Any:
+        """List the built-in writing styles, prompt categories, prompts and commands"""
+        return await self.call("aiWriting.catalogue", None, **options)
+
+    async def ai_writing_command(self, input: AiWritingCommandInput, **options: Any) -> Any:
+        """Apply a free instruction to a post or a selection"""
+        return await self.call("aiWriting.command", input, **options)
+
+    async def ai_writing_extract_file(self, input: AiWritingExtractFileInput, **options: Any) -> Any:
+        """Read the text of a document, audio or video file"""
+        return await self.call("aiWriting.extract.file", input, **options)
+
+    async def ai_writing_extract_url(self, input: AiWritingExtractUrlInput, **options: Any) -> Any:
+        """Read the text of a web page or YouTube video"""
+        return await self.call("aiWriting.extract.url", input, **options)
+
+    async def ai_writing_hooks_check(self, input: AiWritingHooksCheckInput, **options: Any) -> Any:
+        """Judge a post's opening line"""
+        return await self.call("aiWriting.hooks.check", input, **options)
+
+    async def ai_writing_hooks_run(self, input: AiWritingHooksRunInput, **options: Any) -> Any:
+        """Write thread ideas, opening hooks, a rewritten hook, a story version or endings"""
+        return await self.call("aiWriting.hooks.run", input, **options)
+
+    async def ai_writing_instructions_list(self, **options: Any) -> Any:
+        """List standing instructions"""
+        return await self.call("aiWriting.instructions.list", None, **options)
+
+    async def ai_writing_instructions_set(self, input: AiWritingInstructionsSetInput, **options: Any) -> Any:
+        """Set a standing instruction for a command"""
+        return await self.call("aiWriting.instructions.set", input, **options)
+
+    async def ai_writing_own_key_get(self, **options: Any) -> Any:
+        """Get the workspace's own AI model"""
+        return await self.call("aiWriting.ownKey.get", None, **options)
+
+    async def ai_writing_own_key_remove(self, **options: Any) -> Any:
+        """Stop using the workspace's own AI model"""
+        return await self.call("aiWriting.ownKey.remove", None, **options)
+
+    async def ai_writing_own_key_save(self, input: AiWritingOwnKeySaveInput, **options: Any) -> Any:
+        """Use the workspace's own AI model"""
+        return await self.call("aiWriting.ownKey.save", input, **options)
+
+    async def ai_writing_predict(self, input: AiWritingPredictInput, **options: Any) -> Any:
+        """Predict a draft's engagement on a channel"""
+        return await self.call("aiWriting.predict", input, **options)
+
+    async def ai_writing_prompts_list(self, **options: Any) -> Any:
+        """List saved prompts"""
+        return await self.call("aiWriting.prompts.list", None, **options)
+
+    async def ai_writing_prompts_remove(self, input: AiWritingPromptsRemoveInput, **options: Any) -> Any:
+        """Delete a saved prompt"""
+        return await self.call("aiWriting.prompts.remove", input, **options)
+
+    async def ai_writing_prompts_save(self, input: AiWritingPromptsSaveInput, **options: Any) -> Any:
+        """Save a prompt"""
+        return await self.call("aiWriting.prompts.save", input, **options)
+
+    async def ai_writing_save_drafts(self, input: AiWritingSaveDraftsInput, **options: Any) -> Any:
+        """Save generated texts as drafts"""
+        return await self.call("aiWriting.saveDrafts", input, **options)
+
+    async def ai_writing_spintax(self, input: AiWritingSpintaxInput, **options: Any) -> Any:
+        """Rewrite a post as spintax"""
+        return await self.call("aiWriting.spintax", input, **options)
+
+    async def ai_writing_strategy_drafts(self, input: AiWritingStrategyDraftsInput, **options: Any) -> Any:
+        """Write a first batch of drafts: one per category per channel"""
+        return await self.call("aiWriting.strategy.drafts", input, **options)
+
+    async def ai_writing_strategy_propose(self, input: AiWritingStrategyProposeInput | None = None, **options: Any) -> Any:
+        """Propose platforms, content categories and a weekly schedule"""
+        return await self.call("aiWriting.strategy.propose", input, **options)
+
+    async def ai_writing_translate(self, input: AiWritingTranslateInput, **options: Any) -> Any:
+        """Translate a post into several languages"""
+        return await self.call("aiWriting.translate", input, **options)
+
+    async def ai_writing_versions(self, input: AiWritingVersionsInput, **options: Any) -> Any:
+        """Write 3 to 5 scored versions of a post per channel"""
+        return await self.call("aiWriting.versions", input, **options)
+
+    async def ai_writing_voice_learning_feedback(self, input: AiWritingVoiceLearningFeedbackInput, **options: Any) -> Any:
+        """Record an edit to, or rejection of, an AI text"""
+        return await self.call("aiWriting.voiceLearning.feedback", input, **options)
+
+    async def ai_writing_voice_learning_from_posts(self, input: AiWritingVoiceLearningFromPostsInput | None = None, **options: Any) -> Any:
+        """Queue learning the voice from past posts"""
+        return await self.call("aiWriting.voiceLearning.fromPosts", input, **options)
+
+    async def ai_writing_voice_learning_from_posts_now(self, input: AiWritingVoiceLearningFromPostsNowInput | None = None, **options: Any) -> Any:
+        """Learn the voice from past posts now"""
+        return await self.call("aiWriting.voiceLearning.fromPostsNow", input, **options)
+
+    async def ai_writing_voice_learning_from_website(self, input: AiWritingVoiceLearningFromWebsiteInput, **options: Any) -> Any:
+        """Learn voice, audience and products from a web page"""
+        return await self.call("aiWriting.voiceLearning.fromWebsite", input, **options)
+
+    async def analytics_all_posts(self, input: AnalyticsAllPostsInput, **options: Any) -> Any:
+        """Every post of a period, made in Indrava or found on the platform"""
+        return await self.call("analytics.allPosts", input, **options)
+
     async def analytics_audience(self, input: AnalyticsAudienceInput, **options: Any) -> Any:
         """A channel's audience by age, gender, country, city and language"""
         return await self.call("analytics.audience", input, **options)
@@ -1696,9 +4385,29 @@ class AsyncOperations:
         """Totals for a period, with change against the period before"""
         return await self.call("analytics.overview", input, **options)
 
+    async def analytics_platforms(self, **options: Any) -> Any:
+        """List the platforms that report numbers"""
+        return await self.call("analytics.platforms", None, **options)
+
+    async def analytics_post_totals(self, **options: Any) -> Any:
+        """Latest totals of each post published in the last 90 days"""
+        return await self.call("analytics.postTotals", None, **options)
+
+    async def analytics_posts_latest(self, input: AnalyticsPostsLatestInput, **options: Any) -> Any:
+        """The latest numbers of many posts, per channel"""
+        return await self.call("analytics.postsLatest", input, **options)
+
+    async def analytics_report(self, input: AnalyticsReportInput, **options: Any) -> Any:
+        """Everything a client report needs for one period"""
+        return await self.call("analytics.report", input, **options)
+
     async def analytics_sync_external(self, **options: Any) -> Any:
         """Read posts made outside Indrava and the audience split now"""
         return await self.call("analytics.syncExternal", None, **options)
+
+    async def analytics_sync_status(self, **options: Any) -> Any:
+        """When the numbers were last read and when the next reads run"""
+        return await self.call("analytics.syncStatus", None, **options)
 
     async def analytics_tags(self, input: AnalyticsTagsInput, **options: Any) -> Any:
         """Performance per tag in a period"""
@@ -1707,6 +4416,42 @@ class AsyncOperations:
     async def analytics_top_posts(self, input: AnalyticsTopPostsInput, **options: Any) -> Any:
         """The best-performing posts of a period"""
         return await self.call("analytics.topPosts", input, **options)
+
+    async def analytics_prefs_add_annotation(self, input: AnalyticsPrefsAddAnnotationInput, **options: Any) -> Any:
+        """Add a note to the charts on one day"""
+        return await self.call("analyticsPrefs.addAnnotation", input, **options)
+
+    async def analytics_prefs_annotations(self, input: AnalyticsPrefsAnnotationsInput, **options: Any) -> Any:
+        """Chart notes of a period"""
+        return await self.call("analyticsPrefs.annotations", input, **options)
+
+    async def analytics_prefs_goals(self, **options: Any) -> Any:
+        """List the workspace's metric goals"""
+        return await self.call("analyticsPrefs.goals", None, **options)
+
+    async def analytics_prefs_metric_set(self, **options: Any) -> Any:
+        """The analytics tiles and columns the caller chose"""
+        return await self.call("analyticsPrefs.metricSet", None, **options)
+
+    async def analytics_prefs_refresh_takeaway(self, input: AnalyticsPrefsRefreshTakeawayInput, **options: Any) -> Any:
+        """Score one channel's week again now"""
+        return await self.call("analyticsPrefs.refreshTakeaway", input, **options)
+
+    async def analytics_prefs_remove_annotation(self, input: AnalyticsPrefsRemoveAnnotationInput, **options: Any) -> Any:
+        """Delete a chart note"""
+        return await self.call("analyticsPrefs.removeAnnotation", input, **options)
+
+    async def analytics_prefs_remove_goal(self, input: AnalyticsPrefsRemoveGoalInput, **options: Any) -> Any:
+        """Remove the goal of one metric"""
+        return await self.call("analyticsPrefs.removeGoal", input, **options)
+
+    async def analytics_prefs_save_metric_set(self, input: AnalyticsPrefsSaveMetricSetInput, **options: Any) -> Any:
+        """Choose the analytics tiles and columns to show"""
+        return await self.call("analyticsPrefs.saveMetricSet", input, **options)
+
+    async def analytics_prefs_set_goal(self, input: AnalyticsPrefsSetGoalInput, **options: Any) -> Any:
+        """Set the goal of one metric"""
+        return await self.call("analyticsPrefs.setGoal", input, **options)
 
     async def analytics_prefs_takeaways(self, **options: Any) -> Any:
         """The weekly score and suggestions of each channel"""
@@ -1724,9 +4469,21 @@ class AsyncOperations:
         """List approval requests (pending ones unless `status` says otherwise)"""
         return await self.call("approvals.list", input, **options)
 
+    async def approvals_record_elsewhere(self, input: ApprovalsRecordElsewhereInput, **options: Any) -> Any:
+        """Record an approval given outside Indrava"""
+        return await self.call("approvals.recordElsewhere", input, **options)
+
     async def approvals_request_many(self, input: ApprovalsRequestManyInput, **options: Any) -> Any:
         """Submit up to 100 drafts for approval in one call"""
         return await self.call("approvals.requestMany", input, **options)
+
+    async def approvals_settings_get(self, input: ApprovalsSettingsGetInput | None = None, **options: Any) -> Any:
+        """Get the approval workflow of the workspace or one client"""
+        return await self.call("approvals.settings.get", input, **options)
+
+    async def approvals_settings_set(self, input: ApprovalsSettingsSetInput, **options: Any) -> Any:
+        """Set the approval workflow of the workspace or one client"""
+        return await self.call("approvals.settings.set", input, **options)
 
     async def approvals_submit(self, input: ApprovalsSubmitInput, **options: Any) -> Any:
         """Submit a draft: for approval, or straight to the calendar when none is needed"""
@@ -1736,9 +4493,41 @@ class AsyncOperations:
         """Take a post back from approval: it becomes a draft again"""
         return await self.call("approvals.withdraw", input, **options)
 
+    async def approvals_workflows_list(self, **options: Any) -> Any:
+        """List named approval workflows"""
+        return await self.call("approvals.workflows.list", None, **options)
+
+    async def approvals_workflows_remove(self, input: ApprovalsWorkflowsRemoveInput, **options: Any) -> Any:
+        """Delete a named approval workflow"""
+        return await self.call("approvals.workflows.remove", input, **options)
+
+    async def approvals_workflows_save(self, input: ApprovalsWorkflowsSaveInput, **options: Any) -> Any:
+        """Create or replace a named approval workflow"""
+        return await self.call("approvals.workflows.save", input, **options)
+
+    async def audit_actions(self, **options: Any) -> Any:
+        """List the actions the audit trail records"""
+        return await self.call("audit.actions", None, **options)
+
+    async def audit_list(self, input: AuditListInput | None = None, **options: Any) -> Any:
+        """List the workspace's audit trail"""
+        return await self.call("audit.list", input, **options)
+
+    async def automations_comment_providers(self, **options: Any) -> Any:
+        """Platforms comment rules work on"""
+        return await self.call("automations.commentProviders", None, **options)
+
     async def automations_contacts(self, input: AutomationsContactsInput | None = None, **options: Any) -> Any:
         """People who gave an address in an automation flow"""
         return await self.call("automations.contacts", input, **options)
+
+    async def automations_contacts_csv(self, input: AutomationsContactsCsvInput | None = None, **options: Any) -> Any:
+        """Flow contacts as CSV"""
+        return await self.call("automations.contactsCsv", input, **options)
+
+    async def automations_defaults(self, **options: Any) -> Any:
+        """Rules each channel's new posts join by default"""
+        return await self.call("automations.defaults", None, **options)
 
     async def automations_delete_published(self, input: AutomationsDeletePublishedInput, **options: Any) -> Any:
         """Delete a published post at the platform (the post stays in Indrava)"""
@@ -1752,9 +4541,17 @@ class AsyncOperations:
         """Quotes, reposts and plugs still to go out in a time range"""
         return await self.call("automations.followUps", input, **options)
 
+    async def automations_for_post(self, input: AutomationsForPostInput, **options: Any) -> Any:
+        """The rules a post can be picked for"""
+        return await self.call("automations.forPost", input, **options)
+
     async def automations_history(self, input: AutomationsHistoryInput | None = None, **options: Any) -> Any:
         """Automation run history across rules, filtered by rule, status and dates"""
         return await self.call("automations.history", input, **options)
+
+    async def automations_jobs_for_post(self, input: AutomationsJobsForPostInput, **options: Any) -> Any:
+        """A post's timed automation jobs"""
+        return await self.call("automations.jobsForPost", input, **options)
 
     async def automations_list(self, **options: Any) -> Any:
         """List automation rules"""
@@ -1764,13 +4561,29 @@ class AsyncOperations:
         """Per rule: triggered, sent, answered, failed, link clicks and each flow step"""
         return await self.call("automations.numbers", None, **options)
 
+    async def automations_pick(self, input: AutomationsPickInput, **options: Any) -> Any:
+        """Pick a post for a rule, or take it out"""
+        return await self.call("automations.pick", input, **options)
+
     async def automations_post_ranking(self, input: AutomationsPostRankingInput | None = None, **options: Any) -> Any:
         """Posts ranked by how many automation runs they brought"""
         return await self.call("automations.postRanking", input, **options)
 
+    async def automations_recap(self, input: AutomationsRecapInput, **options: Any) -> Any:
+        """A direct-message campaign's recap"""
+        return await self.call("automations.recap", input, **options)
+
     async def automations_remove(self, input: AutomationsRemoveInput, **options: Any) -> Any:
         """Delete an automation rule and its run history"""
         return await self.call("automations.remove", input, **options)
+
+    async def automations_reorder(self, input: AutomationsReorderInput, **options: Any) -> Any:
+        """Set the order rules see a message in"""
+        return await self.call("automations.reorder", input, **options)
+
+    async def automations_repost_providers(self, **options: Any) -> Any:
+        """Platforms a repost action works on"""
+        return await self.call("automations.repostProviders", None, **options)
 
     async def automations_runs(self, input: AutomationsRunsInput, **options: Any) -> Any:
         """A rule's 50 newest runs: what it did, or why it could not"""
@@ -1780,13 +4593,177 @@ class AsyncOperations:
         """Create an automation rule, or with `id` change one"""
         return await self.call("automations.save", input, **options)
 
+    async def automations_save_rule(self, input: AutomationsSaveRuleInput, **options: Any) -> Any:
+        """Create a rule-builder rule, or with `id` change one"""
+        return await self.call("automations.saveRule", input, **options)
+
+    async def automations_set_defaults(self, input: AutomationsSetDefaultsInput, **options: Any) -> Any:
+        """Set the rules a channel's new posts join"""
+        return await self.call("automations.setDefaults", input, **options)
+
+    async def automations_templates(self, **options: Any) -> Any:
+        """Ready-made rule structures"""
+        return await self.call("automations.templates", None, **options)
+
+    async def automations_test(self, input: AutomationsTestInput, **options: Any) -> Any:
+        """Try a comment rule without saving it"""
+        return await self.call("automations.test", input, **options)
+
+    async def automations_usage(self, **options: Any) -> Any:
+        """Automatic answers used this month"""
+        return await self.call("automations.usage", None, **options)
+
+    async def billing_invoices(self, **options: Any) -> Any:
+        """List the workspace's invoices"""
+        return await self.call("billing.invoices", None, **options)
+
+    async def billing_preview(self, input: BillingPreviewInput, **options: Any) -> Any:
+        """Preview the next invoice after a plan change"""
+        return await self.call("billing.preview", input, **options)
+
+    async def billing_retention(self, **options: Any) -> Any:
+        """The discount offered in place of cancelling"""
+        return await self.call("billing.retention", None, **options)
+
+    async def billing_status(self, **options: Any) -> Any:
+        """The workspace's plan, usage of each limit and the plans on offer"""
+        return await self.call("billing.status", None, **options)
+
+    async def bio_clone(self, input: BioCloneInput, **options: Any) -> Any:
+        """Copy a page under a new address"""
+        return await self.call("bio.clone", input, **options)
+
+    async def bio_import_linktree(self, input: BioImportLinktreeInput, **options: Any) -> Any:
+        """Read a public Linktree page into a draft"""
+        return await self.call("bio.importLinktree", input, **options)
+
+    async def bio_import_posts(self, input: BioImportPostsInput, **options: Any) -> Any:
+        """Add a channel's last 50 posts to the grid"""
+        return await self.call("bio.importPosts", input, **options)
+
     async def bio_list(self, **options: Any) -> Any:
         """List link-in-bio pages with their public addresses"""
         return await self.call("bio.list", None, **options)
 
+    async def bio_post_links(self, input: BioPostLinksInput, **options: Any) -> Any:
+        """A post's links in the page grid"""
+        return await self.call("bio.postLinks", input, **options)
+
+    async def bio_preview(self, input: BioPreviewInput, **options: Any) -> Any:
+        """Render an unsaved page as HTML"""
+        return await self.call("bio.preview", input, **options)
+
+    async def bio_remove(self, input: BioRemoveInput, **options: Any) -> Any:
+        """Delete a link-in-bio page"""
+        return await self.call("bio.remove", input, **options)
+
+    async def bio_remove_signup(self, input: BioRemoveSignupInput, **options: Any) -> Any:
+        """Delete one sign-up"""
+        return await self.call("bio.removeSignup", input, **options)
+
+    async def bio_save(self, input: BioSaveInput, **options: Any) -> Any:
+        """Create or replace a link-in-bio page"""
+        return await self.call("bio.save", input, **options)
+
+    async def bio_set_post_links(self, input: BioSetPostLinksInput, **options: Any) -> Any:
+        """Put a post in the page grid with its links"""
+        return await self.call("bio.setPostLinks", input, **options)
+
+    async def bio_signups(self, input: BioSignupsInput, **options: Any) -> Any:
+        """List the addresses left in a page's sign-up form"""
+        return await self.call("bio.signups", input, **options)
+
+    async def bio_signups_csv(self, input: BioSignupsCsvInput, **options: Any) -> Any:
+        """A page's sign-ups as CSV"""
+        return await self.call("bio.signupsCsv", input, **options)
+
     async def bio_stats(self, input: BioStatsInput, **options: Any) -> Any:
         """Views, clicks and click-through of a bio page"""
         return await self.call("bio.stats", input, **options)
+
+    async def bio_stats_csv(self, input: BioStatsCsvInput, **options: Any) -> Any:
+        """A page's numbers as CSV"""
+        return await self.call("bio.statsCsv", input, **options)
+
+    async def board_assign(self, input: BoardAssignInput, **options: Any) -> Any:
+        """Assign posts to a member"""
+        return await self.call("board.assign", input, **options)
+
+    async def board_assignments(self, input: BoardAssignmentsInput, **options: Any) -> Any:
+        """Stage and assignee of posts"""
+        return await self.call("board.assignments", input, **options)
+
+    async def board_free_slots(self, input: BoardFreeSlotsInput, **options: Any) -> Any:
+        """Next free posting times of a channel"""
+        return await self.call("board.freeSlots", input, **options)
+
+    async def board_grid(self, input: BoardGridInput, **options: Any) -> Any:
+        """A channel's feed grid"""
+        return await self.call("board.grid", input, **options)
+
+    async def board_set_stage(self, input: BoardSetStageInput, **options: Any) -> Any:
+        """Move posts to a stage"""
+        return await self.call("board.setStage", input, **options)
+
+    async def board_stage_remove(self, input: BoardStageRemoveInput, **options: Any) -> Any:
+        """Delete a board stage"""
+        return await self.call("board.stageRemove", input, **options)
+
+    async def board_stage_reorder(self, input: BoardStageReorderInput, **options: Any) -> Any:
+        """Reorder the board's stages"""
+        return await self.call("board.stageReorder", input, **options)
+
+    async def board_stage_save(self, input: BoardStageSaveInput, **options: Any) -> Any:
+        """Create or rename a board stage"""
+        return await self.call("board.stageSave", input, **options)
+
+    async def board_stages(self, **options: Any) -> Any:
+        """List the board's stages"""
+        return await self.call("board.stages", None, **options)
+
+    async def brand_kit_get(self, input: BrandKitGetInput | None = None, **options: Any) -> Any:
+        """The brand kit templates are filled with"""
+        return await self.call("brandKit.get", input, **options)
+
+    async def brand_kit_reset(self, input: BrandKitResetInput | None = None, **options: Any) -> Any:
+        """Reset the brand kit"""
+        return await self.call("brandKit.reset", input, **options)
+
+    async def brand_kit_save(self, input: BrandKitSaveInput, **options: Any) -> Any:
+        """Save the brand kit"""
+        return await self.call("brandKit.save", input, **options)
+
+    async def branding_clear(self, input: BrandingClearInput | None = None, **options: Any) -> Any:
+        """Clear the white-label brand"""
+        return await self.call("branding.clear", input, **options)
+
+    async def branding_get(self, **options: Any) -> Any:
+        """The brand the app shows the caller"""
+        return await self.call("branding.get", None, **options)
+
+    async def branding_save(self, input: BrandingSaveInput, **options: Any) -> Any:
+        """Save the white-label brand"""
+        return await self.call("branding.save", input, **options)
+
+    async def branding_settings(self, input: BrandingSettingsInput | None = None, **options: Any) -> Any:
+        """The stored white-label brand"""
+        return await self.call("branding.settings", input, **options)
+
+    async def broadcasts_campaigns_history(self, input: BroadcastsCampaignsHistoryInput, **options: Any) -> Any:
+        """What went out under a broadcast campaign, per partner"""
+        return await self.call("broadcasts.campaigns.history", input, **options)
+
+    async def broadcasts_campaigns_list(self, **options: Any) -> Any:
+        """List broadcast campaigns"""
+        return await self.call("broadcasts.campaigns.list", None, **options)
+
+    async def broadcasts_campaigns_remove(self, input: BroadcastsCampaignsRemoveInput, **options: Any) -> Any:
+        """Delete a broadcast campaign"""
+        return await self.call("broadcasts.campaigns.remove", input, **options)
+
+    async def broadcasts_campaigns_save(self, input: BroadcastsCampaignsSaveInput, **options: Any) -> Any:
+        """Create a broadcast campaign, or change one with `id`"""
+        return await self.call("broadcasts.campaigns.save", input, **options)
 
     async def broadcasts_export(self, **options: Any) -> Any:
         """Export broadcast groups and saved messages"""
@@ -1803,6 +4780,10 @@ class AsyncOperations:
     async def broadcasts_groups_members(self, input: BroadcastsGroupsMembersInput, **options: Any) -> Any:
         """Set a group's partners"""
         return await self.call("broadcasts.groups.members", input, **options)
+
+    async def broadcasts_groups_patch(self, input: BroadcastsGroupsPatchInput, **options: Any) -> Any:
+        """Change some fields of a broadcast group"""
+        return await self.call("broadcasts.groups.patch", input, **options)
 
     async def broadcasts_groups_remove(self, input: BroadcastsGroupsRemoveInput, **options: Any) -> Any:
         """Delete a broadcast group"""
@@ -1840,6 +4821,14 @@ class AsyncOperations:
         """List a saved message's versions"""
         return await self.call("broadcasts.messages.versions", input, **options)
 
+    async def broadcasts_partners_bulk(self, input: BroadcastsPartnersBulkInput, **options: Any) -> Any:
+        """Change the same fields on many broadcast partners"""
+        return await self.call("broadcasts.partners.bulk", input, **options)
+
+    async def broadcasts_partners_check(self, input: BroadcastsPartnersCheckInput | None = None, **options: Any) -> Any:
+        """Check partner webhooks without posting"""
+        return await self.call("broadcasts.partners.check", input, **options)
+
     async def broadcasts_partners_export(self, input: BroadcastsPartnersExportInput | None = None, **options: Any) -> Any:
         """Export broadcast partners"""
         return await self.call("broadcasts.partners.export", input, **options)
@@ -1851,6 +4840,10 @@ class AsyncOperations:
     async def broadcasts_partners_list(self, **options: Any) -> Any:
         """List broadcast partners"""
         return await self.call("broadcasts.partners.list", None, **options)
+
+    async def broadcasts_partners_patch(self, input: BroadcastsPartnersPatchInput, **options: Any) -> Any:
+        """Change some fields of a broadcast partner"""
+        return await self.call("broadcasts.partners.patch", input, **options)
 
     async def broadcasts_partners_remove(self, input: BroadcastsPartnersRemoveInput, **options: Any) -> Any:
         """Delete a broadcast partner"""
@@ -1879,6 +4872,10 @@ class AsyncOperations:
     async def broadcasts_preview(self, input: BroadcastsPreviewInput, **options: Any) -> Any:
         """Preview a broadcast for one partner"""
         return await self.call("broadcasts.preview", input, **options)
+
+    async def broadcasts_send_test(self, input: BroadcastsSendTestInput, **options: Any) -> Any:
+        """Send a group's broadcast to its test webhook"""
+        return await self.call("broadcasts.sendTest", input, **options)
 
     async def broadcasts_sends_list(self, input: BroadcastsSendsListInput | None = None, **options: Any) -> Any:
         """List what each partner received"""
@@ -1912,6 +4909,10 @@ class AsyncOperations:
         """Change an extra broadcast webhook"""
         return await self.call("broadcasts.webhooks.update", input, **options)
 
+    async def bulk_create_row(self, input: BulkCreateRowInput, **options: Any) -> Any:
+        """Import one row"""
+        return await self.call("bulk.createRow", input, **options)
+
     async def bulk_export(self, input: BulkExportInput | None = None, **options: Any) -> Any:
         """Export the plan as a CSV"""
         return await self.call("bulk.export", input, **options)
@@ -1920,9 +4921,73 @@ class AsyncOperations:
         """Import many posts from a CSV or a list of rows"""
         return await self.call("bulk.import", input, **options)
 
+    async def bulk_links(self, input: BulkLinksInput, **options: Any) -> Any:
+        """Read the title and description of many addresses"""
+        return await self.call("bulk.links", input, **options)
+
+    async def bulk_pinterest(self, input: BulkPinterestInput, **options: Any) -> Any:
+        """Send one pin to many boards"""
+        return await self.call("bulk.pinterest", input, **options)
+
     async def bulk_template(self, input: BulkTemplateInput | None = None, **options: Any) -> Any:
         """Download the CSV template for bulk import"""
         return await self.call("bulk.template", input, **options)
+
+    async def bulk_validate(self, input: BulkValidateInput | None = None, **options: Any) -> Any:
+        """Check import rows without creating anything"""
+        return await self.call("bulk.validate", input, **options)
+
+    async def campaigns_attach(self, input: CampaignsAttachInput, **options: Any) -> Any:
+        """Add posts to a campaign"""
+        return await self.call("campaigns.attach", input, **options)
+
+    async def campaigns_detach(self, input: CampaignsDetachInput, **options: Any) -> Any:
+        """Take posts out of a campaign"""
+        return await self.call("campaigns.detach", input, **options)
+
+    async def campaigns_for_posts(self, input: CampaignsForPostsInput, **options: Any) -> Any:
+        """Campaigns of some posts"""
+        return await self.call("campaigns.forPosts", input, **options)
+
+    async def campaigns_get(self, input: CampaignsGetInput, **options: Any) -> Any:
+        """Get a campaign with its numbers"""
+        return await self.call("campaigns.get", input, **options)
+
+    async def campaigns_insights(self, input: CampaignsInsightsInput, **options: Any) -> Any:
+        """Write a campaign's summary with AI"""
+        return await self.call("campaigns.insights", input, **options)
+
+    async def campaigns_list(self, **options: Any) -> Any:
+        """List campaigns"""
+        return await self.call("campaigns.list", None, **options)
+
+    async def campaigns_remove(self, input: CampaignsRemoveInput, **options: Any) -> Any:
+        """Delete a campaign"""
+        return await self.call("campaigns.remove", input, **options)
+
+    async def campaigns_save(self, input: CampaignsSaveInput, **options: Any) -> Any:
+        """Create or update a campaign"""
+        return await self.call("campaigns.save", input, **options)
+
+    async def campaigns_share(self, input: CampaignsShareInput, **options: Any) -> Any:
+        """Make a public link to a campaign"""
+        return await self.call("campaigns.share", input, **options)
+
+    async def campaigns_unshare(self, input: CampaignsUnshareInput, **options: Any) -> Any:
+        """Withdraw a campaign's public link"""
+        return await self.call("campaigns.unshare", input, **options)
+
+    async def channel_move_move(self, input: ChannelMoveMoveInput, **options: Any) -> Any:
+        """Move channels, with their logins and history, to another workspace you manage"""
+        return await self.call("channelMove.move", input, **options)
+
+    async def channel_move_options(self, input: ChannelMoveOptionsInput, **options: Any) -> Any:
+        """The workspaces these channels can move to, and the channels that go with them"""
+        return await self.call("channelMove.options", input, **options)
+
+    async def channel_move_workspace(self, input: ChannelMoveWorkspaceInput, **options: Any) -> Any:
+        """Create a workspace you administer, to move channels into"""
+        return await self.call("channelMove.workspace", input, **options)
 
     async def channel_sets_list(self, **options: Any) -> Any:
         """List channel sets"""
@@ -1949,8 +5014,12 @@ class AsyncOperations:
         return await self.call("channels.enable", input, **options)
 
     async def channels_field_options(self, input: ChannelsFieldOptionsInput, **options: Any) -> Any:
-        """List the choices of a live settings field"""
+        """List the choices of the live settings fields"""
         return await self.call("channels.fieldOptions", input, **options)
+
+    async def channels_field_options_query(self, input: ChannelsFieldOptionsQueryInput, **options: Any) -> Any:
+        """List the choices of a live settings field, the form's values in the body"""
+        return await self.call("channels.fieldOptionsQuery", input, **options)
 
     async def channels_get(self, input: ChannelsGetInput, **options: Any) -> Any:
         """Get one channel with its platform's rules"""
@@ -1973,20 +5042,44 @@ class AsyncOperations:
         return await self.call("channels.remove", input, **options)
 
     async def channels_rename(self, input: ChannelsRenameInput, **options: Any) -> Any:
-        """Give a channel a display name of your own"""
+        """Rename a channel or set the post settings its posts start with"""
         return await self.call("channels.rename", input, **options)
 
     async def channels_set_preferences(self, input: ChannelsSetPreferencesInput, **options: Any) -> Any:
         """Save a channel's own preferences"""
         return await self.call("channels.setPreferences", input, **options)
 
+    async def channels_set_private(self, input: ChannelsSetPrivateInput, **options: Any) -> Any:
+        """Make a channel private to the caller, or release it"""
+        return await self.call("channels.setPrivate", input, **options)
+
     async def channels_update_credentials(self, input: ChannelsUpdateCredentialsInput, **options: Any) -> Any:
         """Replace the credentials of a channel that connects with fields"""
         return await self.call("channels.updateCredentials", input, **options)
 
+    async def clients_assign(self, input: ClientsAssignInput, **options: Any) -> Any:
+        """Move channels and posts to a client, or to none with `clientId: null`"""
+        return await self.call("clients.assign", input, **options)
+
     async def clients_list(self, **options: Any) -> Any:
         """List clients"""
         return await self.call("clients.list", None, **options)
+
+    async def clients_members_list(self, **options: Any) -> Any:
+        """List members limited to some clients"""
+        return await self.call("clients.members.list", None, **options)
+
+    async def clients_members_set(self, input: ClientsMembersSetInput, **options: Any) -> Any:
+        """Limit a member to some clients"""
+        return await self.call("clients.members.set", input, **options)
+
+    async def clients_remove(self, input: ClientsRemoveInput, **options: Any) -> Any:
+        """Delete a client; its channels and posts stay, without a client"""
+        return await self.call("clients.remove", input, **options)
+
+    async def clients_save(self, input: ClientsSaveInput, **options: Any) -> Any:
+        """Create a client, or rename one with `id`"""
+        return await self.call("clients.save", input, **options)
 
     async def comments_add(self, input: CommentsAddInput, **options: Any) -> Any:
         """Comment on a post, or on a passage of it, or suggest an edit"""
@@ -2020,17 +5113,89 @@ class AsyncOperations:
         """Follow a public account as a competitor"""
         return await self.call("competitors.add", input, **options)
 
+    async def competitors_detail(self, input: CompetitorsDetailInput, **options: Any) -> Any:
+        """One competitor in detail"""
+        return await self.call("competitors.detail", input, **options)
+
     async def competitors_list(self, **options: Any) -> Any:
         """List the followed competitors with their numbers"""
         return await self.call("competitors.list", None, **options)
+
+    async def competitors_networks(self, **options: Any) -> Any:
+        """List networks whose accounts can be followed"""
+        return await self.call("competitors.networks", None, **options)
+
+    async def competitors_refresh(self, input: CompetitorsRefreshInput, **options: Any) -> Any:
+        """Read a competitor's numbers now"""
+        return await self.call("competitors.refresh", input, **options)
+
+    async def competitors_remove(self, input: CompetitorsRemoveInput, **options: Any) -> Any:
+        """Stop following a competitor"""
+        return await self.call("competitors.remove", input, **options)
+
+    async def competitors_star(self, input: CompetitorsStarInput, **options: Any) -> Any:
+        """Star or unstar a competitor"""
+        return await self.call("competitors.star", input, **options)
+
+    async def compose_link_card(self, input: ComposeLinkCardInput, **options: Any) -> Any:
+        """Get a public page's link card"""
+        return await self.call("compose.linkCard", input, **options)
+
+    async def compose_media_problems(self, input: ComposeMediaProblemsInput, **options: Any) -> Any:
+        """Check attached media against each channel"""
+        return await self.call("compose.mediaProblems", input, **options)
+
+    async def compose_stagger(self, input: ComposeStaggerInput, **options: Any) -> Any:
+        """Spread a scheduled post over its channels"""
+        return await self.call("compose.stagger", input, **options)
+
+    async def compose_prefs_channel_defaults(self, **options: Any) -> Any:
+        """List each channel's default post settings"""
+        return await self.call("composePrefs.channelDefaults", None, **options)
+
+    async def compose_prefs_finishers(self, **options: Any) -> Any:
+        """List saved closing posts"""
+        return await self.call("composePrefs.finishers", None, **options)
+
+    async def compose_prefs_get(self, **options: Any) -> Any:
+        """Get the caller's composer preferences"""
+        return await self.call("composePrefs.get", None, **options)
+
+    async def compose_prefs_remove_finisher(self, input: ComposePrefsRemoveFinisherInput, **options: Any) -> Any:
+        """Delete a closing post"""
+        return await self.call("composePrefs.removeFinisher", input, **options)
+
+    async def compose_prefs_save_channel_default(self, input: ComposePrefsSaveChannelDefaultInput, **options: Any) -> Any:
+        """Replace a channel's default post settings"""
+        return await self.call("composePrefs.saveChannelDefault", input, **options)
+
+    async def compose_prefs_save_finisher(self, input: ComposePrefsSaveFinisherInput, **options: Any) -> Any:
+        """Create or update a closing post"""
+        return await self.call("composePrefs.saveFinisher", input, **options)
+
+    async def compose_prefs_set(self, input: ComposePrefsSetInput | None = None, **options: Any) -> Any:
+        """Change the caller's composer preferences"""
+        return await self.call("composePrefs.set", input, **options)
+
+    async def compose_prefs_set_undo(self, input: ComposePrefsSetUndoInput, **options: Any) -> Any:
+        """Set how long publish-now waits so it can be undone"""
+        return await self.call("composePrefs.setUndo", input, **options)
+
+    async def connections_client(self, input: ConnectionsClientInput, **options: Any) -> Any:
+        """The workspace's own app for a platform"""
+        return await self.call("connections.client", input, **options)
 
     async def connections_complete(self, input: ConnectionsCompleteInput, **options: Any) -> Any:
         """Finish an OAuth connection after the sign-in"""
         return await self.call("connections.complete", input, **options)
 
-    async def connections_invite_link_create(self, input: ConnectionsInviteLinkCreateInput, **options: Any) -> Any:
-        """Create a one-hour link that lets someone without an account connect a channel"""
+    async def connections_invite_link_create(self, input: ConnectionsInviteLinkCreateInput | None = None, **options: Any) -> Any:
+        """Create a link that lets someone without an account connect a channel"""
         return await self.call("connections.inviteLink.create", input, **options)
+
+    async def connections_invite_link_get(self, input: ConnectionsInviteLinkGetInput, **options: Any) -> Any:
+        """Whether a connect link was used, and the channels it connected"""
+        return await self.call("connections.inviteLink.get", input, **options)
 
     async def connections_invite_link_list(self, **options: Any) -> Any:
         """List the connect links that still work"""
@@ -2044,6 +5209,10 @@ class AsyncOperations:
         """Get a hosted link that signs a channel in again"""
         return await self.call("connections.reconnect", input, **options)
 
+    async def connections_set_client(self, input: ConnectionsSetClientInput, **options: Any) -> Any:
+        """Use the workspace's own app for a platform"""
+        return await self.call("connections.setClient", input, **options)
+
     async def connections_start(self, input: ConnectionsStartInput, **options: Any) -> Any:
         """Get the sign-in URL that connects a channel on an OAuth platform"""
         return await self.call("connections.start", input, **options)
@@ -2051,6 +5220,86 @@ class AsyncOperations:
     async def connections_status(self, input: ConnectionsStatusInput, **options: Any) -> Any:
         """Live state of a channel's connection"""
         return await self.call("connections.status", input, **options)
+
+    async def contacts_add_note(self, input: ContactsAddNoteInput, **options: Any) -> Any:
+        """Add a note to a contact"""
+        return await self.call("contacts.addNote", input, **options)
+
+    async def contacts_export_csv(self, input: ContactsExportCsvInput | None = None, **options: Any) -> Any:
+        """Contacts as CSV"""
+        return await self.call("contacts.exportCsv", input, **options)
+
+    async def contacts_get(self, input: ContactsGetInput, **options: Any) -> Any:
+        """One contact's profile"""
+        return await self.call("contacts.get", input, **options)
+
+    async def contacts_list(self, input: ContactsListInput | None = None, **options: Any) -> Any:
+        """List contacts"""
+        return await self.call("contacts.list", input, **options)
+
+    async def contacts_lists_create(self, input: ContactsListsCreateInput, **options: Any) -> Any:
+        """Create a contact list"""
+        return await self.call("contacts.lists.create", input, **options)
+
+    async def contacts_lists_list(self, **options: Any) -> Any:
+        """List contact lists"""
+        return await self.call("contacts.lists.list", None, **options)
+
+    async def contacts_lists_members(self, input: ContactsListsMembersInput, **options: Any) -> Any:
+        """Add contacts to a hand-made list, or take them off"""
+        return await self.call("contacts.lists.members", input, **options)
+
+    async def contacts_lists_rebuild(self, input: ContactsListsRebuildInput, **options: Any) -> Any:
+        """Refill a list that fills itself"""
+        return await self.call("contacts.lists.rebuild", input, **options)
+
+    async def contacts_lists_remove(self, input: ContactsListsRemoveInput, **options: Any) -> Any:
+        """Delete a contact list"""
+        return await self.call("contacts.lists.remove", input, **options)
+
+    async def contacts_merge(self, input: ContactsMergeInput, **options: Any) -> Any:
+        """Merge another contact into this one"""
+        return await self.call("contacts.merge", input, **options)
+
+    async def contacts_total(self, **options: Any) -> Any:
+        """How many contacts there are"""
+        return await self.call("contacts.total", None, **options)
+
+    async def contacts_update(self, input: ContactsUpdateInput, **options: Any) -> Any:
+        """Change a contact"""
+        return await self.call("contacts.update", input, **options)
+
+    async def designs_carousel(self, input: DesignsCarouselInput, **options: Any) -> Any:
+        """Write carousels with AI and lay them out"""
+        return await self.call("designs.carousel", input, **options)
+
+    async def designs_fill(self, input: DesignsFillInput, **options: Any) -> Any:
+        """Fill a template with the brand kit and inputs"""
+        return await self.call("designs.fill", input, **options)
+
+    async def designs_from_link(self, input: DesignsFromLinkInput, **options: Any) -> Any:
+        """Read a web page as card material"""
+        return await self.call("designs.fromLink", input, **options)
+
+    async def designs_from_post(self, input: DesignsFromPostInput, **options: Any) -> Any:
+        """Read a post on X, Bluesky or Mastodon as card material"""
+        return await self.call("designs.fromPost", input, **options)
+
+    async def designs_get(self, input: DesignsGetInput, **options: Any) -> Any:
+        """Get one design with its document"""
+        return await self.call("designs.get", input, **options)
+
+    async def designs_list(self, **options: Any) -> Any:
+        """List designs"""
+        return await self.call("designs.list", None, **options)
+
+    async def designs_missing_media(self, input: DesignsMissingMediaInput, **options: Any) -> Any:
+        """Which of these media files no longer exist"""
+        return await self.call("designs.missingMedia", input, **options)
+
+    async def designs_remove(self, input: DesignsRemoveInput, **options: Any) -> Any:
+        """Delete a design"""
+        return await self.call("designs.remove", input, **options)
 
     async def designs_render(self, input: DesignsRenderInput, **options: Any) -> Any:
         """Render a template into library images"""
@@ -2060,9 +5309,85 @@ class AsyncOperations:
         """Get the state of a render"""
         return await self.call("designs.renderStatus", input, **options)
 
+    async def designs_save(self, input: DesignsSaveInput, **options: Any) -> Any:
+        """Create or update a design"""
+        return await self.call("designs.save", input, **options)
+
     async def designs_templates_list(self, **options: Any) -> Any:
         """List design templates"""
         return await self.call("designs.templates.list", None, **options)
+
+    async def designs_templates_remove(self, input: DesignsTemplatesRemoveInput, **options: Any) -> Any:
+        """Delete a workspace template"""
+        return await self.call("designs.templates.remove", input, **options)
+
+    async def designs_templates_save(self, input: DesignsTemplatesSaveInput, **options: Any) -> Any:
+        """Save a page of a design as a workspace template"""
+        return await self.call("designs.templates.save", input, **options)
+
+    async def destinations_create(self, input: DestinationsCreateInput, **options: Any) -> Any:
+        """Add a chat destination"""
+        return await self.call("destinations.create", input, **options)
+
+    async def destinations_kinds(self, **options: Any) -> Any:
+        """List the kinds of news a destination can take"""
+        return await self.call("destinations.kinds", None, **options)
+
+    async def destinations_list(self, **options: Any) -> Any:
+        """List chat destinations for notifications"""
+        return await self.call("destinations.list", None, **options)
+
+    async def destinations_remove(self, input: DestinationsRemoveInput, **options: Any) -> Any:
+        """Delete a chat destination"""
+        return await self.call("destinations.remove", input, **options)
+
+    async def destinations_test(self, input: dict[str, Any] | None = None, **options: Any) -> Any:
+        """Send a test message to a chat destination"""
+        return await self.call("destinations.test", input, **options)
+
+    async def destinations_update(self, input: DestinationsUpdateInput, **options: Any) -> Any:
+        """Rename a chat destination, change its kinds or switch it"""
+        return await self.call("destinations.update", input, **options)
+
+    async def developers_info(self, **options: Any) -> Any:
+        """API facts: base URL, scopes and app events"""
+        return await self.call("developers.info", None, **options)
+
+    async def drips_approve(self, input: DripsApproveInput, **options: Any) -> Any:
+        """Schedule a drip run's posts"""
+        return await self.call("drips.approve", input, **options)
+
+    async def drips_discard(self, input: DripsDiscardInput, **options: Any) -> Any:
+        """Discard a drip run"""
+        return await self.call("drips.discard", input, **options)
+
+    async def drips_edit_run(self, input: DripsEditRunInput, **options: Any) -> Any:
+        """Edit a drip run in review"""
+        return await self.call("drips.editRun", input, **options)
+
+    async def drips_remove_template(self, input: DripsRemoveTemplateInput, **options: Any) -> Any:
+        """Delete a drip template"""
+        return await self.call("drips.removeTemplate", input, **options)
+
+    async def drips_runs(self, **options: Any) -> Any:
+        """List drip runs"""
+        return await self.call("drips.runs", None, **options)
+
+    async def drips_save_template(self, input: DripsSaveTemplateInput, **options: Any) -> Any:
+        """Create or update a drip template"""
+        return await self.call("drips.saveTemplate", input, **options)
+
+    async def drips_shape(self, input: DripsShapeInput, **options: Any) -> Any:
+        """Preview the dates a drip template gives"""
+        return await self.call("drips.shape", input, **options)
+
+    async def drips_start(self, input: DripsStartInput, **options: Any) -> Any:
+        """Start a drip from a page"""
+        return await self.call("drips.start", input, **options)
+
+    async def drips_templates(self, **options: Any) -> Any:
+        """List drip templates"""
+        return await self.call("drips.templates", None, **options)
 
     async def embed_tenants_add_member(self, input: EmbedTenantsAddMemberInput, **options: Any) -> Any:
         """Add a member to a tenant workspace"""
@@ -2128,9 +5453,57 @@ class AsyncOperations:
         """Choose the plan of one tenant workspace"""
         return await self.call("embed.tenants.setPlan", input, **options)
 
+    async def evergreen_fills(self, **options: Any) -> Any:
+        """List which channels fill empty slots from the pool"""
+        return await self.call("evergreen.fills", None, **options)
+
+    async def evergreen_list(self, **options: Any) -> Any:
+        """List the evergreen pool"""
+        return await self.call("evergreen.list", None, **options)
+
+    async def evergreen_mark(self, input: EvergreenMarkInput, **options: Any) -> Any:
+        """Mark a post evergreen"""
+        return await self.call("evergreen.mark", input, **options)
+
+    async def evergreen_propose(self, input: EvergreenProposeInput, **options: Any) -> Any:
+        """Suggest the evergreen post for a slot"""
+        return await self.call("evergreen.propose", input, **options)
+
+    async def evergreen_recycle(self, input: EvergreenRecycleInput, **options: Any) -> Any:
+        """Schedule a fresh copy of an evergreen post"""
+        return await self.call("evergreen.recycle", input, **options)
+
+    async def evergreen_set_fill(self, input: EvergreenSetFillInput, **options: Any) -> Any:
+        """Turn evergreen slot filling on or off for a channel"""
+        return await self.call("evergreen.setFill", input, **options)
+
+    async def evergreen_unmark(self, input: EvergreenUnmarkInput, **options: Any) -> Any:
+        """Take a post out of the evergreen pool"""
+        return await self.call("evergreen.unmark", input, **options)
+
+    async def evergreen_upcoming(self, input: EvergreenUpcomingInput, **options: Any) -> Any:
+        """What will probably go out between two dates"""
+        return await self.call("evergreen.upcoming", input, **options)
+
+    async def evergreen_update(self, input: EvergreenUpdateInput, **options: Any) -> Any:
+        """Change one evergreen post's limits"""
+        return await self.call("evergreen.update", input, **options)
+
     async def feeds_articles(self, input: FeedsArticlesInput, **options: Any) -> Any:
         """List the articles a feed has listed"""
         return await self.call("feeds.articles", input, **options)
+
+    async def feeds_backlog(self, input: FeedsBacklogInput, **options: Any) -> Any:
+        """Post a feed's newest items now"""
+        return await self.call("feeds.backlog", input, **options)
+
+    async def feeds_discover(self, input: FeedsDiscoverInput, **options: Any) -> Any:
+        """Find the feeds a site announces"""
+        return await self.call("feeds.discover", input, **options)
+
+    async def feeds_import_opml(self, input: FeedsImportOpmlInput, **options: Any) -> Any:
+        """Create feeds from an OPML file"""
+        return await self.call("feeds.importOpml", input, **options)
 
     async def feeds_list(self, **options: Any) -> Any:
         """List feeds"""
@@ -2144,21 +5517,89 @@ class AsyncOperations:
         """Delete a feed"""
         return await self.call("feeds.remove", input, **options)
 
+    async def feeds_remove_articles(self, input: FeedsRemoveArticlesInput, **options: Any) -> Any:
+        """Forget articles a feed listed"""
+        return await self.call("feeds.removeArticles", input, **options)
+
     async def feeds_save(self, input: FeedsSaveInput, **options: Any) -> Any:
         """Create or update a feed that turns new items into posts"""
         return await self.call("feeds.save", input, **options)
+
+    async def feeds_schedule_articles(self, input: FeedsScheduleArticlesInput, **options: Any) -> Any:
+        """Turn picked articles into posts or list items"""
+        return await self.call("feeds.scheduleArticles", input, **options)
 
     async def feeds_sync(self, input: FeedsSyncInput, **options: Any) -> Any:
         """Read a feed now"""
         return await self.call("feeds.sync", input, **options)
 
+    async def flags_get(self, **options: Any) -> Any:
+        """Get the feature flags on for this workspace"""
+        return await self.call("flags.get", None, **options)
+
+    async def ga_disconnect(self, **options: Any) -> Any:
+        """Disconnect Google Analytics"""
+        return await self.call("ga.disconnect", None, **options)
+
+    async def ga_properties(self, **options: Any) -> Any:
+        """List the Google Analytics properties the connected account can read"""
+        return await self.call("ga.properties", None, **options)
+
+    async def ga_select(self, input: GaSelectInput, **options: Any) -> Any:
+        """Pick the Google Analytics property reports read"""
+        return await self.call("ga.select", input, **options)
+
+    async def ga_status(self, **options: Any) -> Any:
+        """Whether Google Analytics is connected, and to which property"""
+        return await self.call("ga.status", None, **options)
+
+    async def handoff_channels(self, **options: Any) -> Any:
+        """List Reminder channels and who is asked to post"""
+        return await self.call("handoff.channels", None, **options)
+
+    async def handoff_set_recipients(self, input: HandoffSetRecipientsInput, **options: Any) -> Any:
+        """Set who is asked to post for a Reminder channel"""
+        return await self.call("handoff.setRecipients", input, **options)
+
+    async def handoff_status(self, input: HandoffStatusInput, **options: Any) -> Any:
+        """Where a post's Reminder hand-offs stand"""
+        return await self.call("handoff.status", input, **options)
+
+    async def home_team(self, **options: Any) -> Any:
+        """Count the workspace's members and open invitations"""
+        return await self.call("home.team", None, **options)
+
     async def ideas_create(self, input: IdeasCreateInput | None = None, **options: Any) -> Any:
         """Save an idea"""
         return await self.call("ideas.create", input, **options)
 
+    async def ideas_group_remove(self, input: IdeasGroupRemoveInput, **options: Any) -> Any:
+        """Delete an idea group"""
+        return await self.call("ideas.groupRemove", input, **options)
+
+    async def ideas_group_save(self, input: IdeasGroupSaveInput, **options: Any) -> Any:
+        """Create or rename an idea group"""
+        return await self.call("ideas.groupSave", input, **options)
+
+    async def ideas_groups(self, **options: Any) -> Any:
+        """List idea groups"""
+        return await self.call("ideas.groups", None, **options)
+
     async def ideas_list(self, input: IdeasListInput | None = None, **options: Any) -> Any:
         """List the ideas library"""
         return await self.call("ideas.list", input, **options)
+
+    async def ideas_remove(self, input: IdeasRemoveInput, **options: Any) -> Any:
+        """Delete an idea"""
+        return await self.call("ideas.remove", input, **options)
+
+    async def ideas_update(self, input: IdeasUpdateInput, **options: Any) -> Any:
+        """Change an idea"""
+        return await self.call("ideas.update", input, **options)
+
+    async def ideas_use(self, input: IdeasUseInput, **options: Any) -> Any:
+        """Mark an idea used or unused"""
+        return await self.call("ideas.use", input, **options)
 
     async def inbox_answer(self, input: InboxAnswerInput, **options: Any) -> Any:
         """Edit or delete (text null) our answer to a review"""
@@ -2168,6 +5609,18 @@ class AsyncOperations:
         """Hand conversations to a member, or to nobody"""
         return await self.call("inbox.assign", input, **options)
 
+    async def inbox_assign_many(self, input: InboxAssignManyInput, **options: Any) -> Any:
+        """Assign many conversations"""
+        return await self.call("inbox.assignMany", input, **options)
+
+    async def inbox_channels(self, **options: Any) -> Any:
+        """The channels the inbox reads"""
+        return await self.call("inbox.channels", None, **options)
+
+    async def inbox_ids_under_post(self, input: InboxIdsUnderPostInput, **options: Any) -> Any:
+        """Ids of the conversations under one of our posts"""
+        return await self.call("inbox.idsUnderPost", input, **options)
+
     async def inbox_label_many(self, input: InboxLabelManyInput, **options: Any) -> Any:
         """Put a label on conversations, or take it off"""
         return await self.call("inbox.labelMany", input, **options)
@@ -2175,6 +5628,18 @@ class AsyncOperations:
     async def inbox_labels_list(self, **options: Any) -> Any:
         """List the inbox labels, with how many conversations each holds"""
         return await self.call("inbox.labels.list", None, **options)
+
+    async def inbox_labels_remove(self, input: InboxLabelsRemoveInput, **options: Any) -> Any:
+        """Delete a label"""
+        return await self.call("inbox.labels.remove", input, **options)
+
+    async def inbox_labels_save(self, input: InboxLabelsSaveInput, **options: Any) -> Any:
+        """Create a label, or with `id` change one"""
+        return await self.call("inbox.labels.save", input, **options)
+
+    async def inbox_labels_volume(self, input: InboxLabelsVolumeInput, **options: Any) -> Any:
+        """Conversations labelled since a date, per label"""
+        return await self.call("inbox.labels.volume", input, **options)
 
     async def inbox_list(self, input: InboxListInput | None = None, **options: Any) -> Any:
         """List inbox conversations, latest activity first"""
@@ -2184,6 +5649,18 @@ class AsyncOperations:
         """Hide, unhide, delete, like or block the author of comments, at the platform"""
         return await self.call("inbox.moderate", input, **options)
 
+    async def inbox_notes_add(self, input: InboxNotesAddInput, **options: Any) -> Any:
+        """Add an internal note to a conversation"""
+        return await self.call("inbox.notes.add", input, **options)
+
+    async def inbox_notes_remove(self, input: InboxNotesRemoveInput, **options: Any) -> Any:
+        """Delete an internal note"""
+        return await self.call("inbox.notes.remove", input, **options)
+
+    async def inbox_posts(self, input: InboxPostsInput | None = None, **options: Any) -> Any:
+        """Our published posts that have conversations"""
+        return await self.call("inbox.posts", input, **options)
+
     async def inbox_reply(self, input: InboxReplyInput, **options: Any) -> Any:
         """Reply to the person's latest message, as the channel: in public, as a private message, or as the answer to a review"""
         return await self.call("inbox.reply", input, **options)
@@ -2192,21 +5669,133 @@ class AsyncOperations:
         """List reviews, newest first"""
         return await self.call("inbox.reviews", input, **options)
 
+    async def inbox_save_many(self, input: InboxSaveManyInput, **options: Any) -> Any:
+        """Bookmark or unbookmark conversations"""
+        return await self.call("inbox.saveMany", input, **options)
+
+    async def inbox_saved_replies_fill(self, input: InboxSavedRepliesFillInput, **options: Any) -> Any:
+        """A saved reply filled for a conversation"""
+        return await self.call("inbox.savedReplies.fill", input, **options)
+
     async def inbox_saved_replies_list(self, input: InboxSavedRepliesListInput | None = None, **options: Any) -> Any:
         """List the workspace's saved replies"""
         return await self.call("inbox.savedReplies.list", input, **options)
+
+    async def inbox_saved_replies_remove(self, input: InboxSavedRepliesRemoveInput, **options: Any) -> Any:
+        """Delete a saved reply"""
+        return await self.call("inbox.savedReplies.remove", input, **options)
+
+    async def inbox_saved_replies_save(self, input: InboxSavedRepliesSaveInput, **options: Any) -> Any:
+        """Create a saved reply, or with `id` change one"""
+        return await self.call("inbox.savedReplies.save", input, **options)
+
+    async def inbox_set_case(self, input: InboxSetCaseInput, **options: Any) -> Any:
+        """Open or change a conversation's case"""
+        return await self.call("inbox.setCase", input, **options)
+
+    async def inbox_set_read(self, input: InboxSetReadInput, **options: Any) -> Any:
+        """Mark conversations read or unread"""
+        return await self.call("inbox.setRead", input, **options)
 
     async def inbox_set_state(self, input: dict[str, Any] | None = None, **options: Any) -> Any:
         """Mark conversations done, reopen them, or snooze them until a time"""
         return await self.call("inbox.setState", input, **options)
 
+    async def inbox_set_state_many(self, input: InboxSetStateManyInput, **options: Any) -> Any:
+        """Mark many conversations done, open or snoozed"""
+        return await self.call("inbox.setStateMany", input, **options)
+
+    async def inbox_suggest(self, input: InboxSuggestInput, **options: Any) -> Any:
+        """Draft a reply to a conversation with AI"""
+        return await self.call("inbox.suggest", input, **options)
+
     async def inbox_thread(self, input: InboxThreadInput, **options: Any) -> Any:
         """One conversation with its messages"""
         return await self.call("inbox.thread", input, **options)
 
+    async def inbox_intel_auto_log(self, input: InboxIntelAutoLogInput | None = None, **options: Any) -> Any:
+        """What the AI answered or handed over on its own"""
+        return await self.call("inboxIntel.autoLog", input, **options)
+
+    async def inbox_intel_briefing(self, input: InboxIntelBriefingInput | None = None, **options: Any) -> Any:
+        """The inbox's last day in numbers"""
+        return await self.call("inboxIntel.briefing", input, **options)
+
+    async def inbox_intel_edit_draft(self, input: InboxIntelEditDraftInput, **options: Any) -> Any:
+        """Rework a typed reply with AI"""
+        return await self.call("inboxIntel.editDraft", input, **options)
+
+    async def inbox_intel_hours_list(self, **options: Any) -> Any:
+        """Business hours, per channel"""
+        return await self.call("inboxIntel.hours.list", None, **options)
+
+    async def inbox_intel_hours_remove(self, input: InboxIntelHoursRemoveInput, **options: Any) -> Any:
+        """Remove a channel's business hours"""
+        return await self.call("inboxIntel.hours.remove", input, **options)
+
+    async def inbox_intel_hours_save(self, input: InboxIntelHoursSaveInput, **options: Any) -> Any:
+        """Set a channel's business hours"""
+        return await self.call("inboxIntel.hours.save", input, **options)
+
+    async def inbox_intel_insights(self, input: InboxIntelInsightsInput, **options: Any) -> Any:
+        """What is known about a conversation"""
+        return await self.call("inboxIntel.insights", input, **options)
+
+    async def inbox_intel_routing_list(self, **options: Any) -> Any:
+        """Inbox routing rules, in order"""
+        return await self.call("inboxIntel.routing.list", None, **options)
+
+    async def inbox_intel_routing_save(self, input: InboxIntelRoutingSaveInput, **options: Any) -> Any:
+        """Replace the inbox routing rules"""
+        return await self.call("inboxIntel.routing.save", input, **options)
+
+    async def inbox_intel_set_signal(self, input: InboxIntelSetSignalInput, **options: Any) -> Any:
+        """Correct the reading of a message"""
+        return await self.call("inboxIntel.setSignal", input, **options)
+
+    async def inbox_intel_settings_get(self, **options: Any) -> Any:
+        """The inbox's settings"""
+        return await self.call("inboxIntel.settings.get", None, **options)
+
+    async def inbox_intel_settings_save(self, input: InboxIntelSettingsSaveInput, **options: Any) -> Any:
+        """Change the inbox's settings"""
+        return await self.call("inboxIntel.settings.save", input, **options)
+
     async def inbox_intel_stats(self, input: InboxIntelStatsInput, **options: Any) -> Any:
         """Inbox numbers: volume, reply times, SLA breaches, sentiment, comment score"""
         return await self.call("inboxIntel.stats", input, **options)
+
+    async def inbox_intel_stats_csv(self, input: InboxIntelStatsCsvInput, **options: Any) -> Any:
+        """Inbox numbers as CSV"""
+        return await self.call("inboxIntel.statsCsv", input, **options)
+
+    async def inbox_intel_suggest(self, input: InboxIntelSuggestInput, **options: Any) -> Any:
+        """Suggest a reply in the workspace's voice, from its knowledge base"""
+        return await self.call("inboxIntel.suggest", input, **options)
+
+    async def inbox_intel_summary(self, input: InboxIntelSummaryInput, **options: Any) -> Any:
+        """Summarise a long conversation"""
+        return await self.call("inboxIntel.summary", input, **options)
+
+    async def inbox_intel_teams_list(self, **options: Any) -> Any:
+        """Inbox teams and their members"""
+        return await self.call("inboxIntel.teams.list", None, **options)
+
+    async def inbox_intel_teams_remove(self, input: InboxIntelTeamsRemoveInput, **options: Any) -> Any:
+        """Delete an inbox team"""
+        return await self.call("inboxIntel.teams.remove", input, **options)
+
+    async def inbox_intel_teams_save(self, input: InboxIntelTeamsSaveInput, **options: Any) -> Any:
+        """Create a team, or with `id` change one"""
+        return await self.call("inboxIntel.teams.save", input, **options)
+
+    async def inbox_intel_themes(self, input: InboxIntelThemesInput, **options: Any) -> Any:
+        """Group a period's comments into topics"""
+        return await self.call("inboxIntel.themes", input, **options)
+
+    async def inbox_intel_translate(self, input: InboxIntelTranslateInput, **options: Any) -> Any:
+        """Translate one incoming message"""
+        return await self.call("inboxIntel.translate", input, **options)
 
     async def info_me(self, **options: Any) -> Any:
         """Who this key or token is: workspace, scopes, plan and timezone"""
@@ -2216,9 +5805,57 @@ class AsyncOperations:
         """The latest numbers of one post, per channel"""
         return await self.call("info.postAnalytics", input, **options)
 
+    async def knowledge_add_faq(self, input: KnowledgeAddFaqInput, **options: Any) -> Any:
+        """Add a question and answer"""
+        return await self.call("knowledge.addFaq", input, **options)
+
+    async def knowledge_add_file(self, input: KnowledgeAddFileInput, **options: Any) -> Any:
+        """Add a TXT, MD or DOCX file"""
+        return await self.call("knowledge.addFile", input, **options)
+
+    async def knowledge_add_rule(self, input: KnowledgeAddRuleInput, **options: Any) -> Any:
+        """Add a guidance or escalation rule"""
+        return await self.call("knowledge.addRule", input, **options)
+
+    async def knowledge_add_site(self, input: KnowledgeAddSiteInput, **options: Any) -> Any:
+        """Add a web page, read now and every week"""
+        return await self.call("knowledge.addSite", input, **options)
+
+    async def knowledge_ask(self, input: KnowledgeAskInput, **options: Any) -> Any:
+        """Try the knowledge base on a question"""
+        return await self.call("knowledge.ask", input, **options)
+
+    async def knowledge_get(self, input: KnowledgeGetInput, **options: Any) -> Any:
+        """Get one knowledge entry with its text"""
+        return await self.call("knowledge.get", input, **options)
+
+    async def knowledge_list(self, **options: Any) -> Any:
+        """List the AI knowledge base"""
+        return await self.call("knowledge.list", None, **options)
+
+    async def knowledge_refresh(self, input: KnowledgeRefreshInput, **options: Any) -> Any:
+        """Read a website entry again"""
+        return await self.call("knowledge.refresh", input, **options)
+
+    async def knowledge_remove(self, input: KnowledgeRemoveInput, **options: Any) -> Any:
+        """Delete a knowledge entry"""
+        return await self.call("knowledge.remove", input, **options)
+
+    async def knowledge_update(self, input: KnowledgeUpdateInput, **options: Any) -> Any:
+        """Rewrite a question or rule"""
+        return await self.call("knowledge.update", input, **options)
+
     async def limits_channel(self, input: LimitsChannelInput, **options: Any) -> Any:
         """What a channel's platform allows and how much is used"""
         return await self.call("limits.channel", input, **options)
+
+    async def links_add_domain(self, input: LinksAddDomainInput, **options: Any) -> Any:
+        """Claim a custom short-link domain"""
+        return await self.call("links.addDomain", input, **options)
+
+    async def links_connect_shortener(self, input: LinksConnectShortenerInput, **options: Any) -> Any:
+        """Connect a shortener account"""
+        return await self.call("links.connectShortener", input, **options)
 
     async def links_create(self, input: LinksCreateInput, **options: Any) -> Any:
         """Create a short link that is not tied to a post"""
@@ -2232,9 +5869,165 @@ class AsyncOperations:
         """Delete a short link"""
         return await self.call("links.remove", input, **options)
 
+    async def links_remove_domain(self, input: LinksRemoveDomainInput, **options: Any) -> Any:
+        """Remove a custom short-link domain or its claim"""
+        return await self.call("links.removeDomain", input, **options)
+
+    async def links_remove_shortener(self, input: LinksRemoveShortenerInput, **options: Any) -> Any:
+        """Disconnect a shortener"""
+        return await self.call("links.removeShortener", input, **options)
+
+    async def links_set_channel_shortener(self, input: LinksSetChannelShortenerInput, **options: Any) -> Any:
+        """Choose the shortener one channel's links go through"""
+        return await self.call("links.setChannelShortener", input, **options)
+
+    async def links_set_channel_utm(self, input: LinksSetChannelUtmInput, **options: Any) -> Any:
+        """Set or clear one channel's UTM template"""
+        return await self.call("links.setChannelUtm", input, **options)
+
+    async def links_settings(self, **options: Any) -> Any:
+        """Link settings: shortening, UTM templates, shorteners and custom domains"""
+        return await self.call("links.settings", None, **options)
+
+    async def links_shortener_domains(self, input: LinksShortenerDomainsInput, **options: Any) -> Any:
+        """List the branded domains a shortener token can use"""
+        return await self.call("links.shortenerDomains", input, **options)
+
+    async def links_shorteners(self, **options: Any) -> Any:
+        """List connected shorteners (Bitly, Rebrandly, Dub, Short.io)"""
+        return await self.call("links.shorteners", None, **options)
+
     async def links_stats(self, input: LinksStatsInput, **options: Any) -> Any:
         """Clicks per day and referrer, for one link or all of them"""
         return await self.call("links.stats", input, **options)
+
+    async def links_update_settings(self, input: LinksUpdateSettingsInput | None = None, **options: Any) -> Any:
+        """Change the workspace's link settings"""
+        return await self.call("links.updateSettings", input, **options)
+
+    async def links_verify_domain(self, input: LinksVerifyDomainInput, **options: Any) -> Any:
+        """Verify a claimed domain by its DNS records"""
+        return await self.call("links.verifyDomain", input, **options)
+
+    async def listening_act_hit(self, input: ListeningActHitInput, **options: Any) -> Any:
+        """Reply to, like or repost a hit"""
+        return await self.call("listening.actHit", input, **options)
+
+    async def listening_act_post(self, input: ListeningActPostInput, **options: Any) -> Any:
+        """Reply to, like, repost or skip a watched post"""
+        return await self.call("listening.actPost", input, **options)
+
+    async def listening_add_account(self, input: ListeningAddAccountInput, **options: Any) -> Any:
+        """Add an account to a watch list"""
+        return await self.call("listening.addAccount", input, **options)
+
+    async def listening_draft_hit(self, input: ListeningDraftHitInput, **options: Any) -> Any:
+        """Draft a reply to a hit"""
+        return await self.call("listening.draftHit", input, **options)
+
+    async def listening_draft_post(self, input: ListeningDraftPostInput, **options: Any) -> Any:
+        """Draft a reply to a watched post"""
+        return await self.call("listening.draftPost", input, **options)
+
+    async def listening_feed(self, **options: Any) -> Any:
+        """The engagement feed"""
+        return await self.call("listening.feed", None, **options)
+
+    async def listening_hit_to_inbox(self, input: ListeningHitToInboxInput, **options: Any) -> Any:
+        """Move a hit to the inbox"""
+        return await self.call("listening.hitToInbox", input, **options)
+
+    async def listening_hits(self, input: ListeningHitsInput | None = None, **options: Any) -> Any:
+        """List listening hits"""
+        return await self.call("listening.hits", input, **options)
+
+    async def listening_lists(self, **options: Any) -> Any:
+        """List watch lists"""
+        return await self.call("listening.lists", None, **options)
+
+    async def listening_networks(self, **options: Any) -> Any:
+        """List the networks listening can search"""
+        return await self.call("listening.networks", None, **options)
+
+    async def listening_queries(self, **options: Any) -> Any:
+        """List saved listening searches"""
+        return await self.call("listening.queries", None, **options)
+
+    async def listening_refresh_feed(self, **options: Any) -> Any:
+        """Refresh the engagement feed"""
+        return await self.call("listening.refreshFeed", None, **options)
+
+    async def listening_remove_account(self, input: ListeningRemoveAccountInput, **options: Any) -> Any:
+        """Remove an account from its watch list"""
+        return await self.call("listening.removeAccount", input, **options)
+
+    async def listening_remove_list(self, input: ListeningRemoveListInput, **options: Any) -> Any:
+        """Delete a watch list"""
+        return await self.call("listening.removeList", input, **options)
+
+    async def listening_remove_query(self, input: ListeningRemoveQueryInput, **options: Any) -> Any:
+        """Delete a saved search"""
+        return await self.call("listening.removeQuery", input, **options)
+
+    async def listening_run_query(self, input: ListeningRunQueryInput, **options: Any) -> Any:
+        """Run a saved search now"""
+        return await self.call("listening.runQuery", input, **options)
+
+    async def listening_save_list(self, input: ListeningSaveListInput, **options: Any) -> Any:
+        """Create or update a watch list"""
+        return await self.call("listening.saveList", input, **options)
+
+    async def listening_save_query(self, input: ListeningSaveQueryInput, **options: Any) -> Any:
+        """Create or update a saved listening search"""
+        return await self.call("listening.saveQuery", input, **options)
+
+    async def listening_set_account(self, input: ListeningSetAccountInput, **options: Any) -> Any:
+        """Mark a watched account as key"""
+        return await self.call("listening.setAccount", input, **options)
+
+    async def listening_set_hit_state(self, input: ListeningSetHitStateInput, **options: Any) -> Any:
+        """Set the state of hits"""
+        return await self.call("listening.setHitState", input, **options)
+
+    async def listening_volume(self, input: ListeningVolumeInput | None = None, **options: Any) -> Any:
+        """Mention volume per day"""
+        return await self.call("listening.volume", input, **options)
+
+    async def lists_add_items(self, input: ListsAddItemsInput, **options: Any) -> Any:
+        """Add posts to a content list"""
+        return await self.call("lists.addItems", input, **options)
+
+    async def lists_export_csv(self, input: ListsExportCsvInput, **options: Any) -> Any:
+        """Export a content list as CSV"""
+        return await self.call("lists.exportCsv", input, **options)
+
+    async def lists_items(self, input: ListsItemsInput, **options: Any) -> Any:
+        """List a content list's items"""
+        return await self.call("lists.items", input, **options)
+
+    async def lists_list(self, **options: Any) -> Any:
+        """List content lists"""
+        return await self.call("lists.list", None, **options)
+
+    async def lists_remove(self, input: ListsRemoveInput, **options: Any) -> Any:
+        """Delete a content list and its items"""
+        return await self.call("lists.remove", input, **options)
+
+    async def lists_remove_item(self, input: ListsRemoveItemInput, **options: Any) -> Any:
+        """Delete one item of a content list"""
+        return await self.call("lists.removeItem", input, **options)
+
+    async def lists_reorder(self, input: ListsReorderInput, **options: Any) -> Any:
+        """Reorder a content list"""
+        return await self.call("lists.reorder", input, **options)
+
+    async def lists_save(self, input: ListsSaveInput, **options: Any) -> Any:
+        """Create or update a content list"""
+        return await self.call("lists.save", input, **options)
+
+    async def lists_update_item(self, input: ListsUpdateItemInput, **options: Any) -> Any:
+        """Change one item of a content list"""
+        return await self.call("lists.updateItem", input, **options)
 
     async def lookup_profile(self, input: LookupProfileInput, **options: Any) -> Any:
         """Look up the public profile of any account"""
@@ -2260,6 +6053,14 @@ class AsyncOperations:
         """Rename a file or set its alt text"""
         return await self.call("media.update", input, **options)
 
+    async def media_usage(self, **options: Any) -> Any:
+        """Storage used and allowed"""
+        return await self.call("media.usage", None, **options)
+
+    async def media_jobs_active(self, **options: Any) -> Any:
+        """Files with work under way or failed"""
+        return await self.call("mediaJobs.active", None, **options)
+
     async def media_jobs_adjust(self, input: MediaJobsAdjustInput, **options: Any) -> Any:
         """Convert a file to fit a platform's media limits"""
         return await self.call("mediaJobs.adjust", input, **options)
@@ -2284,6 +6085,10 @@ class AsyncOperations:
         """Get an editing job"""
         return await self.call("mediaJobs.job", input, **options)
 
+    async def media_jobs_jobs(self, **options: Any) -> Any:
+        """List the newest editing jobs"""
+        return await self.call("mediaJobs.jobs", None, **options)
+
     async def media_jobs_set_thumbnail(self, input: MediaJobsSetThumbnailInput, **options: Any) -> Any:
         """Choose a video's preview picture"""
         return await self.call("mediaJobs.setThumbnail", input, **options)
@@ -2300,9 +6105,17 @@ class AsyncOperations:
         """Move files into a folder"""
         return await self.call("mediaOrganise.files.move", input, **options)
 
+    async def media_organise_files_set_meta(self, input: MediaOrganiseFilesSetMetaInput, **options: Any) -> Any:
+        """Star a file, or set its note, caption, credit, source or expiry"""
+        return await self.call("mediaOrganise.files.setMeta", input, **options)
+
     async def media_organise_files_used_by(self, input: MediaOrganiseFilesUsedByInput, **options: Any) -> Any:
         """List what uses a media file"""
         return await self.call("mediaOrganise.files.usedBy", input, **options)
+
+    async def media_organise_folders_clone(self, input: MediaOrganiseFoldersCloneInput, **options: Any) -> Any:
+        """Copy a folder to another client"""
+        return await self.call("mediaOrganise.folders.clone", input, **options)
 
     async def media_organise_folders_create(self, input: MediaOrganiseFoldersCreateInput, **options: Any) -> Any:
         """Create a media folder"""
@@ -2336,6 +6149,22 @@ class AsyncOperations:
         """Create or update a media label"""
         return await self.call("mediaOrganise.labels.save", input, **options)
 
+    async def media_submit_create(self, input: MediaSubmitCreateInput | None = None, **options: Any) -> Any:
+        """Make an upload link for contributors"""
+        return await self.call("mediaSubmit.create", input, **options)
+
+    async def media_submit_list(self, **options: Any) -> Any:
+        """List upload links for contributors"""
+        return await self.call("mediaSubmit.list", None, **options)
+
+    async def media_submit_revoke(self, input: MediaSubmitRevokeInput, **options: Any) -> Any:
+        """Switch off an upload link"""
+        return await self.call("mediaSubmit.revoke", input, **options)
+
+    async def members_handles(self, input: MembersHandlesInput, **options: Any) -> Any:
+        """Short handles for members without a name"""
+        return await self.call("members.handles", input, **options)
+
     async def members_list(self, **options: Any) -> Any:
         """List the workspace's members"""
         return await self.call("members.list", None, **options)
@@ -2352,9 +6181,29 @@ class AsyncOperations:
         """List notifications"""
         return await self.call("notifications.feed", input, **options)
 
+    async def notifications_get(self, **options: Any) -> Any:
+        """Get the caller's email alerts"""
+        return await self.call("notifications.get", None, **options)
+
     async def notifications_mark_read(self, **options: Any) -> Any:
         """Mark every notification as read"""
         return await self.call("notifications.markRead", None, **options)
+
+    async def notifications_matrix(self, **options: Any) -> Any:
+        """Get the caller's notification matrix"""
+        return await self.call("notifications.matrix", None, **options)
+
+    async def notifications_set_alert(self, input: NotificationsSetAlertInput, **options: Any) -> Any:
+        """Switch one email alert for the caller"""
+        return await self.call("notifications.setAlert", input, **options)
+
+    async def notifications_set_route(self, input: NotificationsSetRouteInput, **options: Any) -> Any:
+        """Set one row of the caller's notification matrix"""
+        return await self.call("notifications.setRoute", input, **options)
+
+    async def notifications_unread(self, **options: Any) -> Any:
+        """Count the caller's unread notifications"""
+        return await self.call("notifications.unread", None, **options)
 
     async def pause_get(self, **options: Any) -> Any:
         """Where publishing is paused"""
@@ -2367,6 +6216,50 @@ class AsyncOperations:
     async def pause_resume(self, input: PauseResumeInput, **options: Any) -> Any:
         """Resume publishing, and say what happens to posts whose time passed"""
         return await self.call("pause.resume", input, **options)
+
+    async def planning_calendar_add(self, input: PlanningCalendarAddInput, **options: Any) -> Any:
+        """Subscribe to an external calendar (iCal)"""
+        return await self.call("planning.calendarAdd", input, **options)
+
+    async def planning_calendar_refresh(self, input: PlanningCalendarRefreshInput, **options: Any) -> Any:
+        """Fetch a calendar again now"""
+        return await self.call("planning.calendarRefresh", input, **options)
+
+    async def planning_calendar_remove(self, input: PlanningCalendarRemoveInput, **options: Any) -> Any:
+        """Unsubscribe from a calendar"""
+        return await self.call("planning.calendarRemove", input, **options)
+
+    async def planning_calendar_update(self, input: PlanningCalendarUpdateInput, **options: Any) -> Any:
+        """Rename, recolour or hide a calendar"""
+        return await self.call("planning.calendarUpdate", input, **options)
+
+    async def planning_calendars(self, **options: Any) -> Any:
+        """List subscribed external calendars"""
+        return await self.call("planning.calendars", None, **options)
+
+    async def planning_events(self, input: PlanningEventsInput, **options: Any) -> Any:
+        """Calendar events besides posts"""
+        return await self.call("planning.events", input, **options)
+
+    async def planning_holidays(self, **options: Any) -> Any:
+        """Holiday countries shown on the calendar"""
+        return await self.call("planning.holidays", None, **options)
+
+    async def planning_holidays_set(self, input: PlanningHolidaysSetInput, **options: Any) -> Any:
+        """Choose holiday countries"""
+        return await self.call("planning.holidaysSet", input, **options)
+
+    async def planning_media_used(self, input: PlanningMediaUsedInput, **options: Any) -> Any:
+        """Which media files posts already use"""
+        return await self.call("planning.mediaUsed", input, **options)
+
+    async def planning_note_remove(self, input: PlanningNoteRemoveInput, **options: Any) -> Any:
+        """Delete a calendar note"""
+        return await self.call("planning.noteRemove", input, **options)
+
+    async def planning_note_save(self, input: PlanningNoteSaveInput, **options: Any) -> Any:
+        """Create or update a calendar note"""
+        return await self.call("planning.noteSave", input, **options)
 
     async def post_history_activity(self, input: PostHistoryActivityInput, **options: Any) -> Any:
         """List what happened to a post"""
@@ -2400,9 +6293,25 @@ class AsyncOperations:
         """Set a post's title, private notes and UTM values"""
         return await self.call("postNotes.save", input, **options)
 
+    async def post_repost_repost(self, input: PostRepostRepostInput, **options: Any) -> Any:
+        """Post a published Instagram reel again with a new cover"""
+        return await self.call("postRepost.repost", input, **options)
+
     async def post_rules_get(self, **options: Any) -> Any:
         """Get the workspace's post rules and custom fields"""
         return await self.call("postRules.get", None, **options)
+
+    async def post_rules_remove_field(self, input: PostRulesRemoveFieldInput, **options: Any) -> Any:
+        """Delete a custom post field"""
+        return await self.call("postRules.removeField", input, **options)
+
+    async def post_rules_save(self, input: PostRulesSaveInput, **options: Any) -> Any:
+        """Set the workspace's post rules"""
+        return await self.call("postRules.save", input, **options)
+
+    async def post_rules_save_field(self, input: PostRulesSaveFieldInput, **options: Any) -> Any:
+        """Create or update a custom post field"""
+        return await self.call("postRules.saveField", input, **options)
 
     async def post_rules_set_values(self, input: PostRulesSetValuesInput, **options: Any) -> Any:
         """Set the custom fields of a post"""
@@ -2415,6 +6324,14 @@ class AsyncOperations:
     async def post_tags_add(self, input: PostTagsAddInput, **options: Any) -> Any:
         """Add a tag to many posts, whatever their status"""
         return await self.call("postTags.add", input, **options)
+
+    async def post_tags_remove(self, input: PostTagsRemoveInput, **options: Any) -> Any:
+        """Take a tag off many posts, whatever their status"""
+        return await self.call("postTags.remove", input, **options)
+
+    async def posts_attempts(self, input: PostsAttemptsInput, **options: Any) -> Any:
+        """The publish attempts of one channel of a post"""
+        return await self.call("posts.attempts", input, **options)
 
     async def posts_bulk(self, input: PostsBulkInput, **options: Any) -> Any:
         """Create or update up to 100 posts in one call"""
@@ -2444,6 +6361,10 @@ class AsyncOperations:
         """Change a post's time, status, settings or attachments"""
         return await self.call("posts.patch", input, **options)
 
+    async def posts_preview(self, input: PostsPreviewInput, **options: Any) -> Any:
+        """How each channel will show a post"""
+        return await self.call("posts.preview", input, **options)
+
     async def posts_remove(self, input: PostsRemoveInput, **options: Any) -> Any:
         """Move a post to the trash, or remove it from some of its channels"""
         return await self.call("posts.remove", input, **options)
@@ -2467,6 +6388,22 @@ class AsyncOperations:
     async def posts_validate(self, input: PostsValidateInput, **options: Any) -> Any:
         """Check a post against each channel's rules without saving it"""
         return await self.call("posts.validate", input, **options)
+
+    async def preferences_get(self, **options: Any) -> Any:
+        """Get the caller's own display and quiet-hour choices"""
+        return await self.call("preferences.get", None, **options)
+
+    async def preferences_set(self, input: PreferencesSetInput, **options: Any) -> Any:
+        """Set the caller's own timezone and clock"""
+        return await self.call("preferences.set", input, **options)
+
+    async def preferences_set_language(self, input: PreferencesSetLanguageInput, **options: Any) -> Any:
+        """Set the caller's interface language"""
+        return await self.call("preferences.setLanguage", input, **options)
+
+    async def preferences_set_notify(self, input: PreferencesSetNotifyInput, **options: Any) -> Any:
+        """Set the caller's quiet hours and mail switch"""
+        return await self.call("preferences.setNotify", input, **options)
 
     async def queue_best_times(self, input: QueueBestTimesInput, **options: Any) -> Any:
         """Best times to post on a channel"""
@@ -2512,6 +6449,10 @@ class AsyncOperations:
         """Queue status: goals, streaks and queue length per channel"""
         return await self.call("queue.status", input, **options)
 
+    async def queue_zones(self, **options: Any) -> Any:
+        """Time zones of the channels' queues"""
+        return await self.call("queue.zones", None, **options)
+
     async def recurring_create(self, input: RecurringCreateInput, **options: Any) -> Any:
         """Start a recurring series"""
         return await self.call("recurring.create", input, **options)
@@ -2519,6 +6460,10 @@ class AsyncOperations:
     async def recurring_list(self, **options: Any) -> Any:
         """List recurring series"""
         return await self.call("recurring.list", None, **options)
+
+    async def recurring_next(self, input: RecurringNextInput | None = None, **options: Any) -> Any:
+        """Preview the next occurrences of each series"""
+        return await self.call("recurring.next", input, **options)
 
     async def recurring_remove(self, input: RecurringRemoveInput, **options: Any) -> Any:
         """Skip the next occurrence, end a series, or delete it"""
@@ -2528,6 +6473,26 @@ class AsyncOperations:
         """Change a series' rule and content"""
         return await self.call("recurring.update", input, **options)
 
+    async def reports_blocks_of(self, input: ReportsBlocksOfInput, **options: Any) -> Any:
+        """Get a report's layout as blocks"""
+        return await self.call("reports.blocksOf", input, **options)
+
+    async def reports_file_make(self, input: ReportsFileMakeInput, **options: Any) -> Any:
+        """Make a PPTX or XLSX of a run"""
+        return await self.call("reports.fileMake", input, **options)
+
+    async def reports_file_remove(self, input: ReportsFileRemoveInput, **options: Any) -> Any:
+        """Delete a generated report file"""
+        return await self.call("reports.fileRemove", input, **options)
+
+    async def reports_files(self, input: ReportsFilesInput | None = None, **options: Any) -> Any:
+        """List generated report files"""
+        return await self.call("reports.files", input, **options)
+
+    async def reports_from_prompt(self, input: ReportsFromPromptInput, **options: Any) -> Any:
+        """Draft a report layout from a sentence"""
+        return await self.call("reports.fromPrompt", input, **options)
+
     async def reports_generate(self, input: ReportsGenerateInput, **options: Any) -> Any:
         """Generate a report now"""
         return await self.call("reports.generate", input, **options)
@@ -2536,9 +6501,53 @@ class AsyncOperations:
         """List client reports"""
         return await self.call("reports.list", None, **options)
 
+    async def reports_remove(self, input: ReportsRemoveInput, **options: Any) -> Any:
+        """Delete a report"""
+        return await self.call("reports.remove", input, **options)
+
+    async def reports_revoke(self, input: ReportsRevokeInput, **options: Any) -> Any:
+        """Withdraw a run's public link"""
+        return await self.call("reports.revoke", input, **options)
+
     async def reports_runs(self, input: ReportsRunsInput | None = None, **options: Any) -> Any:
         """List generated reports, newest first"""
         return await self.call("reports.runs", input, **options)
+
+    async def reports_save(self, input: ReportsSaveInput, **options: Any) -> Any:
+        """Create or update a report"""
+        return await self.call("reports.save", input, **options)
+
+    async def reports_share(self, input: ReportsShareInput, **options: Any) -> Any:
+        """Make a public link to a run"""
+        return await self.call("reports.share", input, **options)
+
+    async def reports_summarise(self, input: ReportsSummariseInput, **options: Any) -> Any:
+        """Draft the takeaways of a report"""
+        return await self.call("reports.summarise", input, **options)
+
+    async def reports_template_remove(self, input: ReportsTemplateRemoveInput, **options: Any) -> Any:
+        """Delete a saved template"""
+        return await self.call("reports.templateRemove", input, **options)
+
+    async def reports_template_save(self, input: ReportsTemplateSaveInput, **options: Any) -> Any:
+        """Save a layout as a template"""
+        return await self.call("reports.templateSave", input, **options)
+
+    async def reports_templates(self, **options: Any) -> Any:
+        """List report templates"""
+        return await self.call("reports.templates", None, **options)
+
+    async def reports_test_send(self, input: ReportsTestSendInput, **options: Any) -> Any:
+        """Mail the report to yourself"""
+        return await self.call("reports.testSend", input, **options)
+
+    async def research_headline(self, input: ResearchHeadlineInput, **options: Any) -> Any:
+        """Check how a headline shows in search results"""
+        return await self.call("research.headline", input, **options)
+
+    async def research_topic(self, input: ResearchTopicInput, **options: Any) -> Any:
+        """Research a topic's keywords, questions and hashtags"""
+        return await self.call("research.topic", input, **options)
 
     async def review_links_create(self, input: ReviewLinksCreateInput | None = None, **options: Any) -> Any:
         """Create a share link for a post, or for a client's posts awaiting approval"""
@@ -2559,6 +6568,14 @@ class AsyncOperations:
     async def set_templates_save(self, input: SetTemplatesSaveInput, **options: Any) -> Any:
         """Store or replace the starting content of a channel set"""
         return await self.call("setTemplates.save", input, **options)
+
+    async def settings_get(self, **options: Any) -> Any:
+        """Get the workspace's scheduling settings"""
+        return await self.call("settings.get", None, **options)
+
+    async def settings_update(self, input: SettingsUpdateInput | None = None, **options: Any) -> Any:
+        """Change the workspace's scheduling settings"""
+        return await self.call("settings.update", input, **options)
 
     async def signatures_list(self, **options: Any) -> Any:
         """List signatures"""
@@ -2600,6 +6617,18 @@ class AsyncOperations:
         """Create or update a snippet"""
         return await self.call("snippets.save", input, **options)
 
+    async def stock_attach(self, input: StockAttachInput, **options: Any) -> Any:
+        """Import a stock result into the library"""
+        return await self.call("stock.attach", input, **options)
+
+    async def stock_search(self, input: StockSearchInput, **options: Any) -> Any:
+        """Search stock media"""
+        return await self.call("stock.search", input, **options)
+
+    async def stock_sources(self, **options: Any) -> Any:
+        """List stock media sources"""
+        return await self.call("stock.sources", None, **options)
+
     async def tags_list(self, **options: Any) -> Any:
         """List tags"""
         return await self.call("tags.list", None, **options)
@@ -2632,17 +6661,57 @@ class AsyncOperations:
         """Change a task, or mark it done"""
         return await self.call("tasks.update", input, **options)
 
+    async def tasks_waiting(self, **options: Any) -> Any:
+        """What is waiting for the caller"""
+        return await self.call("tasks.waiting", None, **options)
+
+    async def ugc_find(self, input: UgcFindInput, **options: Any) -> Any:
+        """Find public Instagram posts to reuse"""
+        return await self.call("ugc.find", input, **options)
+
+    async def ugc_save(self, input: UgcSaveInput, **options: Any) -> Any:
+        """Save a public post's media to the library"""
+        return await self.call("ugc.save", input, **options)
+
+    async def usage_credits(self, **options: Any) -> Any:
+        """The workspace's X credits balance and what one X post costs"""
+        return await self.call("usage.credits", None, **options)
+
     async def usage_get(self, **options: Any) -> Any:
         """The workspace's plan and what it has used of each limit"""
         return await self.call("usage.get", None, **options)
+
+    async def views_list(self, input: ViewsListInput, **options: Any) -> Any:
+        """List saved views"""
+        return await self.call("views.list", input, **options)
+
+    async def views_remove(self, input: ViewsRemoveInput, **options: Any) -> Any:
+        """Delete a saved view"""
+        return await self.call("views.remove", input, **options)
+
+    async def views_save(self, input: ViewsSaveInput, **options: Any) -> Any:
+        """Create or update a saved view"""
+        return await self.call("views.save", input, **options)
 
     async def watermarks_apply(self, input: WatermarksApplyInput, **options: Any) -> Any:
         """Make a watermarked copy of a picture or video"""
         return await self.call("watermarks.apply", input, **options)
 
+    async def watermarks_assign(self, input: WatermarksAssignInput, **options: Any) -> Any:
+        """Set which watermark a channel stamps automatically"""
+        return await self.call("watermarks.assign", input, **options)
+
     async def watermarks_list(self, **options: Any) -> Any:
         """List the saved watermarks"""
         return await self.call("watermarks.list", None, **options)
+
+    async def watermarks_remove(self, input: WatermarksRemoveInput, **options: Any) -> Any:
+        """Delete a watermark"""
+        return await self.call("watermarks.remove", input, **options)
+
+    async def watermarks_save(self, input: WatermarksSaveInput, **options: Any) -> Any:
+        """Create or update a watermark"""
+        return await self.call("watermarks.save", input, **options)
 
     async def webhooks_create(self, input: WebhooksCreateInput, **options: Any) -> Any:
         """Add a webhook endpoint"""
@@ -2679,3 +6748,11 @@ class AsyncOperations:
     async def webhooks_update(self, input: WebhooksUpdateInput, **options: Any) -> Any:
         """Change a webhook endpoint"""
         return await self.call("webhooks.update", input, **options)
+
+    async def workspace_deletion_get(self, **options: Any) -> Any:
+        """Whether the workspace is scheduled for deletion"""
+        return await self.call("workspaceDeletion.get", None, **options)
+
+    async def x_credits_status(self, **options: Any) -> Any:
+        """X credits: balance, prices and the latest entries"""
+        return await self.call("xCredits.status", None, **options)
